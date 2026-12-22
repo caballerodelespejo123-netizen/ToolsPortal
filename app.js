@@ -3,7 +3,7 @@
 const FALLBACK_DATA = {
   site: {
     brand: "POCRO LABS",
-    tagline: "自己造的桌面小工具展馆。WebGL 32,400 粒子 3D 高斯泼溅背景，支持现场交互预览。",
+    tagline: "独立开发的轻量桌面与跨端效率小工具合集",
     author: "POCRO",
     github: "https://github.com/caballerodelespejo123-netizen",
   },
@@ -13,10 +13,13 @@ const FALLBACK_DATA = {
       name: "DeskTranslate",
       subtitle: "桌面辅助翻译 · 多语种音标发音 · 47 种古文字 · 自选大模型",
       version: "v1.2.0",
-      updatedAt: "2026.12.17",
-      category: "LINGUISTICS",
+      updatedAt: "2026-12-22",
+      category: "效率翻译",
       group: "utility",
-      badge: "FLAGSHIP",
+      accent: "#3B82F6",
+      accentSecondary: "#6366F1",
+      iconText: "译",
+      badge: "推荐",
       platforms: ["Windows 11", "Linux", "Chrome / Edge 扩展"],
       description:
         "后台常驻的跨应用悬浮翻译卡片。支持浏览器右键菜单、Win11 原生全局快捷键 (Alt+T) 与双按 Ctrl+C 划词；内置免费翻译源及 DeepSeek / GPT / Gemini / Qwen / 本地 Ollama 大模型，支持德/韩/日/希腊/克丘亚/纳瓦特尔等小语种与 47 种古文字音标发音。",
@@ -28,84 +31,103 @@ const FALLBACK_DATA = {
       ],
       downloads: [
         {
-          label: "下载 Windows 11 版 (.zip)",
+          label: "下载 Windows 11 完整包 (.zip · 40MB)",
           platform: "Windows 11 x64",
           primary: true,
-          url: "https://github.com/caballerodelespejo123-netizen/DeskTranslate/actions",
+          url: "https://github.com/caballerodelespejo123-netizen/DeskTranslate/releases/download/v1.2.0/DeskTranslate-Win11.zip",
+          note: "含 DeskTranslate.exe 与 Chrome / Edge 右键插件",
         },
         {
-          label: "GitHub 源码",
-          platform: "Linux / Source",
+          label: "下载 Linux 便携包 (.tar.gz)",
+          platform: "Linux x64",
+          primary: false,
+          url: "https://github.com/caballerodelespejo123-netizen/DeskTranslate/releases/download/v1.2.0/DeskTranslate-Linux-v1.2.0.tar.gz",
+          note: "含 PyQt5 主程序、GNOME 快捷键脚本与浏览器插件",
+        },
+        {
+          label: "GitHub 仓库 / 源码",
+          platform: "GitHub Repo",
           primary: false,
           url: "https://github.com/caballerodelespejo123-netizen/DeskTranslate",
+          note: "Python 3.10+ & PyQt5 完整源码与全部发行包",
         },
       ],
       installGuide: [
-        "Windows 11：解压 DeskTranslate-Win11.zip 后直接双击 DeskTranslate.exe 即可在托盘静默运行。",
-        "浏览器右键插件：打开 chrome://extensions 或 edge://extensions → 开启开发者模式 → 加载 browser_extension 文件夹。",
+        "Windows 11：下载并解压 DeskTranslate-Win11.zip 后直接双击 DeskTranslate.exe 即可在右下角托盘运行。",
+        "浏览器右键插件：打开 chrome://extensions 或 edge://extensions → 开启开发者模式 → 加载解压包中的 browser_extension 文件夹。",
         "大模型配置：点击弹窗右上角 ⚙ →「大模型 (LLM) 配置」，填入 API Key 或切换免 Key 的本地 Ollama。",
       ],
       quickCommand:
-        "cd /home/liber-yy/文档/projects/开发/TOOLS/translation_tools && python3 main.py --show",
+        "git clone https://github.com/caballerodelespejo123-netizen/DeskTranslate.git && cd DeskTranslate && python3 main.py --show",
     },
     {
       id: "vellan",
       name: "Vellan",
       subtitle: "跨端阅读与笔记伴侣 · Windows 11 / Android / iOS / 离线单文件",
       version: "v1.0.0",
-      updatedAt: "2026-12-17",
+      updatedAt: "2026-12-22",
       category: "阅读笔记",
       group: "reading",
-      badge: "NEW",
-      platforms: ["Windows 11", "Android", "Web / 离线版"],
+      accent: "#06B6D4",
+      accentSecondary: "#8B5CF6",
+      iconText: "V",
+      badge: "旗舰",
+      platforms: ["Windows 11", "Android", "iOS / Web / 离线版"],
       description:
-        "跨端轻量阅读器与笔记包工具，提供 Windows 11 桌面端、Android APK、离线单文件版与 Web 版多端发行包，支持 PDF 导出与本地书库管理。",
+        "跨端轻量阅读器与笔记包工具，内置空白笔记页编辑器、手动保存控制、本地书库与 PDF 导出；提供 Windows 11 桌面端、Android APK、离线单文件版、Web 版及 Android / iOS 原生工程全套发行包。",
       highlights: [
-        "多端覆盖：Windows 11 x64 桌面包、Android APK、Web 与离线单文件版",
-        "内置阅读器、本地书库（Library）、笔记包（Note Package）与 PDF 导出",
-        "所有发行包托管于 GitHub Releases，高速直链一键下载",
+        "全平台多端发行：Windows 11 x64 桌面包、Android APK、Web、离线单文件版与 iOS Xcode 工程包",
+        "内置无干扰阅读器、本地书库（Library）、空白笔记页编辑器与结构化笔记包（Note Package）",
+        "支持手动保存控制、书摘归档与高清 PDF 导出，所有发行包直链托管于 GitHub Releases",
       ],
       downloads: [
         {
-          label: "下载 Windows 11 版 (.zip · 131MB)",
+          label: "下载 Windows 11 版 (.zip · 130MB)",
           platform: "Windows 11 x64",
           primary: true,
           url: "https://github.com/caballerodelespejo123-netizen/Vellan/releases/download/v1.0.0/Vellan-Windows11-x64.zip",
+          note: "开箱即用 Windows 11 x64 桌面完整包",
         },
         {
-          label: "下载 Android 安装包 (.apk)",
+          label: "下载 Android 安装包 (.apk · 11MB)",
           platform: "Android",
           primary: false,
           url: "https://github.com/caballerodelespejo123-netizen/Vellan/releases/download/v1.0.0/Vellan-Android-debug.apk",
+          note: "直接安装至 Android 手机 / 平板",
         },
         {
           label: "下载离线单文件版 (.zip)",
           platform: "跨平台 / 浏览器",
           primary: false,
           url: "https://github.com/caballerodelespejo123-netizen/Vellan/releases/download/v1.0.0/Vellan-Offline-SingleFile.zip",
+          note: "解压后双击 HTML 离线即用（另含 Web 独立包）",
         },
         {
-          label: "GitHub 仓库 / 全部发行包",
-          platform: "GitHub Releases",
+          label: "GitHub 仓库 / 全部 7 个发行包",
+          platform: "GitHub Repo & Releases",
           primary: false,
-          url: "https://github.com/caballerodelespejo123-netizen/Vellan/releases/tag/v1.0.0",
+          url: "https://github.com/caballerodelespejo123-netizen/Vellan",
+          note: "含全部源码及 Android / iOS Xcode 工程包",
         },
       ],
       installGuide: [
         "Windows 11：下载 Vellan-Windows11-x64.zip 解压后直接运行主程序。",
-        "Android：下载 Vellan-Android-debug.apk 直接安装。",
-        "离线 / Web：下载 Vellan-Offline-SingleFile.zip 解压后用任意浏览器打开即可。",
+        "Android：下载 Vellan-Android-debug.apk 直接安装至设备。",
+        "离线 / Web / iOS：下载 Vellan-Offline-SingleFile.zip 或 Vellan-Web.zip 浏览器即用，iOS 开发者可在 Releases 获取 Xcode 工程包。",
       ],
-      quickCommand: "",
+      quickCommand: "git clone https://github.com/caballerodelespejo123-netizen/Vellan.git",
     },
     {
       id: "copy-remember",
       name: "CopyRemember",
       subtitle: "跨平台剪贴板历史助手 · 文本/截图持久记录 · 置顶去重 · Win11 / Linux",
       version: "v1.0.0",
-      updatedAt: "2026-12-18",
+      updatedAt: "2026-12-22",
       category: "效率剪贴板",
       group: "utility",
+      accent: "#38BDF8",
+      accentSecondary: "#818CF8",
+      iconText: "C",
       badge: "NEW",
       platforms: ["Windows 11", "Linux", "GNOME Wayland"],
       description:
@@ -118,33 +140,45 @@ const FALLBACK_DATA = {
       ],
       downloads: [
         {
-          label: "下载 Windows 11 版 (.exe)",
+          label: "下载 Windows 11 单文件版 (.exe)",
           platform: "Windows 11 x64",
           primary: true,
-          url: "https://github.com/caballerodelespejo123-netizen/CopyRemember/releases/latest",
+          url: "https://github.com/caballerodelespejo123-netizen/CopyRemember/releases/download/v1.0.0/CopyRemember-Win11-x64.exe",
+          note: "单文件绿色版 CopyRemember-Win11-x64.exe（免安装 Python）",
         },
         {
-          label: "下载 Linux 发行版 / 源码",
-          platform: "Linux x64 / Source",
+          label: "下载 Linux 发行包 (.tar.gz)",
+          platform: "Linux x64",
+          primary: false,
+          url: "https://github.com/caballerodelespejo123-netizen/CopyRemember/releases/download/v1.0.0/CopyRemember-Linux-x64.tar.gz",
+          note: "含可执行文件、GNOME Wayland 桥接扩展与安装脚本",
+        },
+        {
+          label: "GitHub 仓库 / 源码",
+          platform: "GitHub Repo",
           primary: false,
           url: "https://github.com/caballerodelespejo123-netizen/CopyRemember",
+          note: "Python + PyQt5 完整工程源码与构建脚本",
         },
       ],
       installGuide: [
-        "Windows 11：下载 CopyRemember.exe 直接运行，或在源码目录双击 scripts\\build_win11.bat 一键打包；默认全局呼出快捷键 Ctrl+Alt+V。",
-        "Linux（Ubuntu / GNOME）：安装 python3-pyqt5 后运行 ./scripts/run_linux.sh；如需 GNOME Wayland 后台实时监听，执行 ./scripts/install_gnome_bridge.sh 并注销重登一次。",
+        "Windows 11：下载 CopyRemember-Win11-x64.exe 直接运行（默认全局呼出快捷键 Ctrl+Alt+V）。",
+        "Linux（Ubuntu / GNOME）：解压 CopyRemember-Linux-x64.tar.gz 后运行 ./CopyRemember；如需 GNOME Wayland 后台实时监听，执行 ./scripts/install_gnome_bridge.sh 并注销重登一次。",
         "默认点击关闭按钮会最小化至系统托盘继续后台记录，按 Ctrl+Q 或托盘右键可彻底退出。",
       ],
-      quickCommand: "cd /home/liber-yy/文档/projects/开发/TOOLS/Copy_remember && ./scripts/run_linux.sh",
+      quickCommand: "git clone https://github.com/caballerodelespejo123-netizen/CopyRemember.git && cd CopyRemember && ./scripts/run_linux.sh",
     },
     {
       id: "paper-translation",
       name: "Paper Translation",
       subtitle: "双语论文阅读与翻译工作台 · 保留双栏排版 · 本机模型/API · 导出译文 PDF",
       version: "v1.1.0",
-      updatedAt: "2026-12-18",
+      updatedAt: "2026-12-22",
       category: "学术翻译",
       group: "reading",
+      accent: "#60A5FA",
+      accentSecondary: "#A78BFA",
+      iconText: "P",
       badge: "NEW",
       platforms: ["Windows 11", "Linux", "本地浏览器"],
       description:
@@ -157,22 +191,32 @@ const FALLBACK_DATA = {
       ],
       downloads: [
         {
-          label: "下载 Windows 11 轻量版 (.exe)",
+          label: "下载 Windows 11 轻量单文件版 (.exe · 11MB)",
           platform: "Windows 11 x64",
           primary: true,
-          url: "https://github.com/caballerodelespejo123-netizen/PaperTranslation/releases/latest",
+          url: "https://github.com/caballerodelespejo123-netizen/PaperTranslation/releases/download/v1.1.0/PaperReadingStudio-Light-Windows11-x64.exe",
+          note: "双击直启本机服务，免安装零依赖",
         },
         {
-          label: "下载 Linux 浏览器版 (.tar.gz)",
+          label: "下载 Linux 浏览器版 (.tar.gz · 4.3MB)",
           platform: "Linux x64",
           primary: false,
-          url: "https://github.com/caballerodelespejo123-netizen/PaperTranslation/releases/latest",
+          url: "https://github.com/caballerodelespejo123-netizen/PaperTranslation/releases/download/v1.1.0/PaperReadingStudio-Linux-x64.tar.gz",
+          note: "解压后运行 ./PaperReadingStudio-Linux-x64",
+        },
+        {
+          label: "下载 Windows 11 压缩包 (.zip)",
+          platform: "Windows 11 x64",
+          primary: false,
+          url: "https://github.com/caballerodelespejo123-netizen/PaperTranslation/releases/download/v1.1.0/PaperReadingStudio-Light-Windows11-x64.zip",
+          note: "压缩分发包（适合企业网络防拦截下载）",
         },
         {
           label: "GitHub 仓库 / 源码构建",
-          platform: "Source",
+          platform: "GitHub Repo",
           primary: false,
           url: "https://github.com/caballerodelespejo123-netizen/PaperTranslation",
+          note: "Node.js + Go 源码及可选离线 OCR 安装脚本",
         },
       ],
       installGuide: [
@@ -180,16 +224,19 @@ const FALLBACK_DATA = {
         "Linux：解压 PaperReadingStudio-Linux-x64.tar.gz 后在目录内执行 ./PaperReadingStudio-Linux-x64，通过浏览器访问 http://127.0.0.1:4175/。",
         "可选图片/流程图离线 OCR：Linux 运行 sh local-model/install-ocr-linux.sh，Windows 运行 local-model/install-ocr-windows.cmd，安装后即可断网框选识别译图。",
       ],
-      quickCommand: "cd /home/liber-yy/文档/projects/开发/TOOLS/paper-reading-studio && ./releases/PaperReadingStudio-Linux-x64",
+      quickCommand: "git clone https://github.com/caballerodelespejo123-netizen/PaperTranslation.git && cd PaperTranslation && npm ci && npm run build:lightweight",
     },
     {
       id: "knowledge-base",
       name: "KnowledgeBase",
-      subtitle: "知构知识库 (KnowFrame) · 题目解析 · 双向链接 · 知识框架图谱 · Win11 Fluent",
+      subtitle: "知构知识库 (KnowFrame) · 题目解析 · 双向链接 · 知识框架图谱 · Win11 / Linux",
       version: "v1.0.0",
-      updatedAt: "2026-12-18",
+      updatedAt: "2026-12-22",
       category: "知识图谱",
       group: "reading",
+      accent: "#10B981",
+      accentSecondary: "#6366F1",
+      iconText: "构",
       badge: "NEW",
       platforms: ["Windows 11", "Linux", "Web / SQLite"],
       description:
@@ -202,69 +249,142 @@ const FALLBACK_DATA = {
       ],
       downloads: [
         {
-          label: "GitHub Releases / Win11 发行包",
+          label: "下载 Windows 11 安装版 (.exe · 75MB)",
           platform: "Windows 11 x64",
           primary: true,
-          url: "https://github.com/caballerodelespejo123-netizen/KnowledgeBase/releases",
+          url: "https://github.com/caballerodelespejo123-netizen/KnowledgeBase/releases/download/v1.0.0/KnowFrame-1.0.0-win11-x64-setup.exe",
+          note: "NSIS 标准安装程序（创建桌面与开始菜单快捷方式）",
         },
         {
-          label: "GitHub Actions 云端构建 (.exe)",
-          platform: "CI Build",
+          label: "下载 Windows 11 便携版 (.exe / .zip)",
+          platform: "Windows 11 Portable",
           primary: false,
-          url: "https://github.com/caballerodelespejo123-netizen/KnowledgeBase/actions",
+          url: "https://github.com/caballerodelespejo123-netizen/KnowledgeBase/releases/download/v1.0.0/KnowFrame-1.0.0-win11-x64-portable.exe",
+          note: "免安装单文件便携版（Releases 另含绿色 .zip）",
         },
         {
-          label: "GitHub 仓库 / 本地运行源码",
-          platform: "Linux / Web / Source",
+          label: "下载 Linux AppImage (.AppImage · 102MB)",
+          platform: "Linux x64",
+          primary: false,
+          url: "https://github.com/caballerodelespejo123-netizen/KnowledgeBase/releases/download/v1.0.0/KnowFrame-1.0.0-linux-x64.AppImage",
+          note: "赋权 chmod +x 后即可在主流 Linux 发行版直接运行",
+        },
+        {
+          label: "GitHub 仓库 / 源码",
+          platform: "GitHub Repo",
           primary: false,
           url: "https://github.com/caballerodelespejo123-netizen/KnowledgeBase",
+          note: "Electron + Vite + React + SQLite WASM 完整工程",
         },
       ],
       installGuide: [
-        "Windows 11 桌面版：从仓库 Releases 或本地 release/ 目录获取 知构知识库-1.0.0-win11-x64.zip，解压后双击 知构知识库.exe 即可使用。",
-        "本地打包 Windows 11 安装包：在项目根目录运行 npm install && npm run dist:win 生成 setup.exe 与 portable.exe（Linux 环境可执行 npm run dist:win:zip）。",
-        "Linux / 浏览器快速运行：执行 npm install && npm run dev 启动 Electron 客户端，或 npm run dev:web 直接在浏览器离线运行。",
+        "Windows 11：运行 KnowFrame-1.0.0-win11-x64-setup.exe 安装，或直接运行 portable.exe / 解压 KnowFrame-1.0.0-win11-x64.zip 免安装使用。",
+        "Linux：下载 KnowFrame-1.0.0-linux-x64.AppImage 后执行 chmod +x KnowFrame-1.0.0-linux-x64.AppImage && ./KnowFrame-1.0.0-linux-x64.AppImage。",
+        "浏览器源码运行：克隆仓库后执行 npm install && npm run dev:web 即可在浏览器离线使用。",
       ],
-      quickCommand: "cd /home/liber-yy/文档/projects/开发/TOOLS/KnowledgeBase && npm run dev",
+      quickCommand: "git clone https://github.com/caballerodelespejo123-netizen/KnowledgeBase.git && cd KnowledgeBase && npm install && npm run dev",
+    },
+    {
+      id: "project-management",
+      name: "ProjectManagement",
+      subtitle: "序库 Folio · 极简跨行业项目管理与文件归档 · 14+ 行业模板 · SHA-256 封存",
+      version: "v1.0.0",
+      updatedAt: "2026-12-22",
+      category: "项目管理",
+      group: "utility",
+      accent: "#14B8A6",
+      accentSecondary: "#3B82F6",
+      iconText: "序",
+      badge: "NEW",
+      platforms: ["Android", "Windows 11", "Linux"],
+      description:
+        "序库 Folio 是一款面向 Android、Windows 11 与 Linux 三端的极简跨行业项目管理与文件归档工具（Flutter 原生构建）。内置 14+ 行业开箱目录与属性模板，支持统一工作区与原地纳管大文件目录双模式、里程碑时间轴与跨项目甘特概览、SHA-256 校验封存归档与一键 .zip 导出，明文 .folio/project.json 天然适配三端自由同步。",
+      highlights: [
+        "14+ 行业开箱模板（工程设计/科研/财务/医学/案件/创作/游戏等），自动预置标准目录树、属性字段与结项核对清单",
+        "双模式真实文件系统管理：统一工作区自动建树，或原地绑定现有大目录不复制不移动原文件，支持版本标签与内置预览",
+        "整体规划与时间节点追踪：支持交付物清单、规划变更日志、项目里程碑子任务与跨项目全局甘特提醒",
+        "只读封存归档与安全校验：结项自动计算全文件 SHA-256 校验码生成归档清单并导出 .zip，明文元数据适配 Syncthing / NAS 三端同步",
+      ],
+      downloads: [
+        {
+          label: "下载 Windows 11 版 (.zip · 12.5MB)",
+          platform: "Windows 11 x64",
+          primary: true,
+          url: "https://github.com/caballerodelespejo123-netizen/ProjectManagement/releases/download/v1.0.0/Folio-Windows11-x64.zip",
+          note: "原生 Flutter Windows 11 桌面绿色包，解压即用",
+        },
+        {
+          label: "下载 Android 正式版 (.apk · 55MB)",
+          platform: "Android",
+          primary: false,
+          url: "https://github.com/caballerodelespejo123-netizen/ProjectManagement/releases/download/v1.0.0/Folio-Android-release.apk",
+          note: "Android 手机 / 平板 Release 正式安装包",
+        },
+        {
+          label: "下载 Linux 桌面版 (.tar.gz · 10.5MB)",
+          platform: "Linux x64",
+          primary: false,
+          url: "https://github.com/caballerodelespejo123-netizen/ProjectManagement/releases/download/v1.0.0/Folio-Linux-x64.tar.gz",
+          note: "Ubuntu / Debian 原生 GTK Linux x64 发行包",
+        },
+        {
+          label: "GitHub 仓库 / Flutter 源码",
+          platform: "GitHub Repo",
+          primary: false,
+          url: "https://github.com/caballerodelespejo123-netizen/ProjectManagement",
+          note: "完整 Flutter 跨端源码与三端 CI 构建工作流",
+        },
+      ],
+      installGuide: [
+        "Windows 11：下载并解压 Folio-Windows11-x64.zip，运行目录内的 folio_pm.exe 即可开始管理项目工作区。",
+        "Android：下载 Folio-Android-release.apk 直接安装；配合 Syncthing / OneDrive 同步工作区文件夹即可无缝衔接桌面端。",
+        "Linux：解压 Folio-Linux-x64.tar.gz 后运行 ./folio_pm 启动原生桌面客户端。",
+      ],
+      quickCommand: "git clone https://github.com/caballerodelespejo123-netizen/ProjectManagement.git && cd ProjectManagement && flutter pub get && flutter run",
     },
     {
       id: "try-dress",
       name: "TryDress",
       subtitle: "ATELIER 轻奢 AI 虚拟试衣 · 3D 雕塑人台 · 9 大叠穿品类 · 网页 / 移动 PWA",
       version: "v1.0.0",
-      updatedAt: "2026-12-19",
+      updatedAt: "2026-12-22",
       category: "AI 试衣",
       group: "utility",
+      accent: "#E879F9",
+      accentSecondary: "#60A5FA",
+      iconText: "衣",
       badge: "NEW",
       platforms: ["Windows 11", "Linux", "Web / Mobile PWA"],
       description:
-        "ATELIER · TryDress 是一款轻奢杂志编辑感全栈 AI 虚拟试衣软件（FastAPI + React + Three.js），融合通透磨砂玻璃拟态交互，支持桌面端宽屏工作台与手机端 PWA 安装。支持个人正脸/全身人像与三维身型档案、9 大造型品类智能叠穿、精选品牌库与自定义单品导入，以及精修棚拍、Three.js 360° 3D 雕塑人台与真实环境多模式渲染。",
+        "ATELIER · TryDress 是一款轻奢杂志编辑感全栈 AI 虚拟试衣软件（FastAPI + React + Three.js），融合通透磨砂玻璃拟态交互，支持桌面端宽屏工作台与手机端 PWA 安装。支持个人正脸/全身人像与三维身型档案、9 大造型品类智能叠穿、THE ROW / LEMAIRE / CELINE 等精选品牌库与自定义单品导入，以及精修棚拍、Three.js 360° 3D 雕塑人台与真实环境多模式渲染。",
       highlights: [
         "个人人像与三维身型档案：导入正脸/全身照并精调身高、三围、肩宽与肤色，实时驱动 3D 人台比例",
-        "9 大造型维度全品类智能叠穿，内置轻奢品牌目录并支持自定义品牌与单品导入（本地 SQLite 持久化）",
+        "9 大造型维度全品类智能叠穿（上装/下装/连体/裙装/鞋履/帽饰/发型/眼镜/配饰），内置轻奢目录并支持自定义品牌与单品导入（本地 SQLite 持久化）",
         "三模视觉预览：4 组布光精修棚拍（含原图对比滑块）+ Three.js 360° 3D 立体人台/GLB 直载 + 4 组实景环境光匹配",
-        "混合 AI 引擎架构：零密钥内置 Atelier 引擎开箱即用，可随时接入 Gemini Image / OpenAI gpt-image-1 / ComfyUI 并自动平滑回退",
+        "混合 AI 引擎架构：零密钥内置 Atelier 引擎开箱即用，可随时接入 Gemini Image / OpenAI gpt-image-1 / ComfyUI / 云端 3D 服务并自动平滑回退",
       ],
       downloads: [
         {
-          label: "GitHub 仓库 / 全栈源码",
-          platform: "Web / Mobile PWA",
+          label: "下载 Web / Mobile PWA 完整运行包 (.zip · 9.7MB)",
+          platform: "Win11 / Linux / PWA",
           primary: true,
-          url: "https://github.com/caballerodelespejo123-netizen/TryDress",
+          url: "https://github.com/caballerodelespejo123-netizen/TryDress/releases/download/v1.0.0/TryDress-v1.0.0-Web-PWA.zip",
+          note: "含预构建前端、FastAPI 后端与双端一键启动脚本（免 Node.js）",
         },
         {
-          label: "打开本地试衣工作台 (localhost:8000)",
-          platform: "Local Server",
+          label: "GitHub 仓库 / 全栈源码",
+          platform: "GitHub Repo",
           primary: false,
-          url: "http://localhost:8000",
+          url: "https://github.com/caballerodelespejo123-netizen/TryDress",
+          note: "FastAPI + Vite + React + Three.js 完整全栈源码",
         },
       ],
       installGuide: [
-        "安装前端依赖：在项目目录运行 npm run install:frontend（Python 环境需安装 FastAPI / Uvicorn）。",
-        "生产单端口一键启动：执行 npm run build && npm start，浏览器访问 http://localhost:8000 即可体验完整 AI 试衣与 3D 人台。",
-        "移动端 PWA 与云端 AI 引擎：手机在同一局域网访问本机 8000 端口可添加到主屏幕；点击右上角「AI 引擎」可按需填入 Gemini / OpenAI / ComfyUI API Key。",
+        "免 Node.js 一键运行：下载并解压 TryDress-v1.0.0-Web-PWA.zip，Linux 执行 ./start_linux.sh，Windows 11 双击 start_win11.bat，访问 http://localhost:8000。",
+        "从源码构建：克隆仓库后执行 npm run install:frontend && npm run build && npm start 启动生产单端口服务。",
+        "移动端 PWA 与云端 AI 引擎：手机在同一局域网访问本机 8000 端口可添加到主屏幕作为 App；点击右上角「AI 引擎」可按需填入 Gemini / OpenAI / ComfyUI API Key。",
       ],
-      quickCommand: "cd /home/liber-yy/文档/projects/开发/TOOLS/TryDress && npm run build && npm start",
+      quickCommand: "git clone https://github.com/caballerodelespejo123-netizen/TryDress.git && cd TryDress && npm run install:frontend && npm run build && npm start",
     },
   ],
 };
@@ -433,7 +553,7 @@ const I18N = {
     navShowcase: "工具展台",
     navNews: "实时速报",
     navAbout: "关于",
-    heroDesc: "精心打磨的桌面与跨端软件合集 —— 翻译、阅读、知识管理、剪贴板与 AI 试衣，全部开源免费下载，并支持在线交互预览。",
+    heroDesc: "精心打磨的桌面与跨端软件合集 —— 翻译、阅读、知识管理、项目管理、剪贴板与 AI 试衣，全部开源免费下载，并支持多平台原生发行包。",
     statApps: "款自研应用",
     statPlatforms: "覆盖平台",
     statScenes: "实时粒子场景",
@@ -522,7 +642,7 @@ const I18N = {
     navShowcase: "Showcase",
     navNews: "Live Wire",
     navAbout: "About",
-    heroDesc: "A hand-crafted collection of desktop & cross-platform software — translation, reading, knowledge, clipboard and AI try-on. Open source, free to download, with live interactive previews.",
+    heroDesc: "A hand-crafted collection of desktop & cross-platform software — translation, reading, knowledge, project management, clipboard and AI try-on. Open source with native multi-platform releases.",
     statApps: "Indie apps",
     statPlatforms: "Platforms",
     statScenes: "Live particle scenes",
@@ -566,8 +686,9 @@ const TOOLS_EN = {
       "Pluggable LLM providers (DeepSeek / OpenAI / Gemini / local Ollama) with vocabulary notebook export",
     ],
     downloads: [
-      "Download Windows 11 (.zip)",
-      "GitHub Repo / Linux Source",
+      "Download Windows 11 Bundle (.zip · 40MB)",
+      "Download Linux Portable (.tar.gz)",
+      "GitHub Repository / Source",
     ],
     installGuide: [
       "Windows 11: Unzip DeskTranslate-Win11.zip and double-click DeskTranslate.exe to run silently in the system tray.",
@@ -578,24 +699,24 @@ const TOOLS_EN = {
   "vellan": {
     subtitle: "Cross-Platform Reading & Notes Companion · Windows 11 / Android / iOS / Offline Single-File",
     category: "READING & NOTES",
-    platforms: ["Windows 11", "Android", "Web / Offline"],
+    platforms: ["Windows 11", "Android", "iOS / Web / Offline"],
     description:
-      "Lightweight cross-platform reader and note-package companion, distributed for Windows 11 desktop, Android APK, offline single-file HTML, and Web — complete with local library management and PDF export.",
+      "Lightweight cross-platform reader and note-package companion with blank-note page editor, manual save controls, local library management and PDF export — distributed across Windows 11, Android APK, offline single-file HTML, Web, and Android/iOS native projects.",
     highlights: [
-      "Multi-platform coverage: Windows 11 x64 package, Android APK, Web, and offline single-file edition",
-      "Built-in distraction-free reader, local Library, structured Note Packages, and PDF export",
-      "All release bundles hosted directly on GitHub Releases for one-click download",
+      "Full multi-platform releases: Windows 11 x64 desktop bundle, Android APK, Web, offline single-file HTML & iOS Xcode project",
+      "Built-in distraction-free reader, local Library, blank-note page editor & structured Note Packages",
+      "Manual save controls, excerpt archiving & crisp PDF export — all hosted via direct GitHub Releases",
     ],
     downloads: [
-      "Download Windows 11 (.zip · 131MB)",
-      "Download Android APK (.apk)",
+      "Download Windows 11 (.zip · 130MB)",
+      "Download Android APK (.apk · 11MB)",
       "Download Offline Single-File (.zip)",
-      "GitHub Releases / All Packages",
+      "GitHub Repo & All 7 Packages",
     ],
     installGuide: [
       "Windows 11: Download and unzip Vellan-Windows11-x64.zip, then run the main executable.",
       "Android: Download and install Vellan-Android-debug.apk directly on your device.",
-      "Offline / Web: Unzip Vellan-Offline-SingleFile.zip and open the HTML file in any browser.",
+      "Offline / Web / iOS: Unzip Vellan-Offline-SingleFile.zip or Vellan-Web.zip in any browser; iOS Xcode project is also included in Releases.",
     ],
   },
   "copy-remember": {
@@ -611,12 +732,13 @@ const TOOLS_EN = {
       "Native Win11 global hotkey (Ctrl+Alt+V) + GNOME Shell 45–48 Wayland live clipboard bridge extension",
     ],
     downloads: [
-      "Download Windows 11 (.exe)",
-      "Download Linux Build / Source",
+      "Download Windows 11 Portable (.exe)",
+      "Download Linux Release (.tar.gz)",
+      "GitHub Repository / Source",
     ],
     installGuide: [
-      "Windows 11: Download and run CopyRemember.exe directly (global summon hotkey: Ctrl+Alt+V), or build via scripts\\build_win11.bat.",
-      "Linux (Ubuntu / GNOME): Install python3-pyqt5 and run ./scripts/run_linux.sh; for GNOME Wayland live tracking run ./scripts/install_gnome_bridge.sh and re-login once.",
+      "Windows 11: Download and run CopyRemember-Win11-x64.exe directly (global summon hotkey: Ctrl+Alt+V).",
+      "Linux (Ubuntu / GNOME): Extract CopyRemember-Linux-x64.tar.gz and run ./CopyRemember; for GNOME Wayland live tracking run ./scripts/install_gnome_bridge.sh and re-login once.",
       "Clicking close minimizes to the tray to keep recording; press Ctrl+Q or right-click tray icon to quit.",
     ],
   },
@@ -633,9 +755,10 @@ const TOOLS_EN = {
       "Region-select offline OCR for diagrams/flowcharts, 5-dimension paper notes & KaTeX LaTeX equation rendering",
     ],
     downloads: [
-      "Download Windows 11 Light (.exe)",
-      "Download Linux Browser Edition (.tar.gz)",
-      "GitHub Repo / Build from Source",
+      "Download Windows 11 Light (.exe · 11MB)",
+      "Download Linux Browser Edition (.tar.gz · 4.3MB)",
+      "Download Windows 11 Archive (.zip)",
+      "GitHub Repository / Source",
     ],
     installGuide: [
       "Windows 11: Double-click PaperReadingStudio-Light-Windows11-x64.exe to launch local server and auto-open http://127.0.0.1:4175/.",
@@ -644,7 +767,7 @@ const TOOLS_EN = {
     ],
   },
   "knowledge-base": {
-    subtitle: "KnowFrame Knowledge Base · Problem Notes · Bi-Links · Framework Graph · Win11 Fluent",
+    subtitle: "KnowFrame Knowledge Base · Problem Notes · Bi-Links · Framework Graph · Win11 / Linux",
     category: "KNOWLEDGE GRAPH",
     platforms: ["Windows 11", "Linux", "Web / SQLite"],
     description:
@@ -656,14 +779,39 @@ const TOOLS_EN = {
       "100% offline local SQLite (knowledge.db) + Ctrl+K instant full-text search, Obsidian/Typora Markdown tree export & full .zip backup/restore",
     ],
     downloads: [
-      "GitHub Releases / Win11 Packages",
-      "GitHub Actions Cloud Build (.exe)",
-      "GitHub Repo / Local Source",
+      "Download Windows 11 Installer (.exe · 75MB)",
+      "Download Windows 11 Portable (.exe)",
+      "Download Linux AppImage (.AppImage · 102MB)",
+      "GitHub Repository / Source",
     ],
     installGuide: [
-      "Windows 11: Download 知构知识库-1.0.0-win11-x64.zip from Releases or local release/, unzip and launch 知构知识库.exe.",
-      "Build Win11 Installers: Run npm install && npm run dist:win to build setup.exe & portable.exe (or npm run dist:win:zip on Linux).",
-      "Linux / Browser Preview: Run npm install && npm run dev for Electron desktop mode, or npm run dev:web for offline browser SQLite WASM mode.",
+      "Windows 11: Run KnowFrame-1.0.0-win11-x64-setup.exe to install, or launch portable.exe / unzip KnowFrame-1.0.0-win11-x64.zip with zero installation.",
+      "Linux: Download KnowFrame-1.0.0-linux-x64.AppImage, run chmod +x KnowFrame-1.0.0-linux-x64.AppImage && ./KnowFrame-1.0.0-linux-x64.AppImage.",
+      "Web / Source: Clone the repo and run npm install && npm run dev:web for offline SQLite WASM browser mode.",
+    ],
+  },
+  "project-management": {
+    subtitle: "Folio · Cross-Industry Project & File Archiving · 14+ Templates · SHA-256 Sealed Archive",
+    category: "PROJECT MANAGEMENT",
+    platforms: ["Android", "Windows 11", "Linux"],
+    description:
+      "Folio is a minimalist cross-industry project management and file archiving suite built natively with Flutter for Android, Windows 11, and Linux. Ships with 14+ industry templates, unified or bind-in-place filesystem management, milestone timelines & cross-project Gantt overview, read-only SHA-256 verified archival manifests, and plain-text .folio/project.json metadata ready for Syncthing / NAS sync.",
+    highlights: [
+      "14+ ready-to-use industry templates (Engineering, Research, Finance, Medical, Legal, Writing, Game Dev) with preset folder trees, custom fields & closure checklists",
+      "Dual real-filesystem modes: auto-structured unified workspace or bind existing large directories in place without moving files, with status tags & previews",
+      "End-to-end project planning: deliverables, revision logs, nested milestone subtasks & cross-project global Gantt deadline alerts",
+      "Read-only archival sealing with automatic SHA-256 checksums, ARCHIVE_MANIFEST export & one-click portable .zip bundles synced cleanly across 3 platforms",
+    ],
+    downloads: [
+      "Download Windows 11 (.zip · 12.5MB)",
+      "Download Android Release (.apk · 55MB)",
+      "Download Linux x64 (.tar.gz · 10.5MB)",
+      "GitHub Repository / Flutter Source",
+    ],
+    installGuide: [
+      "Windows 11: Download and unzip Folio-Windows11-x64.zip, then run folio_pm.exe to set up your project workspace.",
+      "Android: Install Folio-Android-release.apk directly; pair with Syncthing / OneDrive to keep project folders seamlessly synced with desktop.",
+      "Linux: Extract Folio-Linux-x64.tar.gz and run ./folio_pm to launch the native GTK desktop app.",
     ],
   },
   "try-dress": {
@@ -679,12 +827,12 @@ const TOOLS_EN = {
       "Hybrid AI engine: zero-key built-in Atelier renderer works out of the box, with pluggable Gemini Image / OpenAI gpt-image-1 / ComfyUI & graceful fallback",
     ],
     downloads: [
-      "GitHub Repo / Full-Stack Source",
-      "Open Local Try-On Studio (localhost:8000)",
+      "Download Web / Mobile PWA Bundle (.zip · 9.7MB)",
+      "GitHub Repository / Full-Stack Source",
     ],
     installGuide: [
-      "Install Frontend Deps: Run npm run install:frontend inside TryDress (ensure Python FastAPI & Uvicorn are installed).",
-      "Single-Port Production Launch: Run npm run build && npm start, then open http://localhost:8000 in your browser.",
+      "Zero-Node Launch: Unzip TryDress-v1.0.0-Web-PWA.zip, run ./start_linux.sh (Linux) or start_win11.bat (Windows 11), and visit http://localhost:8000.",
+      "Build from Source: Clone the repo and run npm run install:frontend && npm run build && npm start.",
       "Mobile PWA & Cloud AI: Open your LAN IP:8000 on mobile to add as a PWA app; click AI Engine at top-right to plug in Gemini / OpenAI / ComfyUI keys.",
     ],
   },
@@ -694,7 +842,7 @@ function localizeTool(tool) {
   if (!tool) return tool;
   if (currentLang !== "en") return tool;
   const en = TOOLS_EN[tool.id];
-  const badgeEn = tool.badge === "推荐" ? "FEATURED" : tool.badge;
+  const badgeEn = tool.badge === "推荐" ? "FEATURED" : (tool.badge === "旗舰" ? "FLAGSHIP" : tool.badge);
   if (!en) return { ...tool, badge: badgeEn };
   return {
     ...tool,
@@ -5384,6 +5532,107 @@ function buildToolArtwork(tool) {
     );
   }
 
+  if (tool.id === "project-management") {
+    return wrapRelief(
+      // Layer 0 (Deep Architectural Teal-Sapphire Blueprint Grid)
+      `<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="pm-glow" cx="50%" cy="46%" r="60%">
+            <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.42"/>
+            <stop offset="50%" stop-color="#3b82f6" stop-opacity="0.22"/>
+            <stop offset="100%" stop-color="#060812" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="pm-grid" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#2dd4bf"/>
+            <stop offset="52%" stop-color="#38bdf8"/>
+            <stop offset="100%" stop-color="#818cf8"/>
+          </linearGradient>
+        </defs>
+        <rect width="480" height="300" fill="url(#pm-glow)"/>
+        <g opacity="0.20" stroke="url(#pm-grid)" stroke-width="0.9">
+          <line x1="48" y1="68" x2="432" y2="68"/>
+          <line x1="48" y1="124" x2="432" y2="124"/>
+          <line x1="48" y1="180" x2="432" y2="180"/>
+          <line x1="48" y1="236" x2="432" y2="236"/>
+          <line x1="120" y1="30" x2="120" y2="270" stroke-dasharray="3 5"/>
+          <line x1="240" y1="30" x2="240" y2="270" stroke-dasharray="3 5"/>
+          <line x1="360" y1="30" x2="360" y2="270" stroke-dasharray="3 5"/>
+        </g>
+      </svg>`,
+      // Layer 1 (Mid-Back Stacked Industry Archive Strata & Milestone Tracks)
+      `<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="pm-tab" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#0f3d47" stop-opacity="0.44"/>
+            <stop offset="100%" stop-color="#101b36" stop-opacity="0.54"/>
+          </linearGradient>
+        </defs>
+        <g transform="translate(240, 150)">
+          <path d="M-126,-62 L-72,-62 L-58,-74 L126,-74 L126,56 L-126,56 Z" fill="url(#pm-tab)" stroke="#2dd4bf" stroke-opacity="0.44" stroke-width="1.3" transform="translate(-14, -14)"/>
+          <path d="M-126,-56 L-64,-56 L-50,-68 L126,-68 L126,58 L-126,58 Z" fill="url(#pm-tab)" stroke="#60a5fa" stroke-opacity="0.54" stroke-width="1.4" transform="translate(14, 14)"/>
+          <text x="-112" y="-73" fill="#5eead4" fill-opacity="0.72" font-size="8.5" font-family="monospace">01 · R&amp;D</text>
+          <text x="64" y="-73" fill="#93c5fd" fill-opacity="0.72" font-size="8.5" font-family="monospace">14+ TEMPLATES</text>
+        </g>
+      </svg>`,
+      // Layer 2 (Embossed Translucent Folio Archive Console & Gantt Milestone Bars)
+      `<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="pm-card" x1="10%" y1="0%" x2="90%" y2="100%">
+            <stop offset="0%" stop-color="#133d46" stop-opacity="0.52"/>
+            <stop offset="50%" stop-color="#14274a" stop-opacity="0.56"/>
+            <stop offset="100%" stop-color="#0d162c" stop-opacity="0.62"/>
+          </linearGradient>
+          <linearGradient id="pm-stroke" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#99f6e4" stop-opacity="0.92"/>
+            <stop offset="48%" stop-color="#38bdf8" stop-opacity="0.86"/>
+            <stop offset="100%" stop-color="#818cf8" stop-opacity="0.82"/>
+          </linearGradient>
+          <linearGradient id="pm-bar1" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#2dd4bf"/>
+            <stop offset="100%" stop-color="#38bdf8"/>
+          </linearGradient>
+          <linearGradient id="pm-bar2" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#38bdf8"/>
+            <stop offset="100%" stop-color="#818cf8"/>
+          </linearGradient>
+        </defs>
+        <g transform="translate(240, 152)">
+          <path d="M-98,-48 L-40,-48 L-26,-62 L98,-62 L98,64 L-98,64 Z" fill="url(#pm-card)" stroke="url(#pm-stroke)" stroke-width="2" stroke-linejoin="round"/>
+          <text x="-80" y="-26" fill="#99f6e4" font-size="10" font-family="monospace" font-weight="700">序库 FOLIO · ARCHIVE</text>
+          <line x1="-80" y1="-15" x2="80" y2="-15" stroke="#2dd4bf" stroke-opacity="0.38" stroke-width="1"/>
+          <!-- Gantt milestone bars -->
+          <rect x="-80" y="-2" width="160" height="11" rx="5.5" fill="#0f172a" fill-opacity="0.52"/>
+          <rect x="-80" y="-2" width="96" height="11" rx="5.5" fill="url(#pm-bar1)"/>
+          <rect x="-80" y="18" width="160" height="11" rx="5.5" fill="#0f172a" fill-opacity="0.52"/>
+          <rect x="-44" y="18" width="102" height="11" rx="5.5" fill="url(#pm-bar2)"/>
+          <rect x="-80" y="38" width="160" height="11" rx="5.5" fill="#0f172a" fill-opacity="0.52"/>
+          <rect x="-14" y="38" width="84" height="11" rx="5.5" fill="url(#pm-stroke)" fill-opacity="0.88"/>
+          <!-- Milestone nodes -->
+          <circle cx="16" cy="3.5" r="3.4" fill="#ffffff"/>
+          <circle cx="58" cy="23.5" r="3.4" fill="#ffffff"/>
+          <circle cx="70" cy="43.5" r="3.4" fill="#ffffff"/>
+        </g>
+      </svg>`,
+      // Layer 3 (Floating SHA-256 Seal Medallion & Cross-Platform Telemetry Pill)
+      `<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="pm-gem" cx="35%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="45%" stop-color="#5eead4"/>
+            <stop offset="100%" stop-color="#3b82f6"/>
+          </radialGradient>
+        </defs>
+        <g transform="translate(240, 152)">
+          <circle cx="76" cy="-42" r="7" fill="url(#pm-gem)" stroke="#ffffff" stroke-opacity="0.78" stroke-width="1.1"/>
+          <rect x="-58" y="-86" width="116" height="20" rx="10" fill="#0f172a" fill-opacity="0.54" stroke="#2dd4bf" stroke-opacity="0.66" stroke-width="1"/>
+          <text x="0" y="-72.5" text-anchor="middle" fill="#99f6e4" font-size="9.5" font-family="monospace" font-weight="700">SHA-256 SEALED</text>
+        </g>
+        <rect x="148" y="242" width="184" height="20" rx="10" fill="#0f172a" fill-opacity="0.48" stroke="#38bdf8" stroke-opacity="0.54" stroke-width="1"/>
+        <text x="240" y="255.5" text-anchor="middle" fill="#bae6fd" font-size="9.5" font-family="monospace">ANDROID · WIN11 · LINUX</text>
+      </svg>`
+    );
+  }
+
   if (tool.id === "try-dress") {
     return wrapRelief(
       // Layer 0 (Deep Luminous Atelier Orchid-Sapphire Glow & Tailor Scale Grid)
@@ -5667,8 +5916,9 @@ function renderTools() {
     "paper-translation": 1,
     "knowledge-base": 2,
     "try-dress": 3,
-    "desk-translate": 4,
-    "copy-remember": 5,
+    "project-management": 4,
+    "desk-translate": 5,
+    "copy-remember": 6,
   };
 
   const ordered = [...filtered].sort((a, b) => (CARD_ORDER[a.id] ?? 99) - (CARD_ORDER[b.id] ?? 99));

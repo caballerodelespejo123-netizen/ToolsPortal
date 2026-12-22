@@ -6,16 +6,15 @@
 
 ## 一、内容与链接完善（高优先级）
 
-- [ ] **1. 补齐仓库与 Release 下载直链**
-  - 为尚未建仓的本地应用（`TryDress`、`CopyRemember`、`PaperTranslation`）创建独立公开仓库并推送源码。
-  - 将 `DeskTranslate` 主下载按钮从 Actions 页面替换为固定 Release 直链。
-  - 确认 `KnowledgeBase` 云端 Windows 11 构建状态并补齐 Release 附件，确保展台上每一个下载按钮均无 404。
-- [ ] **2. 清理详情弹窗中的本机绝对路径**
-  - 将 `tools.json` 与 `app.js`（`FALLBACK_DATA`）中的 `quickCommand` 从本机目录路径（如 `cd /home/...`）替换为面向所有访客可用的通用启动命令（如 `git clone ... && npm start`）。
-- [ ] **3. 确保「100% 源码公开」名副其实**
-  - 待第 1 项所有仓库全部建仓并设为公开后，确认展台展示的全部应用均可直接浏览源码并自由下载。
+- [x] **1. 补齐仓库与 Release 下载直链（已完成）**
+  - 已为全部 7 款应用（`Vellan`、`PaperTranslation`、`KnowledgeBase`、`ProjectManagement`、`TryDress`、`DeskTranslate`、`CopyRemember`）建立独立公开 GitHub 仓库并推送当前版本纯净源码（统一作者身份）。
+  - 全部 7 款应用均已发布 GitHub Releases（含 Windows 11 / Linux / Android / Web PWA 多平台发行包），展台所有下载按钮均指向固定直链。
+- [x] **2. 清理详情弹窗中的本机绝对路径（已完成）**
+  - 已将 `tools.json` 与 `app.js`（`FALLBACK_DATA`）中的 `quickCommand` 替换为面向所有访客可用的标准 `git clone` 通用启动命令。
+- [x] **3. 确保「100% 源码公开」名副其实（已完成）**
+  - 全部 7 款展示应用及独立前端 `ToolsPortal` 均已公开托管于 GitHub，源码与多平台发行包均可自由访问下载。
 - [ ] **4. 统一品牌名称与元信息**
-  - 统一 `tools.json`（`POCRO Tools`）与页面标题/导航/页脚（`POCRO LABS`）的品牌命名，并根据个人 GitHub 账号决定是否更换品牌名。
+  - 已将 `tools.json` 中的站点名统一为 `POCRO LABS`；后续可按需自定义品牌名称与个人简介。
 
 ---
 

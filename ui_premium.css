@@ -589,6 +589,7 @@ html.js-reveal .reveal.in-view { opacity: 1; translate: 0 0; }
    Premium Bento Cards
    ========================================================================== */
 .deck-list { gap: 18px; }
+.deck-list[data-count="7"] { grid-template-rows: 300px 300px 316px; }
 .deck-list[data-count="6"] { grid-template-rows: 300px 300px 316px; }
 .deck-list[data-count="5"] { grid-template-rows: 300px 312px; }
 .deck-list[data-count="4"] { grid-template-rows: 312px 300px; }
