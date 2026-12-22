@@ -1,0 +1,295 @@
+{
+  "site": {
+    "brand": "POCRO Tools",
+    "tagline": "独立开发的轻量桌面与效率小工具合集",
+    "author": "POCRO",
+    "github": "https://github.com/caballerodelespejo123-netizen"
+  },
+  "tools": [
+    {
+      "id": "desk-translate",
+      "name": "DeskTranslate",
+      "subtitle": "桌面辅助翻译 · 多语种音标发音 · 47 种古文字 · 自选大模型",
+      "version": "v1.2.0",
+      "updatedAt": "2026-12-17",
+      "category": "效率翻译",
+      "group": "utility",
+      "accent": "#3B82F6",
+      "accentSecondary": "#6366F1",
+      "iconText": "译",
+      "badge": "推荐",
+      "platforms": ["Windows 11", "Linux", "Chrome / Edge 扩展"],
+      "description": "后台常驻的跨应用悬浮翻译卡片。支持浏览器右键菜单、Win11 原生全局快捷键 (Alt+T) 与双按 Ctrl+C 划词；内置免费翻译源及 DeepSeek / GPT / Gemini / Qwen / 本地 Ollama 大模型，支持德/韩/日/希腊/克丘亚/纳瓦特尔等小语种与 47 种古文字音标发音。",
+      "highlights": [
+        "浏览器原生右键翻译 + Win11 全局快捷键 Alt+T + 双按 Ctrl+C",
+        "多语种 IPA 音标与点击发声（有道 / 百度 / Wiktionary / Win11 原生音频）",
+        "47 种古文字与古典语言自动识别（古汉语、拉丁、西夏、楔形文字、亚述语等）",
+        "支持自主选择大模型（DeepSeek / OpenAI / Gemini / Ollama 等）与生词本导出"
+      ],
+      "downloads": [
+        {
+          "label": "下载 Windows 11 版 (.zip)",
+          "platform": "Windows 11 x64",
+          "primary": true,
+          "url": "https://github.com/caballerodelespejo123-netizen/DeskTranslate/actions",
+          "note": "含 DeskTranslate.exe 与浏览器右键插件"
+        },
+        {
+          "label": "GitHub 仓库 / Linux 源码",
+          "platform": "Linux / 源码",
+          "primary": false,
+          "url": "https://github.com/caballerodelespejo123-netizen/DeskTranslate",
+          "note": "Python 3.10+ & PyQt5 直接运行"
+        }
+      ],
+      "installGuide": [
+        "Windows 11：解压 DeskTranslate-Win11.zip 后直接双击 DeskTranslate.exe 即可在右下角托盘运行。",
+        "浏览器右键插件：打开 chrome://extensions 或 edge://extensions → 开启开发者模式 → 加载解压包中的 browser_extension 文件夹。",
+        "大模型配置：点击弹窗右上角 ⚙ →「大模型 (LLM) 配置」，填入 API Key 或切换免 Key 的本地 Ollama。"
+      ],
+      "quickCommand": "cd /home/liber-yy/文档/projects/开发/TOOLS/translation_tools && python3 main.py --show"
+    },
+    {
+      "id": "vellan",
+      "name": "Vellan",
+      "subtitle": "跨端阅读与笔记伴侣 · Windows 11 / Android / iOS / 离线单文件",
+      "version": "v1.0.0",
+      "updatedAt": "2026-12-17",
+      "category": "阅读笔记",
+      "group": "reading",
+      "accent": "#06B6D4",
+      "accentSecondary": "#8B5CF6",
+      "iconText": "V",
+      "badge": "NEW",
+      "platforms": ["Windows 11", "Android", "Web / 离线版"],
+      "description": "跨端轻量阅读器与笔记包工具，提供 Windows 11 桌面端、Android APK、离线单文件版与 Web 版多端发行包，支持 PDF 导出与本地书库管理。",
+      "highlights": [
+        "多端覆盖：Windows 11 x64 桌面包、Android APK、Web 与离线单文件版",
+        "内置阅读器、本地书库（Library）、笔记包（Note Package）与 PDF 导出",
+        "所有发行包托管于 GitHub Releases，高速直链一键下载"
+      ],
+      "downloads": [
+        {
+          "label": "下载 Windows 11 版 (.zip · 131MB)",
+          "platform": "Windows 11 x64",
+          "primary": true,
+          "url": "https://github.com/caballerodelespejo123-netizen/Vellan/releases/download/v1.0.0/Vellan-Windows11-x64.zip",
+          "note": "开箱即用 Windows 11 x64 完整包"
+        },
+        {
+          "label": "下载 Android 安装包 (.apk)",
+          "platform": "Android",
+          "primary": false,
+          "url": "https://github.com/caballerodelespejo123-netizen/Vellan/releases/download/v1.0.0/Vellan-Android-debug.apk",
+          "note": "直接安装至 Android 设备"
+        },
+        {
+          "label": "下载离线单文件版 (.zip)",
+          "platform": "跨平台 / 浏览器",
+          "primary": false,
+          "url": "https://github.com/caballerodelespejo123-netizen/Vellan/releases/download/v1.0.0/Vellan-Offline-SingleFile.zip",
+          "note": "解压后双击 HTML 离线即用"
+        },
+        {
+          "label": "GitHub 仓库 / 全部发行包",
+          "platform": "GitHub Releases",
+          "primary": false,
+          "url": "https://github.com/caballerodelespejo123-netizen/Vellan/releases/tag/v1.0.0",
+          "note": "含 Web 版、Android/iOS 工程包与全部源码"
+        }
+      ],
+      "installGuide": [
+        "Windows 11：下载 Vellan-Windows11-x64.zip 解压后直接运行主程序。",
+        "Android：下载 Vellan-Android-debug.apk 直接安装。",
+        "离线 / Web：下载 Vellan-Offline-SingleFile.zip 解压后用任意浏览器打开即可。"
+      ],
+      "quickCommand": ""
+    },
+    {
+      "id": "copy-remember",
+      "name": "CopyRemember",
+      "subtitle": "跨平台剪贴板历史助手 · 文本/截图持久记录 · 置顶去重 · Win11 / Linux",
+      "version": "v1.0.0",
+      "updatedAt": "2026-12-18",
+      "category": "效率剪贴板",
+      "group": "utility",
+      "accent": "#38BDF8",
+      "accentSecondary": "#818CF8",
+      "iconText": "C",
+      "badge": "NEW",
+      "platforms": ["Windows 11", "Linux", "GNOME Wayland"],
+      "description": "轻量级跨平台桌面剪贴板历史记录助手，后台托盘常驻自动捕获复制的纯文本与截图图片。内置 SQLite 本地持久化与自动去重、置顶保护、实时检索与 Ctrl+1~9 一键写回剪贴板；支持 Win11 原生全局快捷键 (Ctrl+Alt+V) 与 Ubuntu GNOME Wayland 实时桥接扩展。",
+      "highlights": [
+        "文本 + 截图图片双记录（PNG 无损本地缓存、缩略图列表与大图预览）",
+        "SQLite 本地持久化与自动去重、复制次数统计、置顶保护与实时搜索",
+        "默认关闭最小化到托盘后台常驻，支持 Ctrl+1~9 一键写回剪贴板与防回环",
+        "Win11 原生全局呼出快捷键 (Ctrl+Alt+V) + GNOME Shell 45–48 Wayland 实时监听桥接"
+      ],
+      "downloads": [
+        {
+          "label": "下载 Windows 11 版 (.exe)",
+          "platform": "Windows 11 x64",
+          "primary": true,
+          "url": "https://github.com/caballerodelespejo123-netizen/CopyRemember/releases/latest",
+          "note": "单文件绿色版 CopyRemember.exe（免安装 Python）"
+        },
+        {
+          "label": "下载 Linux 发行版 / 源码",
+          "platform": "Linux x64 / Source",
+          "primary": false,
+          "url": "https://github.com/caballerodelespejo123-netizen/CopyRemember",
+          "note": "含 Ubuntu GNOME Wayland 桥接扩展与构建脚本"
+        }
+      ],
+      "installGuide": [
+        "Windows 11：下载 CopyRemember.exe 直接运行，或在源码目录双击 scripts\\build_win11.bat 一键打包；默认全局呼出快捷键 Ctrl+Alt+V。",
+        "Linux（Ubuntu / GNOME）：安装 python3-pyqt5 后运行 ./scripts/run_linux.sh；如需 GNOME Wayland 后台实时监听，执行 ./scripts/install_gnome_bridge.sh 并注销重登一次。",
+        "默认点击关闭按钮会最小化至系统托盘继续后台记录，按 Ctrl+Q 或托盘右键可彻底退出。"
+      ],
+      "quickCommand": "cd /home/liber-yy/文档/projects/开发/TOOLS/Copy_remember && ./scripts/run_linux.sh"
+    },
+    {
+      "id": "paper-translation",
+      "name": "Paper Translation",
+      "subtitle": "双语论文阅读与翻译工作台 · 保留双栏排版 · 本机模型/API · 导出译文 PDF",
+      "version": "v1.1.0",
+      "updatedAt": "2026-12-18",
+      "category": "学术翻译",
+      "group": "reading",
+      "accent": "#60A5FA",
+      "accentSecondary": "#A78BFA",
+      "iconText": "P",
+      "badge": "NEW",
+      "platforms": ["Windows 11", "Linux", "本地浏览器"],
+      "description": "面向科研论文的双语并排阅读、全文翻译与笔记工作台（Paper Reading Studio）。单文件免安装启动本机服务，保留原版 PDF 双栏排版、图表与公式；支持英/德/俄/日译中、本机 Qwen2.5 语义修正与试译、外部 OpenAI/DeepL API、框选流程图离线 OCR 翻译、LaTeX 结构化笔记与一键导出译文 PDF。",
+      "highlights": [
+        "单文件免安装启动本机服务（127.0.0.1:4175），无需 Electron、Node.js 或 Go 环境",
+        "保留原版 PDF 双栏排版、图片与公式，自动跳过参考文献并支持一键导出译文 PDF",
+        "支持英/德/俄/日译中、划线同步高亮、本机 Qwen2.5 语义修正及外部 OpenAI / DeepL API",
+        "支持框选图片/流程图离线 OCR 翻译、五维论文结构笔记提取与 KaTeX LaTeX 公式渲染"
+      ],
+      "downloads": [
+        {
+          "label": "下载 Windows 11 轻量版 (.exe)",
+          "platform": "Windows 11 x64",
+          "primary": true,
+          "url": "https://github.com/caballerodelespejo123-netizen/PaperTranslation/releases/latest",
+          "note": "单文件免安装 PaperReadingStudio-Light-Windows11-x64.exe"
+        },
+        {
+          "label": "下载 Linux 浏览器版 (.tar.gz)",
+          "platform": "Linux x64",
+          "primary": false,
+          "url": "https://github.com/caballerodelespejo123-netizen/PaperTranslation/releases/latest",
+          "note": "解压后运行 ./PaperReadingStudio-Linux-x64"
+        },
+        {
+          "label": "GitHub 仓库 / 源码构建",
+          "platform": "Source",
+          "primary": false,
+          "url": "https://github.com/caballerodelespejo123-netizen/PaperTranslation",
+          "note": "Node.js + Go 源码及可选离线 OCR 安装脚本"
+        }
+      ],
+      "installGuide": [
+        "Windows 11：双击 PaperReadingStudio-Light-Windows11-x64.exe 启动本机服务，浏览器会自动打开 http://127.0.0.1:4175/（保持命令行窗口开启）。",
+        "Linux：解压 PaperReadingStudio-Linux-x64.tar.gz 后在目录内执行 ./PaperReadingStudio-Linux-x64，通过浏览器访问 http://127.0.0.1:4175/。",
+        "可选图片/流程图离线 OCR：Linux 运行 sh local-model/install-ocr-linux.sh，Windows 运行 local-model/install-ocr-windows.cmd，安装后即可断网框选识别译图。"
+      ],
+      "quickCommand": "cd /home/liber-yy/文档/projects/开发/TOOLS/paper-reading-studio && ./releases/PaperReadingStudio-Linux-x64"
+    },
+    {
+      "id": "knowledge-base",
+      "name": "KnowledgeBase",
+      "subtitle": "知构知识库 (KnowFrame) · 题目解析 · 双向链接 · 知识框架图谱 · Win11 Fluent",
+      "version": "v1.0.0",
+      "updatedAt": "2026-12-18",
+      "category": "知识图谱",
+      "group": "reading",
+      "accent": "#10B981",
+      "accentSecondary": "#6366F1",
+      "iconText": "构",
+      "badge": "NEW",
+      "platforms": ["Windows 11", "Linux", "Web / SQLite"],
+      "description": "采用 Windows 11 Fluent Design（Mica 材质与深浅主题）设计的本地个人知识库与知识框架构建软件（知构 KnowFrame）。原生支持题目与解析自测折叠、Markdown / LaTeX 知识点卡片、一键汇总目录知识框架、Ctrl+V 截图粘贴、[[双链]] 与反向引用、每日打卡足迹及交互式知识图谱，全量离线存储于本地 SQLite。",
+      "highlights": [
+        "三种原生记录模式：题目与解析（支持自测折叠与错题掌握度）、知识点卡片（Markdown + 代码高亮 + LaTeX）、一键汇总知识框架",
+        "双向链接 [[知识点]] 实时联想补全、未建概念一键建卡，右侧联动展示文档大纲 TOC、正向引用与反向引用",
+        "支持 Ctrl+V 直接粘贴题目截图至本地 attachments/ 目录，并提供结构化框架树（含掌握度进度条）与交互式双链图谱",
+        "全量离线本地 SQLite（knowledge.db）+ Ctrl+K 全文秒搜，支持一键导出 Obsidian/Typora 兼容 Markdown 目录树与整库 .zip 备份"
+      ],
+      "downloads": [
+        {
+          "label": "GitHub Releases / Win11 发行包",
+          "platform": "Windows 11 x64",
+          "primary": true,
+          "url": "https://github.com/caballerodelespejo123-netizen/KnowledgeBase/releases",
+          "note": "含标准安装版 setup.exe、便携版 portable.exe 与绿色 zip"
+        },
+        {
+          "label": "GitHub Actions 云端构建 (.exe)",
+          "platform": "CI Build",
+          "primary": false,
+          "url": "https://github.com/caballerodelespejo123-netizen/KnowledgeBase/actions",
+          "note": "支持在云端自动打包 Windows 11 安装包"
+        },
+        {
+          "label": "GitHub 仓库 / 本地运行源码",
+          "platform": "Linux / Web / Source",
+          "primary": false,
+          "url": "https://github.com/caballerodelespejo123-netizen/KnowledgeBase",
+          "note": "Electron + Vite + React + SQLite WASM 完整工程"
+        }
+      ],
+      "installGuide": [
+        "Windows 11 桌面版：从仓库 Releases 或本地 release/ 目录获取 知构知识库-1.0.0-win11-x64.zip，解压后双击 知构知识库.exe 即可使用。",
+        "本地打包 Windows 11 安装包：在项目根目录运行 npm install && npm run dist:win 生成 setup.exe 与 portable.exe（Linux 环境可执行 npm run dist:win:zip）。",
+        "Linux / 浏览器快速运行：执行 npm install && npm run dev 启动 Electron 客户端，或 npm run dev:web 直接在浏览器离线运行。"
+      ],
+      "quickCommand": "cd /home/liber-yy/文档/projects/开发/TOOLS/KnowledgeBase && npm run dev"
+    },
+    {
+      "id": "try-dress",
+      "name": "TryDress",
+      "subtitle": "ATELIER 轻奢 AI 虚拟试衣 · 3D 雕塑人台 · 9 大叠穿品类 · 网页 / 移动 PWA",
+      "version": "v1.0.0",
+      "updatedAt": "2026-12-19",
+      "category": "AI 试衣",
+      "group": "utility",
+      "accent": "#E879F9",
+      "accentSecondary": "#60A5FA",
+      "iconText": "衣",
+      "badge": "NEW",
+      "platforms": ["Windows 11", "Linux", "Web / Mobile PWA"],
+      "description": "ATELIER · TryDress 是一款轻奢杂志编辑感全栈 AI 虚拟试衣软件（FastAPI + React + Three.js），融合通透磨砂玻璃拟态交互，支持桌面端宽屏工作台与手机端 PWA 安装。支持个人正脸/全身人像与三维身型档案、9 大造型品类智能叠穿、THE ROW / LEMAIRE / CELINE 等精选品牌库与自定义单品导入，以及精修棚拍、Three.js 360° 3D 雕塑人台与真实环境多模式渲染。",
+      "highlights": [
+        "个人人像与三维身型档案：导入正脸/全身照并精调身高、三围、肩宽与肤色，实时驱动 3D 人台比例",
+        "9 大造型维度全品类智能叠穿（上装/下装/连体/裙装/鞋履/帽饰/发型/眼镜/配饰），内置轻奢目录并支持自定义品牌与单品导入（本地 SQLite 持久化）",
+        "三模视觉预览：4 组布光精修棚拍（含原图对比滑块）+ Three.js 360° 3D 立体人台/GLB 直载 + 4 组实景环境光匹配",
+        "混合 AI 引擎架构：零密钥内置 Atelier 引擎开箱即用，可随时接入 Gemini Image / OpenAI gpt-image-1 / ComfyUI / 云端 3D 服务并自动平滑回退"
+      ],
+      "downloads": [
+        {
+          "label": "GitHub 仓库 / 全栈源码",
+          "platform": "Web / Mobile PWA",
+          "primary": true,
+          "url": "https://github.com/caballerodelespejo123-netizen/TryDress",
+          "note": "FastAPI + Vite + React + Three.js 全栈工程"
+        },
+        {
+          "label": "打开本地试衣工作台 (localhost:8000)",
+          "platform": "Local Server",
+          "primary": false,
+          "url": "http://localhost:8000",
+          "note": "运行 npm start 后直接访问（局域网手机支持 PWA 安装）"
+        }
+      ],
+      "installGuide": [
+        "安装前端依赖：在项目目录运行 npm run install:frontend（Python 环境需安装 FastAPI / Uvicorn）。",
+        "生产单端口一键启动：执行 npm run build && npm start，浏览器访问 http://localhost:8000 即可体验完整 AI 试衣与 3D 人台。",
+        "移动端 PWA 与云端 AI 引擎：手机在同一局域网访问本机 8000 端口可添加到主屏幕；点击右上角「AI 引擎」可按需填入 Gemini / OpenAI / ComfyUI API Key。"
+      ],
+      "quickCommand": "cd /home/liber-yy/文档/projects/开发/TOOLS/TryDress && npm run build && npm start"
+    }
+  ]
+}

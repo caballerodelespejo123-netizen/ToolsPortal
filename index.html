@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07080c">
+  <title>POCRO LABS — Interactive Software Showcase</title>
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="stylesheet" href="styles.css?v=6.1">
+  <link rel="stylesheet" href="ui_premium.css?v=1.2">
+  <script>
+    if ("IntersectionObserver" in window && !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+      document.documentElement.classList.add("js-reveal");
+    }
+  </script>
+</head>
+<body>
+  <!-- Full-Viewport Interactive 3D Morphing Particle Background -->
+  <div id="astro-bg-glow" class="astro-bg-glow" aria-hidden="true">
+    <span class="astro-ribbon r1"></span>
+    <span class="astro-ribbon r2"></span>
+    <span class="astro-ribbon r3"></span>
+    <span class="astro-ribbon r4"></span>
+  </div>
+  <canvas id="sculpture-canvas" class="bg-sculpture-canvas" aria-hidden="true"></canvas>
+  <canvas id="classic-canvas" class="bg-sculpture-canvas hidden" aria-hidden="true"></canvas>
+  <div class="bg-vignette" aria-hidden="true"></div>
+  <div id="cursor-glow" class="cursor-glow" aria-hidden="true"></div>
+  <div class="film-grain" aria-hidden="true"></div>
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Floating Glass Navigation Capsule -->
+  <header class="navbar">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="POCRO LABS">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="brand-grad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#38e8c6"/>
+                <stop offset="0.5" stop-color="#7ab8ff"/>
+                <stop offset="1" stop-color="#a78bfa"/>
+              </linearGradient>
+            </defs>
+            <path d="M16 2 L29 16 L16 30 L3 16 Z" fill="none" stroke="url(#brand-grad)" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M16 9 L23 16 L16 23 L9 16 Z" fill="url(#brand-grad)" opacity="0.92"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span id="site-brand">POCRO LABS</span>
+          <span class="brand-sub mono" id="brand-sub">INDIE SOFTWARE</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="页面导航">
+        <a class="nav-link" href="#showcase" id="nav-link-showcase">工具展台</a>
+        <a class="nav-link" href="#live-news-marquee" id="nav-link-news">实时速报</a>
+        <a class="nav-link" href="#site-footer" id="nav-link-about">关于</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="nav-tools" role="toolbar" aria-label="显示控制">
+          <button id="style-toggle" class="nav-chip mono" type="button" title="切换粒子风格（3DGS 高斯泼溅 / 原版经典粒子）">STYLE: 3DGS</button>
+          <button id="ui-toggle" class="nav-chip mono" type="button" title="隐藏界面进入纯净粒子观赏模式（快捷键 H）">HIDE UI</button>
+          <button id="fullscreen-toggle" class="nav-chip mono" type="button" title="切换全屏显示（快捷键 F）">FULLSCREEN</button>
+          <button id="lang-toggle" class="nav-chip mono" type="button" title="切换界面语言（中文 / English）">EN</button>
+          <button id="theme-toggle" class="nav-chip mono" type="button">LIGHT</button>
+        </div>
+        <a id="github-link" class="nav-cta" href="https://github.com/caballerodelespejo123-netizen" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ===================================================================
+         CINEMATIC HERO FLOATING OVER FULL-SCREEN 3D PARTICLE FIELD
+         =================================================================== -->
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <div class="status-pill mono reveal-up" style="--d: 0">
+          <span class="pulse"></span>
+          <span id="hero-status-text">自研独立桌面工具集 · 2026</span>
+          <span class="status-sep" aria-hidden="true"></span>
+          <span class="status-new" id="hero-status-new">NEW · TryDress</span>
+        </div>
+
+        <h1 id="hero-title" class="hero-title reveal-up" style="--d: 1">
+          小而美的效率工具，<br>
+          <span class="prism-text">为每一天而做。</span>
+        </h1>
+
+        <p id="hero-desc" class="hero-desc reveal-up" style="--d: 2">
+          精心打磨的桌面与跨端软件合集 —— 翻译、阅读、知识管理、剪贴板与 AI 试衣，全部开源免费下载，并支持在线交互预览。
+        </p>
+
+        <div class="hero-cta-row reveal-up" style="--d: 3">
+          <a href="#showcase" class="btn btn-primary btn-lg magnetic">
+            <span id="hero-cta-text">探索工具展台</span>
+            <span class="arrow" aria-hidden="true">↓</span>
+          </a>
+          <button id="morph-btn" class="btn btn-glass btn-lg mono" type="button">
+            随机切换形态 ↻
+          </button>
+        </div>
+
+        <!-- Unified Search & Platform Filter Command Bar -->
+        <div class="dock reveal-up" style="--d: 4">
+          <label class="search-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <input id="search-input" type="search" placeholder="搜索应用、功能或平台…" autocomplete="off">
+            <kbd class="kbd mono" aria-hidden="true">/</kbd>
+          </label>
+          <div id="filter-pills" class="seg-group mono">
+            <button id="filter-all-btn" class="seg active" data-filter="all" type="button">全部</button>
+            <button class="seg" data-filter="Windows 11" type="button">WIN11</button>
+            <button class="seg" data-filter="Linux" type="button">LINUX</button>
+          </div>
+        </div>
+
+        <!-- Live Stats Strip -->
+        <div class="hero-stats reveal-up" style="--d: 5" aria-label="站点概览">
+          <div class="stat">
+            <span class="stat-num mono" id="stat-apps" data-count-to="6">06</span>
+            <span class="stat-label" id="stat-apps-label">款自研应用</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num mono" id="stat-platforms" data-count-to="6">06</span>
+            <span class="stat-label" id="stat-platforms-label">覆盖平台</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num mono" id="stat-scenes" data-count-to="20" data-suffix="+">20+</span>
+            <span class="stat-label" id="stat-scenes-label">实时粒子场景</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num mono" id="stat-open" data-count-to="100" data-suffix="%">100%</span>
+            <span class="stat-label" id="stat-open-label">源码公开 · 免费</span>
+          </div>
+        </div>
+      </div>
+
+      <a class="scroll-cue mono" href="#live-news-marquee" aria-label="向下滚动">
+        <span class="scroll-mouse" aria-hidden="true"><i></i></span>
+        <span id="scroll-cue-text">向下探索</span>
+      </a>
+    </section>
+
+    <!-- ===================================================================
+         LIVE 8-SECTOR GLOBAL WIRE (WORLD · ACADEMIC · SCIENCE · TECH · FINANCE · MILITARY · GAMING · SPACE)
+         =================================================================== -->
+    <section class="marquee-wrap reveal" id="live-news-marquee" aria-label="实时全领域速报：要闻、学术、科学、技术、金融、军事、游戏与航天">
+      <button id="news-sector-btn" class="marquee-badge mono" type="button" title="点击切换板块筛选：全部 / 要闻 / 学术 / 科学 / 技术 / 金融 / 军事 / 游戏 / 航天">
+        <span class="live-dot is-loading" id="news-live-dot"></span>
+        <span id="news-status-label">全领域速报</span>
+      </button>
+      <div class="marquee-viewport">
+        <div class="marquee-track" id="news-marquee-track">
+          <span class="news-loading mono">正在同步要闻 · 学术 · 科学 · 技术 · 金融 · 军事 · 游戏 · 航天…</span>
+        </div>
+      </div>
+      <button id="news-refresh-btn" class="marquee-refresh mono" type="button" title="刷新实时全领域动态（悬停可暂停滚动）" aria-label="刷新实时动态">↻</button>
+    </section>
+
+    <!-- ===================================================================
+         INTERACTIVE TOOL SHOWCASE DECK
+         =================================================================== -->
+    <section id="showcase" class="showcase wrap">
+      <div class="section-head reveal">
+        <div class="section-head-copy">
+          <span class="section-eyebrow mono" id="showcase-eyebrow">01 — SHOWCASE</span>
+          <h2 class="section-title" id="showcase-header-title">交互工具展台</h2>
+          <p class="section-desc" id="showcase-desc">每一款都是独立打磨的作品。点击卡片查看核心特性、安装指引与一键下载。</p>
+        </div>
+        <div class="section-head-meta">
+          <span id="tool-count-label" class="count-chip mono">共 06 款应用</span>
+          <div id="category-tabs" class="seg-group mono" role="tablist" aria-label="应用分类筛选">
+            <button id="cat-all-btn" class="seg active" data-group="all" type="button" role="tab" aria-selected="true">全部 · ALL</button>
+            <button id="cat-reading-btn" class="seg" data-group="reading" type="button" role="tab" aria-selected="false">阅读与学术</button>
+            <button id="cat-utility-btn" class="seg" data-group="utility" type="button" role="tab" aria-selected="false">桌面效率</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="tools-grid" class="deck-list"></div>
+      <div id="empty-state" class="empty-state mono hidden">
+        未找到匹配的应用
+      </div>
+    </section>
+  </main>
+
+  <!-- Rich Footer -->
+  <footer class="footer" id="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+              <path d="M16 2 L29 16 L16 30 L3 16 Z" fill="none" stroke="url(#brand-grad)" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M16 9 L23 16 L16 23 L9 16 Z" fill="url(#brand-grad)" opacity="0.92"/>
+            </svg>
+          </span>
+          <span class="footer-logo-text">POCRO LABS</span>
+        </div>
+        <p class="footer-tagline" id="footer-tagline">独立开发的轻量桌面与效率软件合集。以 WebGL 3D 高斯泼溅粒子场为舞台，展示每一件亲手打造的数字仪器。</p>
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-col-title mono" id="footer-apps-title">应用</h4>
+        <ul class="footer-links" id="footer-apps"></ul>
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-col-title mono" id="footer-res-title">资源</h4>
+        <ul class="footer-links">
+          <li><a id="footer-github" href="https://github.com/caballerodelespejo123-netizen" target="_blank" rel="noopener">GitHub ↗</a></li>
+          <li><a href="tools.json" target="_blank" rel="noopener"><span id="footer-config-label">应用清单</span> · tools.json</a></li>
+          <li><a href="#top" id="footer-top-link">返回顶部 ↑</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap footer-bottom mono">
+      <span>© <span id="footer-year">2026</span> <span id="footer-author">POCRO</span> LABS</span>
+      <span id="footer-built">BUILT WITH WEBGL · 3D GAUSSIAN SPLATTING</span>
+    </div>
+  </footer>
+
+  <!-- Cinematic Scene HUD (bottom-left) -->
+  <div class="scene-hud mono" id="cursor-telemetry" aria-hidden="true">
+    <span class="hud-pos">POS 0000 · 0000</span>
+    <i class="hud-sep"></i>
+    <i class="hud-dot"></i>
+    <span id="morph-status">FORM: SPHERE</span>
+  </div>
+
+  <!-- Back To Top -->
+  <button id="back-to-top" class="back-to-top" type="button" aria-label="返回顶部" title="返回顶部">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+
+  <!-- Detail Sheet Modal -->
+  <div id="detail-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel" id="modal-panel">
+      <button id="modal-close" class="esc-btn mono" type="button" aria-label="关闭">ESC</button>
+
+      <aside class="modal-aside">
+        <div class="card-visual-frame modal-visual" id="modal-visual"></div>
+        <div class="modal-dl-block">
+          <h3 class="modal-label mono" id="modal-downloads-heading">下载与获取</h3>
+          <div id="modal-downloads" class="modal-foot"></div>
+        </div>
+        <dl class="modal-meta" id="modal-meta"></dl>
+      </aside>
+
+      <div class="modal-main">
+        <div class="modal-head">
+          <span class="modal-icon" id="modal-icon" aria-hidden="true">V</span>
+          <div class="modal-head-copy">
+            <div class="modal-title-row">
+              <h2 id="modal-title" class="modal-title"></h2>
+              <span id="modal-ver" class="ver-pill mono"></span>
+              <span id="modal-badge" class="badge-pill mono hidden"></span>
+            </div>
+            <p id="modal-subtitle" class="modal-subtitle"></p>
+          </div>
+        </div>
+
+        <div class="modal-body">
+          <div class="modal-section">
+            <h3 class="modal-label mono" id="modal-overview-heading">产品概述</h3>
+            <p class="modal-desc" id="modal-desc"></p>
+          </div>
+          <div class="modal-section">
+            <h3 id="modal-spec-heading" class="modal-label mono">核心特性</h3>
+            <ul id="modal-highlights" class="feature-grid"></ul>
+          </div>
+          <div class="modal-section">
+            <h3 id="modal-install-heading" class="modal-label mono">安装与使用</h3>
+            <ol id="modal-guide" class="step-list"></ol>
+          </div>
+          <div id="modal-cmd-section" class="modal-section hidden">
+            <div class="terminal">
+              <div class="terminal-bar">
+                <span class="traffic-dots"><i></i><i></i><i></i></span>
+                <h3 id="modal-cmd-heading" class="mono">快速启动命令</h3>
+                <button id="copy-cmd-btn" class="copy-btn mono" type="button">复制</button>
+              </div>
+              <code id="modal-cmd" class="cmd-code"></code>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="zen-dock" class="zen-dock mono" aria-label="纯净观赏控制条">
+    <button id="zen-show-ui" class="zen-btn" type="button" title="显示界面（快捷键 H / Esc）">SHOW UI</button>
+    <button id="zen-fullscreen" class="zen-btn" type="button" title="切换全屏显示（快捷键 F）">FULLSCREEN</button>
+    <button id="zen-morph" class="zen-btn" type="button" title="随机切换粒子形态">MORPH ↻</button>
+  </div>
+
+  <div id="toast" class="toast mono hidden" role="status"></div>
+
+  <script src="splat_scenes.js?v=8.7"></script>
+  <script src="classic_particles.js?v=8.7"></script>
+  <script src="app.js?v=8.7"></script>
+  <script src="ui_premium.js?v=1.1"></script>
+</body>
+</html>
