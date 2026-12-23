@@ -936,9 +936,7 @@ html, body {
   box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.16);
   overflow: hidden;
   cursor: pointer;
-  will-change: transform;
-  transform: perspective(1020px) rotateX(calc(var(--py) * -5.8deg)) rotateY(calc(var(--px) * 6.8deg)) translateY(var(--lift));
-  transition: border-color 0.25s ease, box-shadow 0.28s ease, background-color 0.25s ease;
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.25s ease, box-shadow 0.28s ease, background-color 0.25s ease;
 }
 
 /* Tactile cursor spotlight sheen gliding across the frosted glass card */
@@ -995,8 +993,7 @@ html, body {
     inset 0 1px 0 rgba(255, 255, 255, 0.20),
     inset 0 -1px 0 rgba(96, 165, 250, 0.20);
   overflow: hidden;
-  perspective: 760px;
-  perspective-origin: 50% 50%;
+  contain: layout paint style;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1026,14 +1023,12 @@ html, body {
   border-color: color-mix(in srgb, var(--amber) 48%, rgba(255, 255, 255, 0.18));
 }
 
-/* Multi-Layer Embossed 3D Relief Stage (Gyroscope + Pointer Parallax) */
+/* Multi-Layer Embossed 2D GPU Relief Stage (Flicker-free over WebGL + backdrop-filter) */
 .relief-stage {
   position: relative;
   width: 100%;
   height: 100%;
-  transform-style: preserve-3d;
-  will-change: transform;
-  transform: rotateX(calc(var(--py) * -7.5deg)) rotateY(calc(var(--px) * 9.5deg));
+  isolation: isolate;
 }
 .relief-layer {
   position: absolute;
@@ -1041,11 +1036,11 @@ html, body {
   width: 100%;
   height: 100%;
   pointer-events: none;
-  will-change: transform, filter;
+  backface-visibility: hidden;
   transform: translate3d(
-    calc(var(--px) * var(--d, 0) * 14px),
-    calc(var(--py) * var(--d, 0) * 10px),
-    calc(var(--d, 0) * 26px)
+    calc(var(--px, 0) * var(--d, 0) * 10px),
+    calc(var(--py, 0) * var(--d, 0) * 7px),
+    0
   ) scale(var(--s, 1));
 }
 .relief-layer svg {
@@ -1055,60 +1050,46 @@ html, body {
   overflow: visible;
 }
 .relief-layer.l-bg {
-  --d: -0.72;
-  --s: 1.12;
-  opacity: 0.80;
+  --d: -0.65;
+  --s: 1.08;
+  opacity: 0.82;
 }
 .relief-layer.l-mid {
-  --d: 0.36;
+  --d: 0.35;
   --s: 1.01;
-  filter:
-    drop-shadow(calc(var(--px) * -5px) calc(var(--py) * -4px + 6px) 8px rgba(2, 6, 18, 0.38))
-    drop-shadow(calc(var(--px) * 1.2px) calc(var(--py) * 1.2px - 0.8px) 0px rgba(196, 222, 255, 0.20));
+  filter: drop-shadow(0 6px 8px rgba(2, 6, 18, 0.34));
 }
 .relief-layer.l-hero {
-  --d: 1.05;
+  --d: 0.95;
   --s: 1.0;
-  filter:
-    drop-shadow(calc(var(--px) * -10px) calc(var(--py) * -8px + 12px) 14px rgba(2, 5, 16, 0.48))
-    drop-shadow(calc(var(--px) * -3px) calc(var(--py) * -2.5px + 3px) 3px rgba(3, 8, 22, 0.38))
-    drop-shadow(calc(var(--px) * 2px) calc(var(--py) * 1.8px - 1.2px) 0.5px rgba(236, 246, 255, 0.34));
+  filter: drop-shadow(0 10px 14px rgba(2, 5, 16, 0.44));
 }
 .relief-layer.l-fg {
-  --d: 1.72;
-  --s: 0.985;
-  filter:
-    drop-shadow(calc(var(--px) * -15px) calc(var(--py) * -12px + 18px) 16px rgba(2, 5, 16, 0.52))
-    drop-shadow(calc(var(--px) * 2px) calc(var(--py) * 2px - 1px) 1px rgba(167, 243, 208, 0.28));
+  --d: 1.45;
+  --s: 0.99;
+  filter: drop-shadow(0 12px 14px rgba(2, 5, 16, 0.46));
 }
 
-/* Dynamic Translucent Lenticular Glass Glare & Micro-Ridge Sheen */
+/* Static Translucent Lenticular Glass Glare (no per-frame gradient repaint) */
 .relief-glare {
   position: absolute;
-  inset: -20%;
+  inset: 0;
   z-index: 5;
   pointer-events: none;
   mix-blend-mode: screen;
-  opacity: 0.62;
+  opacity: 0.56;
   background:
-    repeating-linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 0.03) 0px,
-      rgba(255, 255, 255, 0.03) 1px,
-      transparent 1px,
-      transparent 4px
-    ),
     radial-gradient(
-      260px circle at calc(50% + var(--px) * 34%) calc(46% + var(--py) * 30%),
-      rgba(224, 242, 254, 0.24),
-      rgba(167, 139, 250, 0.12) 42%,
+      280px circle at 50% 42%,
+      rgba(224, 242, 254, 0.20),
+      rgba(167, 139, 250, 0.10) 44%,
       transparent 72%
     ),
     linear-gradient(
-      calc(125deg + var(--px) * 24deg),
+      128deg,
       transparent 28%,
-      rgba(255, 255, 255, 0.10) 48%,
-      rgba(125, 211, 252, 0.07) 54%,
+      rgba(255, 255, 255, 0.09) 48%,
+      rgba(125, 211, 252, 0.06) 54%,
       transparent 72%
     );
   transition: opacity 0.28s ease;

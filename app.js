@@ -14,8 +14,8 @@ const FALLBACK_DATA = {
       subtitle: "桌面辅助翻译 · 多语种音标发音 · 47 种古文字 · 自选大模型",
       version: "v1.2.0",
       updatedAt: "2026-12-22",
-      category: "效率翻译",
-      group: "utility",
+      category: "桌面翻译",
+      group: "productivity",
       accent: "#3B82F6",
       accentSecondary: "#6366F1",
       iconText: "译",
@@ -67,7 +67,7 @@ const FALLBACK_DATA = {
       version: "v1.0.0",
       updatedAt: "2026-12-22",
       category: "阅读笔记",
-      group: "reading",
+      group: "study",
       accent: "#06B6D4",
       accentSecondary: "#8B5CF6",
       iconText: "V",
@@ -123,8 +123,8 @@ const FALLBACK_DATA = {
       subtitle: "跨平台剪贴板历史助手 · 文本/截图持久记录 · 置顶去重 · Win11 / Linux",
       version: "v1.0.0",
       updatedAt: "2026-12-22",
-      category: "效率剪贴板",
-      group: "utility",
+      category: "剪贴板",
+      group: "productivity",
       accent: "#38BDF8",
       accentSecondary: "#818CF8",
       iconText: "C",
@@ -174,8 +174,8 @@ const FALLBACK_DATA = {
       subtitle: "双语论文阅读与翻译工作台 · 保留双栏排版 · 本机模型/API · 导出译文 PDF",
       version: "v1.1.0",
       updatedAt: "2026-12-22",
-      category: "学术翻译",
-      group: "reading",
+      category: "学术论文",
+      group: "study",
       accent: "#60A5FA",
       accentSecondary: "#A78BFA",
       iconText: "P",
@@ -232,8 +232,8 @@ const FALLBACK_DATA = {
       subtitle: "知构知识库 (KnowFrame) · 题目解析 · 双向链接 · 知识框架图谱 · Win11 / Linux",
       version: "v1.0.0",
       updatedAt: "2026-12-22",
-      category: "知识图谱",
-      group: "reading",
+      category: "知识管理",
+      group: "study",
       accent: "#10B981",
       accentSecondary: "#6366F1",
       iconText: "构",
@@ -291,7 +291,7 @@ const FALLBACK_DATA = {
       version: "v1.0.0",
       updatedAt: "2026-12-22",
       category: "项目管理",
-      group: "utility",
+      group: "productivity",
       accent: "#14B8A6",
       accentSecondary: "#3B82F6",
       iconText: "序",
@@ -348,8 +348,8 @@ const FALLBACK_DATA = {
       subtitle: "ATELIER 轻奢 AI 虚拟试衣 · 3D 雕塑人台 · 9 大叠穿品类 · 网页 / 移动 PWA",
       version: "v1.0.0",
       updatedAt: "2026-12-22",
-      category: "AI 试衣",
-      group: "utility",
+      category: "AI 创意",
+      group: "creative",
       accent: "#E879F9",
       accentSecondary: "#60A5FA",
       iconText: "衣",
@@ -537,9 +537,10 @@ const I18N = {
     tagSpace: "航天",
     showcaseHeader: "交互工具展台",
     toolCount: (n) => `共 ${String(n).padStart(2, "0")} 款应用`,
-    catAll: "全部 · ALL",
-    catReading: "阅读与学术",
-    catUtility: "桌面效率",
+    catAll: "全部",
+    catStudy: "阅读与学习",
+    catProductivity: "效率工具",
+    catCreative: "AI 与创意",
     emptyState: "未找到匹配的应用",
     cardAria: (name) => `查看 ${name} 详情与下载`,
     footerConfig: "应用清单",
@@ -627,8 +628,9 @@ const I18N = {
     showcaseHeader: "Interactive Showcase",
     toolCount: (n) => `${String(n).padStart(2, "0")} RELEASES AVAILABLE`,
     catAll: "ALL",
-    catReading: "READING & RESEARCH",
-    catUtility: "DESKTOP UTILITIES",
+    catStudy: "READING & STUDY",
+    catProductivity: "PRODUCTIVITY",
+    catCreative: "AI & CREATIVE",
     emptyState: "NO MATCHING TOOL FOUND",
     cardAria: (name) => `View ${name} details and downloads`,
     footerConfig: "TOOLS CONFIG",
@@ -675,7 +677,7 @@ function t(key, ...args) {
 const TOOLS_EN = {
   "desk-translate": {
     subtitle: "Desktop Floating Translator · Multi-Language IPA Audio · 47 Ancient Scripts · Custom LLMs",
-    category: "LINGUISTICS",
+    category: "TRANSLATOR",
     platforms: ["Windows 11", "Linux", "Chrome / Edge Extension"],
     description:
       "Background resident floating translation card across desktop apps. Supports browser context menus, native Win11 global hotkey (Alt+T), and double Ctrl+C lookup; built-in free engines plus DeepSeek / GPT / Gemini / Qwen / local Ollama LLMs, with IPA phonetics & pronunciation across minority languages and 47 ancient scripts.",
@@ -721,7 +723,7 @@ const TOOLS_EN = {
   },
   "copy-remember": {
     subtitle: "Cross-Platform Clipboard History · Text & Screenshot Vault · Pin & Dedupe · Win11 / Linux",
-    category: "CLIPBOARD UTILITY",
+    category: "CLIPBOARD",
     platforms: ["Windows 11", "Linux", "GNOME Wayland"],
     description:
       "Lightweight resident clipboard history manager that automatically captures copied text and screenshots. Backed by local SQLite persistence with deduplication, pinning, instant search, Ctrl+1~9 quick recall, native Win11 global hotkey (Ctrl+Alt+V), and GNOME Wayland live bridge.",
@@ -744,7 +746,7 @@ const TOOLS_EN = {
   },
   "paper-translation": {
     subtitle: "Bilingual Paper Reading & Translation Studio · Dual-Column Layout · Local LLM/API · PDF Export",
-    category: "ACADEMIC TRANSLATION",
+    category: "ACADEMIC PAPERS",
     platforms: ["Windows 11", "Linux", "Local Browser"],
     description:
       "Side-by-side bilingual academic paper reader, full-document translator, and structured note studio. Single-binary local server preserving dual-column PDF layout, figures, and equations; supports EN/DE/RU/JA → ZH translation, local Qwen2.5 refinement, OpenAI/DeepL APIs, offline diagram OCR, KaTeX LaTeX notes, and translated PDF export.",
@@ -768,7 +770,7 @@ const TOOLS_EN = {
   },
   "knowledge-base": {
     subtitle: "KnowFrame Knowledge Base · Problem Notes · Bi-Links · Framework Graph · Win11 / Linux",
-    category: "KNOWLEDGE GRAPH",
+    category: "KNOWLEDGE BASE",
     platforms: ["Windows 11", "Linux", "Web / SQLite"],
     description:
       "Local-first Windows 11 Fluent Design (Mica + Light/Dark) personal knowledge base and framework builder (KnowFrame). Natively supports structured problem & solution notes with self-test folding, Markdown/LaTeX concept cards, one-click folder framework synthesis, Ctrl+V screenshot paste, [[bi-directional links]] & backlinks, daily study streaks, and interactive knowledge graphs stored in local SQLite.",
@@ -792,7 +794,7 @@ const TOOLS_EN = {
   },
   "project-management": {
     subtitle: "Folio · Cross-Industry Project & File Archiving · 14+ Templates · SHA-256 Sealed Archive",
-    category: "PROJECT MANAGEMENT",
+    category: "PROJECT ARCHIVE",
     platforms: ["Android", "Windows 11", "Linux"],
     description:
       "Folio is a minimalist cross-industry project management and file archiving suite built natively with Flutter for Android, Windows 11, and Linux. Ships with 14+ industry templates, unified or bind-in-place filesystem management, milestone timelines & cross-project Gantt overview, read-only SHA-256 verified archival manifests, and plain-text .folio/project.json metadata ready for Syncthing / NAS sync.",
@@ -816,7 +818,7 @@ const TOOLS_EN = {
   },
   "try-dress": {
     subtitle: "ATELIER Luxury AI Virtual Try-On · 3D Sculpted Mannequin · 9-Category Layering · Web / PWA",
-    category: "AI VIRTUAL TRY-ON",
+    category: "AI CREATIVE",
     platforms: ["Windows 11", "Linux", "Web / Mobile PWA"],
     description:
       "Full-stack editorial luxury AI virtual try-on studio (FastAPI + React + Three.js) featuring frosted glass minimalism for both widescreen desktop and installable mobile PWA. Supports personal portrait & 3D body measurements, 9-category outfit layering, curated quiet-luxury brands with custom SQLite brand/garment import, studio lighting with before/after slider, 360° Three.js 3D mannequin/GLB preview, and real-world environment scenes.",
@@ -4585,15 +4587,13 @@ function initSculptureCanvas() {
     gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(indices), gl.STATIC_DRAW);
   }
 
-  // Zero-idle-RAF lifecycle state: auto-pause when hidden, scrolled past hero, or modal open
+  // Zero-idle-RAF lifecycle state: auto-pause when tab is hidden or detail modal is open (keeps animating while scrolling through flashcards)
   let rafId = null;
   let needsSingleFrame = false;
   function shouldRun() {
     if (!isActive || document.hidden) return false;
     if (document.body.classList.contains("modal-open")) return false;
-    if (document.body.classList.contains("ui-hidden")) return true;
-    const heroThreshold = Math.max(480, window.innerHeight * 0.92);
-    return (window.scrollY || window.pageYOffset || 0) <= heroThreshold;
+    return true;
   }
   function scheduleLoop() {
     if (rafId !== null) return;
@@ -5031,13 +5031,17 @@ function wireLiveDemoInteractions() {
    4. Main Catalog Rendering & Modal
    ========================================================================== */
 const APP_GROUPS = [
-  { id: "reading", code: "01", title: "阅读与学术", tag: "READING & RESEARCH" },
-  { id: "utility", code: "02", title: "桌面效率", tag: "DESKTOP UTILITIES" },
+  { id: "study", code: "01", title: "阅读与学习", tag: "READING & STUDY" },
+  { id: "productivity", code: "02", title: "效率工具", tag: "PRODUCTIVITY" },
+  { id: "creative", code: "03", title: "AI 与创意", tag: "AI & CREATIVE" },
 ];
 
 function resolveToolGroup(tool) {
-  if (tool.group === "reading" || tool.group === "utility") return tool.group;
-  return tool.id === "vellan" || tool.id === "paper-translation" || tool.id === "knowledge-base" ? "reading" : "utility";
+  if (tool.group === "study" || tool.group === "productivity" || tool.group === "creative") return tool.group;
+  if (tool.group === "reading") return "study";
+  if (tool.id === "try-dress") return "creative";
+  if (tool.id === "vellan" || tool.id === "paper-translation" || tool.id === "knowledge-base") return "study";
+  return "productivity";
 }
 
 let allTools = [];
@@ -5153,7 +5157,7 @@ function buildToolArtwork(tool) {
         </g>
         <circle cx="240" cy="146" r="118" fill="none" stroke="#6366f1" stroke-opacity="0.22" stroke-width="1"/>
       </svg>`,
-      // Layer 1 (Mid-Back Carved Rings & Ancient Scripts)
+      // Layer 1 (Mid-Back Carved Rings & Floating Constellation Nodes)
       `<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <linearGradient id="dt-mid-ring" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -5162,14 +5166,12 @@ function buildToolArtwork(tool) {
             <stop offset="100%" stop-color="#a78bfa" stop-opacity="0.72"/>
           </linearGradient>
         </defs>
-        <circle cx="240" cy="146" r="94" fill="rgba(15, 23, 46, 0.18)" stroke="url(#dt-mid-ring)" stroke-width="1.6"/>
-        <circle cx="240" cy="146" r="84" fill="none" stroke="#93c5fd" stroke-opacity="0.24" stroke-width="0.9" stroke-dasharray="2 7"/>
-        <text x="86" y="88" fill="#93c5fd" fill-opacity="0.62" font-size="18" font-family="serif">Φιλοσοφία</text>
-        <text x="312" y="92" fill="#c4b5fd" fill-opacity="0.62" font-size="16" font-family="monospace">Carpe Diem</text>
-        <text x="84" y="232" fill="#5eead4" fill-opacity="0.56" font-size="16" font-family="serif">𓀀𓀁 · 𗀀𗀁</text>
-        <text x="304" y="232" fill="#93c5fd" fill-opacity="0.58" font-size="15" font-family="monospace">/ˌsɛrənˈdɪp/</text>
+        <circle cx="240" cy="148" r="98" fill="rgba(15, 23, 46, 0.18)" stroke="url(#dt-mid-ring)" stroke-width="1.6"/>
+        <circle cx="240" cy="148" r="86" fill="none" stroke="#93c5fd" stroke-opacity="0.28" stroke-width="0.9" stroke-dasharray="2 7"/>
+        <ellipse cx="240" cy="148" rx="146" ry="42" fill="none" stroke="url(#dt-mid-ring)" stroke-opacity="0.34" stroke-width="1.2" transform="rotate(-14 240 148)"/>
+        <ellipse cx="240" cy="148" rx="146" ry="42" fill="none" stroke="#a78bfa" stroke-opacity="0.28" stroke-width="1.1" transform="rotate(14 240 148)"/>
       </svg>`,
-      // Layer 2 (Embossed Translucent Glass Medallion & Sculpted Glyph)
+      // Layer 2 (Embossed Translucent Glass Medallion, Dual Speech Prisms & Audio Waveform)
       `<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <linearGradient id="dt-medal" x1="15%" y1="10%" x2="85%" y2="90%">
@@ -5182,21 +5184,22 @@ function buildToolArtwork(tool) {
             <stop offset="42%" stop-color="#60a5fa" stop-opacity="0.65"/>
             <stop offset="100%" stop-color="#7c3aed" stop-opacity="0.52"/>
           </linearGradient>
-          <linearGradient id="dt-glyph" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#ffffff"/>
-            <stop offset="60%" stop-color="#dbeafe"/>
-            <stop offset="100%" stop-color="#a5b4fc"/>
-          </linearGradient>
           <linearGradient id="dt-bar" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stop-color="#38e8c6"/>
             <stop offset="52%" stop-color="#60a5fa"/>
             <stop offset="100%" stop-color="#c084fc"/>
           </linearGradient>
         </defs>
-        <circle cx="240" cy="146" r="68" fill="url(#dt-medal)" stroke="url(#dt-bevel)" stroke-width="2.2"/>
-        <circle cx="240" cy="146" r="59" fill="none" stroke="url(#dt-bar)" stroke-opacity="0.56" stroke-width="1.2" stroke-dasharray="5 6"/>
-        <text x="240" y="156" text-anchor="middle" fill="url(#dt-glyph)" font-size="46" font-weight="700" letter-spacing="3" font-family="serif">譯 · A</text>
-        <g transform="translate(198, 173)" fill="url(#dt-bar)" opacity="0.92">
+        <circle cx="240" cy="148" r="70" fill="url(#dt-medal)" stroke="url(#dt-bevel)" stroke-width="2.2"/>
+        <circle cx="240" cy="148" r="60" fill="none" stroke="url(#dt-bar)" stroke-opacity="0.52" stroke-width="1.2" stroke-dasharray="5 6"/>
+        <!-- Interlocking dual-language translucent prisms -->
+        <rect x="196" y="108" width="52" height="36" rx="10" fill="#38bdf8" fill-opacity="0.22" stroke="#93c5fd" stroke-width="1.6"/>
+        <line x1="208" y1="121" x2="236" y2="121" stroke="#e0f2fe" stroke-width="2.6" stroke-linecap="round"/>
+        <line x1="208" y1="132" x2="226" y2="132" stroke="#7dd3fc" stroke-width="2.2" stroke-linecap="round"/>
+        <rect x="232" y="122" width="52" height="36" rx="10" fill="#8b5cf6" fill-opacity="0.28" stroke="#c4b5fd" stroke-width="1.6"/>
+        <line x1="244" y1="135" x2="272" y2="135" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>
+        <line x1="244" y1="146" x2="264" y2="146" stroke="#38e8c6" stroke-width="2.2" stroke-linecap="round"/>
+        <g transform="translate(198, 174)" fill="url(#dt-bar)" opacity="0.92">
           <rect x="0" y="6" width="3.5" height="10" rx="1.75"/>
           <rect x="9" y="2" width="3.5" height="18" rx="1.75"/>
           <rect x="18" y="7" width="3.5" height="8" rx="1.75"/>
@@ -5209,14 +5212,15 @@ function buildToolArtwork(tool) {
           <rect x="81" y="5" width="3.5" height="12" rx="1.75"/>
         </g>
       </svg>`,
-      // Layer 3 (Floating Foreground Accents & Key Badges)
+      // Layer 3 (Floating Foreground Orbital Jewels)
       `<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg">
         <g>
-          <rect x="178" y="42" width="124" height="22" rx="11" fill="#0f172a" fill-opacity="0.46" stroke="#60a5fa" stroke-opacity="0.65" stroke-width="1.1"/>
-          <text x="240" y="56.5" text-anchor="middle" fill="#e0f2fe" font-size="9.5" font-family="monospace" letter-spacing="1.2">47 ANCIENT SCRIPTS</text>
-          <circle cx="150" cy="146" r="4.5" fill="#38e8c6"/>
-          <circle cx="330" cy="146" r="4.5" fill="#a78bfa"/>
-          <circle cx="240" cy="240" r="3.5" fill="#60a5fa"/>
+          <circle cx="144" cy="148" r="5" fill="#38e8c6"/>
+          <circle cx="336" cy="148" r="5" fill="#a78bfa"/>
+          <circle cx="240" cy="52" r="4" fill="#60a5fa"/>
+          <circle cx="240" cy="244" r="3.5" fill="#60a5fa"/>
+          <circle cx="116" cy="96" r="3" fill="#93c5fd" fill-opacity="0.8"/>
+          <circle cx="364" cy="200" r="3.4" fill="#c4b5fd" fill-opacity="0.8"/>
         </g>
       </svg>`
     );
@@ -5292,7 +5296,7 @@ function buildToolArtwork(tool) {
           <line x1="-64" y1="38" x2="20" y2="38" stroke="#c4b5fd" stroke-opacity="0.76" stroke-width="2.8" stroke-linecap="round"/>
         </g>
       </svg>`,
-      // Layer 3 (Floating Foreground Keycap & Telemetry Chips)
+      // Layer 3 (Floating Foreground Pin Gem & Accent Dots)
       `<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <linearGradient id="cr-pin" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -5301,14 +5305,11 @@ function buildToolArtwork(tool) {
           </linearGradient>
         </defs>
         <g transform="translate(240, 152)">
-          <rect x="-66" y="-34" width="52" height="18" rx="6" fill="#0c1930" fill-opacity="0.54" stroke="#38bdf8" stroke-width="1.2"/>
-          <text x="-40" y="-22" text-anchor="middle" fill="#e0f2fe" font-size="9.5" font-family="monospace" font-weight="700">CTRL+1</text>
-          <circle cx="58" cy="-25" r="6" fill="url(#cr-pin)" stroke="#ffffff" stroke-opacity="0.65" stroke-width="1"/>
+          <rect x="-64" y="-32" width="38" height="12" rx="6" fill="#38bdf8" fill-opacity="0.28" stroke="#38bdf8" stroke-width="1.2"/>
+          <circle cx="58" cy="-25" r="6.5" fill="url(#cr-pin)" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1"/>
+          <circle cx="-110" cy="-64" r="3.5" fill="#38bdf8"/>
+          <circle cx="116" cy="64" r="4" fill="#a78bfa"/>
         </g>
-        <rect x="64" y="242" width="136" height="20" rx="10" fill="#0f172a" fill-opacity="0.46" stroke="#60a5fa" stroke-opacity="0.52" stroke-width="1"/>
-        <text x="132" y="255.5" text-anchor="middle" fill="#bae6fd" font-size="9.5" font-family="monospace">SQLITE · TEXT + PNG</text>
-        <rect x="312" y="42" width="96" height="20" rx="10" fill="#0f172a" fill-opacity="0.46" stroke="#a78bfa" stroke-opacity="0.56" stroke-width="1"/>
-        <text x="360" y="55.5" text-anchor="middle" fill="#ddd6fe" font-size="9.5" font-family="monospace">CTRL+ALT+V</text>
       </svg>`
     );
   }
@@ -5346,7 +5347,7 @@ function buildToolArtwork(tool) {
         </defs>
         <g transform="translate(80, 58)">
           <rect width="132" height="182" rx="13" fill="url(#pt-orig)" stroke="#60a5fa" stroke-opacity="0.68" stroke-width="1.6"/>
-          <text x="16" y="26" fill="#93c5fd" font-size="10" font-family="monospace" font-weight="700">ORIGINAL PDF</text>
+          <line x1="16" y1="24" x2="72" y2="24" stroke="#93c5fd" stroke-opacity="0.88" stroke-width="3.2" stroke-linecap="round"/>
           <line x1="16" y1="36" x2="116" y2="36" stroke="#60a5fa" stroke-opacity="0.36" stroke-width="1"/>
           <g stroke="#cbd5e1" stroke-opacity="0.72" stroke-width="2.2" stroke-linecap="round">
             <line x1="16" y1="53" x2="60" y2="53"/>
@@ -5357,7 +5358,7 @@ function buildToolArtwork(tool) {
             <line x1="70" y1="73" x2="114" y2="73"/>
           </g>
           <rect x="16" y="88" width="100" height="35" rx="7" fill="#3b82f6" fill-opacity="0.18" stroke="#60a5fa" stroke-opacity="0.54" stroke-width="1.1"/>
-          <text x="66" y="110" text-anchor="middle" fill="#e0f2fe" font-size="14" font-family="serif">∑ ∫ α · ∂x</text>
+          <path d="M28,111 Q44,95 60,106 T92,101 T106,108" fill="none" stroke="#bae6fd" stroke-width="1.7" stroke-linecap="round"/>
           <rect x="16" y="136" width="46" height="30" rx="6" fill="none" stroke="#a78bfa" stroke-opacity="0.62" stroke-width="1.1"/>
           <polyline points="22,159 33,146 43,152 56,142" fill="none" stroke="#38e8c6" stroke-width="1.4"/>
           <g stroke="#94a3b8" stroke-opacity="0.62" stroke-width="2.2" stroke-linecap="round">
@@ -5383,7 +5384,7 @@ function buildToolArtwork(tool) {
         </defs>
         <g transform="translate(268, 58)">
           <rect width="132" height="182" rx="13" fill="url(#pt-zh-card)" stroke="url(#pt-stroke)" stroke-width="2"/>
-          <text x="16" y="26" fill="#ddd6fe" font-size="10.5" font-family="monospace" font-weight="700">双语译文 · ZH</text>
+          <line x1="16" y1="24" x2="78" y2="24" stroke="#ddd6fe" stroke-opacity="0.92" stroke-width="3.2" stroke-linecap="round"/>
           <line x1="16" y1="36" x2="116" y2="36" stroke="#a78bfa" stroke-opacity="0.42" stroke-width="1"/>
           <g stroke="#38e8c6" stroke-opacity="0.90" stroke-width="2.4" stroke-linecap="round">
             <line x1="16" y1="53" x2="60" y2="53"/>
@@ -5396,9 +5397,10 @@ function buildToolArtwork(tool) {
             <line x1="70" y1="73" x2="106" y2="73"/>
           </g>
           <rect x="16" y="88" width="100" height="35" rx="7" fill="#8b5cf6" fill-opacity="0.22" stroke="#c4b5fd" stroke-opacity="0.72" stroke-width="1.2"/>
-          <text x="66" y="110" text-anchor="middle" fill="#ffffff" font-size="13.5" font-family="serif">双栏保留 · 譯</text>
+          <path d="M28,111 Q44,95 60,106 T92,101 T106,108" fill="none" stroke="#5eead4" stroke-width="1.9" stroke-linecap="round"/>
           <rect x="16" y="136" width="46" height="30" rx="6" fill="#38e8c6" fill-opacity="0.14" stroke="#38e8c6" stroke-opacity="0.74" stroke-width="1.2"/>
-          <text x="39" y="155" text-anchor="middle" fill="#5eead4" font-size="10" font-family="monospace" font-weight="700">OCR</text>
+          <path d="M26,144 L22,144 L22,148 M52,144 L56,144 L56,148 M22,154 L22,158 L26,158 M56,154 L56,158 L52,158" fill="none" stroke="#5eead4" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="39" cy="151" r="4" fill="#38e8c6" fill-opacity="0.8"/>
           <g stroke="#93c5fd" stroke-opacity="0.78" stroke-width="2.2" stroke-linecap="round">
             <line x1="70" y1="142" x2="116" y2="142"/>
             <line x1="70" y1="152" x2="110" y2="152"/>
@@ -5421,7 +5423,7 @@ function buildToolArtwork(tool) {
           <path d="M212,184 C230,184 250,184 268,184" stroke-opacity="0.74"/>
         </g>
         <circle cx="240" cy="150" r="17" fill="#0f172a" fill-opacity="0.56" stroke="url(#pt-arc)" stroke-width="2"/>
-        <text x="240" y="154.5" text-anchor="middle" fill="#ffffff" font-size="13" font-family="monospace" font-weight="700">⇄</text>
+        <path d="M232,146 L248,146 M244,142 L248,146 L244,150 M248,154 L232,154 M236,150 L232,154 L236,158" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>`
     );
   }
@@ -5468,15 +5470,15 @@ function buildToolArtwork(tool) {
           <path d="M368,94 Q384,148 372,204" stroke-dasharray="3 5" stroke-opacity="0.55"/>
         </g>
         <g fill="#0f172a" fill-opacity="0.46" stroke="url(#kb-edge)" stroke-width="1.4">
-          <circle cx="112" cy="92" r="14"/>
-          <circle cx="368" cy="94" r="14"/>
-          <circle cx="108" cy="208" r="13"/>
-          <circle cx="372" cy="204" r="13"/>
+          <circle cx="112" cy="92" r="13"/>
+          <circle cx="368" cy="94" r="13"/>
+          <circle cx="108" cy="208" r="12"/>
+          <circle cx="372" cy="204" r="12"/>
         </g>
-        <text x="112" y="96" text-anchor="middle" fill="#6ee7b7" font-size="10" font-family="monospace">Q</text>
-        <text x="368" y="98" text-anchor="middle" fill="#93c5fd" font-size="10" font-family="monospace">[[ ]]</text>
-        <text x="108" y="212" text-anchor="middle" fill="#c4b5fd" font-size="10" font-family="serif">∑x</text>
-        <text x="372" y="208" text-anchor="middle" fill="#5eead4" font-size="10" font-family="monospace">TOC</text>
+        <circle cx="112" cy="92" r="4.5" fill="#6ee7b7"/>
+        <circle cx="368" cy="94" r="4.5" fill="#93c5fd"/>
+        <circle cx="108" cy="208" r="4.2" fill="#c4b5fd"/>
+        <circle cx="372" cy="204" r="4.2" fill="#5eead4"/>
       </svg>`,
       // Layer 2 (Embossed Translucent Knowledge Framework Card & Branch Tree)
       `<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg">
@@ -5494,7 +5496,7 @@ function buildToolArtwork(tool) {
         </defs>
         <g transform="translate(240, 148)">
           <rect x="-92" y="-64" width="184" height="128" rx="16" fill="url(#kb-card)" stroke="url(#kb-stroke)" stroke-width="2"/>
-          <text x="-72" y="-38" fill="#a7f3d0" font-size="10" font-family="monospace" font-weight="700">KNOWFRAME · 知识框架</text>
+          <line x1="-72" y1="-41" x2="18" y2="-41" stroke="#a7f3d0" stroke-opacity="0.9" stroke-width="3.4" stroke-linecap="round"/>
           <line x1="-72" y1="-27" x2="72" y2="-27" stroke="#34d399" stroke-opacity="0.38" stroke-width="1"/>
           <!-- Hierarchical tree outline inside translucent glass frame -->
           <g stroke="#6ee7b7" stroke-opacity="0.86" stroke-width="1.6" fill="none">
@@ -5512,7 +5514,7 @@ function buildToolArtwork(tool) {
           <rect x="-72" y="46" width="104" height="6" rx="3" fill="url(#kb-stroke)"/>
         </g>
       </svg>`,
-      // Layer 3 (Floating Luminous Bi-Link Hub & Telemetry Pill)
+      // Layer 3 (Floating Luminous Bi-Link Gem & Satellites)
       `<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <radialGradient id="kb-node-gem" cx="35%" cy="35%" r="65%">
@@ -5522,12 +5524,10 @@ function buildToolArtwork(tool) {
           </radialGradient>
         </defs>
         <g transform="translate(240, 148)">
-          <circle cx="72" cy="-42" r="7" fill="url(#kb-node-gem)" stroke="#ffffff" stroke-opacity="0.72" stroke-width="1"/>
-          <rect x="-54" y="-82" width="108" height="20" rx="10" fill="#0f172a" fill-opacity="0.50" stroke="#34d399" stroke-opacity="0.62" stroke-width="1"/>
-          <text x="0" y="-68.5" text-anchor="middle" fill="#a7f3d0" font-size="9.5" font-family="monospace" font-weight="700">[[BI-LINK]] GRAPH</text>
+          <circle cx="72" cy="-42" r="7.5" fill="url(#kb-node-gem)" stroke="#ffffff" stroke-opacity="0.78" stroke-width="1"/>
+          <circle cx="-72" cy="-76" r="3.5" fill="#6ee7b7"/>
+          <circle cx="74" cy="76" r="4" fill="#a78bfa"/>
         </g>
-        <rect x="164" y="242" width="152" height="20" rx="10" fill="#0f172a" fill-opacity="0.46" stroke="#34d399" stroke-opacity="0.52" stroke-width="1"/>
-        <text x="240" y="255.5" text-anchor="middle" fill="#a7f3d0" font-size="9.5" font-family="monospace">SQLITE · LATEX · MICA</text>
       </svg>`
     );
   }
@@ -5570,8 +5570,6 @@ function buildToolArtwork(tool) {
         <g transform="translate(240, 150)">
           <path d="M-126,-62 L-72,-62 L-58,-74 L126,-74 L126,56 L-126,56 Z" fill="url(#pm-tab)" stroke="#2dd4bf" stroke-opacity="0.44" stroke-width="1.3" transform="translate(-14, -14)"/>
           <path d="M-126,-56 L-64,-56 L-50,-68 L126,-68 L126,58 L-126,58 Z" fill="url(#pm-tab)" stroke="#60a5fa" stroke-opacity="0.54" stroke-width="1.4" transform="translate(14, 14)"/>
-          <text x="-112" y="-73" fill="#5eead4" fill-opacity="0.72" font-size="8.5" font-family="monospace">01 · R&amp;D</text>
-          <text x="64" y="-73" fill="#93c5fd" fill-opacity="0.72" font-size="8.5" font-family="monospace">14+ TEMPLATES</text>
         </g>
       </svg>`,
       // Layer 2 (Embossed Translucent Folio Archive Console & Gantt Milestone Bars)
@@ -5598,7 +5596,7 @@ function buildToolArtwork(tool) {
         </defs>
         <g transform="translate(240, 152)">
           <path d="M-98,-48 L-40,-48 L-26,-62 L98,-62 L98,64 L-98,64 Z" fill="url(#pm-card)" stroke="url(#pm-stroke)" stroke-width="2" stroke-linejoin="round"/>
-          <text x="-80" y="-26" fill="#99f6e4" font-size="10" font-family="monospace" font-weight="700">序库 FOLIO · ARCHIVE</text>
+          <line x1="-80" y1="-29" x2="12" y2="-29" stroke="#99f6e4" stroke-opacity="0.9" stroke-width="3.4" stroke-linecap="round"/>
           <line x1="-80" y1="-15" x2="80" y2="-15" stroke="#2dd4bf" stroke-opacity="0.38" stroke-width="1"/>
           <!-- Gantt milestone bars -->
           <rect x="-80" y="-2" width="160" height="11" rx="5.5" fill="#0f172a" fill-opacity="0.52"/>
@@ -5613,7 +5611,7 @@ function buildToolArtwork(tool) {
           <circle cx="70" cy="43.5" r="3.4" fill="#ffffff"/>
         </g>
       </svg>`,
-      // Layer 3 (Floating SHA-256 Seal Medallion & Cross-Platform Telemetry Pill)
+      // Layer 3 (Floating Seal Gem & Accent Satellites)
       `<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <radialGradient id="pm-gem" cx="35%" cy="35%" r="65%">
@@ -5623,12 +5621,10 @@ function buildToolArtwork(tool) {
           </radialGradient>
         </defs>
         <g transform="translate(240, 152)">
-          <circle cx="76" cy="-42" r="7" fill="url(#pm-gem)" stroke="#ffffff" stroke-opacity="0.78" stroke-width="1.1"/>
-          <rect x="-58" y="-86" width="116" height="20" rx="10" fill="#0f172a" fill-opacity="0.54" stroke="#2dd4bf" stroke-opacity="0.66" stroke-width="1"/>
-          <text x="0" y="-72.5" text-anchor="middle" fill="#99f6e4" font-size="9.5" font-family="monospace" font-weight="700">SHA-256 SEALED</text>
+          <circle cx="76" cy="-42" r="7.5" fill="url(#pm-gem)" stroke="#ffffff" stroke-opacity="0.78" stroke-width="1.1"/>
+          <circle cx="-116" cy="-64" r="3.6" fill="#2dd4bf"/>
+          <circle cx="116" cy="64" r="3.8" fill="#818cf8"/>
         </g>
-        <rect x="148" y="242" width="184" height="20" rx="10" fill="#0f172a" fill-opacity="0.48" stroke="#38bdf8" stroke-opacity="0.54" stroke-width="1"/>
-        <text x="240" y="255.5" text-anchor="middle" fill="#bae6fd" font-size="9.5" font-family="monospace">ANDROID · WIN11 · LINUX</text>
       </svg>`
     );
   }
@@ -5674,11 +5670,6 @@ function buildToolArtwork(tool) {
           <ellipse cx="0" cy="-28" rx="64" ry="14" stroke="#f0abfc" stroke-width="1.2" stroke-opacity="0.52" stroke-dasharray="3 4"/>
           <ellipse cx="0" cy="8" rx="48" ry="11" stroke="#38bdf8" stroke-width="1.2" stroke-opacity="0.56"/>
         </g>
-        <!-- Subtle floating editorial brand cards -->
-        <rect x="336" y="76" width="76" height="22" rx="8" fill="#1e1b4b" fill-opacity="0.44" stroke="#c084fc" stroke-opacity="0.45" stroke-width="1"/>
-        <text x="374" y="90.5" text-anchor="middle" fill="#e9d5ff" font-size="8.5" font-family="monospace">THE ROW</text>
-        <rect x="346" y="106" width="68" height="22" rx="8" fill="#172554" fill-opacity="0.44" stroke="#60a5fa" stroke-opacity="0.45" stroke-width="1"/>
-        <text x="380" y="120.5" text-anchor="middle" fill="#bfdbfe" font-size="8.5" font-family="monospace">LEMAIRE</text>
       </svg>`,
       // Layer 2 (Embossed Translucent Frosted-Glass Haute-Couture 3D Dress Silhouette)
       `<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg">
@@ -5724,13 +5715,10 @@ function buildToolArtwork(tool) {
         </defs>
         <g transform="translate(240, 148)">
           <circle cx="0" cy="-4" r="6.5" fill="url(#td-gem)" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.1"/>
-          <circle cx="-86" cy="-34" r="3.4" fill="#38bdf8"/>
-          <circle cx="84" cy="36" r="3.8" fill="#f0abfc"/>
-          <rect x="-52" y="-92" width="104" height="20" rx="10" fill="#0f172a" fill-opacity="0.52" stroke="#f0abfc" stroke-opacity="0.62" stroke-width="1"/>
-          <text x="0" y="-78.5" text-anchor="middle" fill="#f5d0fe" font-size="9.5" font-family="monospace" font-weight="700">ATELIER · 3D FIT</text>
+          <circle cx="-86" cy="-34" r="3.6" fill="#38bdf8"/>
+          <circle cx="84" cy="36" r="4" fill="#f0abfc"/>
+          <circle cx="76" cy="-54" r="3" fill="#c084fc"/>
         </g>
-        <rect x="150" y="242" width="180" height="20" rx="10" fill="#0f172a" fill-opacity="0.48" stroke="#c084fc" stroke-opacity="0.54" stroke-width="1"/>
-        <text x="240" y="255.5" text-anchor="middle" fill="#e9d5ff" font-size="9.5" font-family="monospace">3D MANNEQUIN · AI · PWA</text>
       </svg>`
     );
   }
@@ -5807,8 +5795,6 @@ function buildToolArtwork(tool) {
         <circle cx="102" cy="40" r="4.6" fill="#c084fc"/>
         <circle cx="84" cy="-54" r="3.2" fill="#60a5fa"/>
       </g>
-      <rect x="174" y="242" width="132" height="20" rx="10" fill="#0f172a" fill-opacity="0.46" stroke="#a78bfa" stroke-opacity="0.54" stroke-width="1"/>
-      <text x="240" y="255.5" text-anchor="middle" fill="#e9d5ff" font-size="9.5" font-family="monospace">LIBRARY · NOTE PACK</text>
     </svg>`
   );
 }
@@ -5965,82 +5951,57 @@ function renderTools() {
 }
 
 /* ==========================================================================
-   4b. Smooth Spring-Damped Gyroscope & Pointer 3D Relief Parallax Engine
+   4b. Flicker-Free Hover-Only 2D GPU Relief Parallax Engine
+   (Zero idle RAF loop, zero mobile gyro jitter, stops RAF once settled)
    ========================================================================== */
 let cardParallaxItems = [];
-let gyroState = { active: false, baseBeta: null, baseGamma: null, x: 0, y: 0 };
-let cardParallaxLoopStarted = false;
+let cardParallaxRafId = null;
 
-function initGyroscopeListener() {
-  if (typeof window === "undefined" || !("DeviceOrientationEvent" in window)) return;
-  const onOrient = (e) => {
-    if (e.gamma == null || e.beta == null) return;
-    if (gyroState.baseGamma === null) {
-      gyroState.baseGamma = e.gamma;
-      gyroState.baseBeta = e.beta;
+function scheduleCardParallax() {
+  if (cardParallaxRafId !== null) return;
+  const step = () => {
+    cardParallaxRafId = null;
+    if (document.hidden || document.body.classList.contains("modal-open") || !cardParallaxItems.length) {
+      return;
     }
-    const dg = Math.max(-28, Math.min(28, e.gamma - gyroState.baseGamma));
-    const db = Math.max(-24, Math.min(24, e.beta - gyroState.baseBeta));
-    gyroState.x = dg / 28;
-    gyroState.y = db / 24;
-    gyroState.active = true;
-  };
-  if (typeof DeviceOrientationEvent.requestPermission === "function") {
-    const reqOnce = () => {
-      DeviceOrientationEvent.requestPermission()
-        .then((res) => {
-          if (res === "granted") window.addEventListener("deviceorientation", onOrient, { passive: true });
-        })
-        .catch(() => {});
-    };
-    window.addEventListener("pointerdown", reqOnce, { once: true, passive: true });
-  } else {
-    window.addEventListener("deviceorientation", onOrient, { passive: true });
-  }
-}
-
-function startCardParallaxLoop() {
-  if (cardParallaxLoopStarted) return;
-  cardParallaxLoopStarted = true;
-  initGyroscopeListener();
-
-  function tick(now) {
-    if (!document.hidden && !document.body.classList.contains("ui-hidden") && !document.body.classList.contains("modal-open") && cardParallaxItems.length) {
-      const t = now * 0.001;
-      for (let i = 0; i < cardParallaxItems.length; i++) {
-        const item = cardParallaxItems[i];
-        let tx = 0;
-        let ty = 0;
-        let tLift = 0;
-        if (item.hovering) {
-          tx = item.tx;
-          ty = item.ty;
-          tLift = -6;
-        } else if (gyroState.active) {
-          tx = gyroState.x * 0.92;
-          ty = gyroState.y * 0.88;
-        } else {
-          // Subtle living stereoscopic breath so multi-layer relief depth is felt even at rest
-          const ph = i * 1.65;
-          tx = Math.sin(t * 0.62 + ph) * 0.16;
-          ty = Math.cos(t * 0.48 + ph * 1.2) * 0.12;
+    let needsMore = false;
+    for (let i = 0; i < cardParallaxItems.length; i++) {
+      const item = cardParallaxItems[i];
+      const tx = item.hovering ? item.tx : 0;
+      const ty = item.hovering ? item.ty : 0;
+      const dx = tx - item.cx;
+      const dy = ty - item.cy;
+      if (!item.hovering && Math.abs(dx) < 0.002 && Math.abs(dy) < 0.002) {
+        if (item.cx !== 0 || item.cy !== 0) {
+          item.cx = 0;
+          item.cy = 0;
+          item.el.style.setProperty("--px", "0");
+          item.el.style.setProperty("--py", "0");
         }
-        const ease = item.hovering ? 0.16 : 0.09;
-        item.cx += (tx - item.cx) * ease;
-        item.cy += (ty - item.cy) * ease;
-        item.lift += (tLift - item.lift) * 0.14;
-        item.el.style.setProperty("--px", item.cx.toFixed(4));
-        item.el.style.setProperty("--py", item.cy.toFixed(4));
-        item.el.style.setProperty("--lift", `${item.lift.toFixed(2)}px`);
+        continue;
       }
+      const ease = item.hovering ? 0.18 : 0.14;
+      item.cx += dx * ease;
+      item.cy += dy * ease;
+      item.el.style.setProperty("--px", item.cx.toFixed(4));
+      item.el.style.setProperty("--py", item.cy.toFixed(4));
+      needsMore = true;
     }
-    requestAnimationFrame(tick);
-  }
-  requestAnimationFrame(tick);
+    if (needsMore) {
+      cardParallaxRafId = requestAnimationFrame(step);
+    }
+  };
+  cardParallaxRafId = requestAnimationFrame(step);
 }
 
 function bindCardParallax() {
+  if (cardParallaxRafId !== null) {
+    cancelAnimationFrame(cardParallaxRafId);
+    cardParallaxRafId = null;
+  }
   cardParallaxItems = [];
+  const canHover = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
   gridEl.querySelectorAll(".deck-panel").forEach((card) => {
     const openCard = () => {
       const id = card.getAttribute("data-detail-id");
@@ -6055,11 +6016,14 @@ function bindCardParallax() {
       }
     });
 
-    const state = { el: card, hovering: false, tx: 0, ty: 0, cx: 0, cy: 0, lift: 0 };
+    if (!canHover) return;
+
+    const state = { el: card, hovering: false, tx: 0, ty: 0, cx: 0, cy: 0 };
     cardParallaxItems.push(state);
 
     card.addEventListener("pointerenter", () => {
       state.hovering = true;
+      scheduleCardParallax();
     });
     card.addEventListener("pointermove", (e) => {
       const r = card.getBoundingClientRect();
@@ -6070,21 +6034,30 @@ function bindCardParallax() {
       state.hovering = true;
       state.tx = Math.max(-1, Math.min(1, (x / Math.max(r.width, 1) - 0.5) * 2));
       state.ty = Math.max(-1, Math.min(1, (y / Math.max(r.height, 1) - 0.5) * 2));
+      scheduleCardParallax();
     });
     card.addEventListener("pointerleave", () => {
       state.hovering = false;
       state.tx = 0;
       state.ty = 0;
+      scheduleCardParallax();
     });
   });
-  startCardParallaxLoop();
 }
 
 let activeModalToolId = null;
 
+function syncSelectedCard(toolId) {
+  if (!gridEl) return;
+  gridEl.querySelectorAll(".deck-panel").forEach((card) => {
+    card.classList.toggle("is-selected", !!toolId && card.getAttribute("data-detail-id") === toolId);
+  });
+}
+
 function openModal(rawTool) {
   const tool = localizeTool(rawTool);
   activeModalToolId = tool.id;
+  syncSelectedCard(tool.id);
   const accent = safeAccent(rawTool.accent, "#7ab8ff");
   const accent2 = safeAccent(rawTool.accentSecondary, "#a78bfa");
   const panel = document.getElementById("modal-panel");
@@ -6177,6 +6150,7 @@ function openModal(rawTool) {
 
 function closeModal() {
   activeModalToolId = null;
+  syncSelectedCard(null);
   modalBackdrop.classList.add("hidden");
   document.body.classList.remove("modal-open");
 }
@@ -6719,8 +6693,9 @@ function applyLanguageUI() {
   setText("filter-all-btn", t("filterAll"));
   setText("showcase-header-title", t("showcaseHeader"));
   setText("cat-all-btn", t("catAll"));
-  setText("cat-reading-btn", t("catReading"));
-  setText("cat-utility-btn", t("catUtility"));
+  setText("cat-study-btn", t("catStudy"));
+  setText("cat-productivity-btn", t("catProductivity"));
+  setText("cat-creative-btn", t("catCreative"));
   setText("empty-state", t("emptyState"));
   setText("footer-config-label", t("footerConfig"));
   setText("modal-spec-heading", t("modalSpec"));

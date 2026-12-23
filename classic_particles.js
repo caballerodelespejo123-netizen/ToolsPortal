@@ -41,9 +41,16 @@ window.initClassicParticles = function initClassicParticles() {
     { id: "TORUS", label: "TORUS · 星环" },
   ];
 
+  // Optional per-page form pool (sub-pages set window.POCRO_CLASSIC_POOL = ["OCEAN", ...]); homepage keeps all forms
+  const poolIds = Array.isArray(window.POCRO_CLASSIC_POOL) ? window.POCRO_CLASSIC_POOL.map((id) => String(id).toUpperCase()) : null;
+  const pooled = poolIds ? FORMS.filter((f) => poolIds.includes(f.id)) : [];
+  const ACTIVE_FORMS = pooled.length >= 2 ? pooled : FORMS;
+
   const urlFormParam = new URLSearchParams(window.location.search).get("form");
   const requestedClassic = urlFormParam ? FORMS.find((f) => f.id.toUpperCase() === urlFormParam.toUpperCase()) : null;
-  const landscapeStarts = ["ASTROLABE", "HOPF", "LOTUS", "JELLYFISH", "MORPHO", "HYPERKNOT"];
+  const landscapeStarts = ACTIVE_FORMS === FORMS
+    ? ["ASTROLABE", "HOPF", "LOTUS", "JELLYFISH", "MORPHO", "HYPERKNOT"]
+    : ACTIVE_FORMS.map((f) => f.id);
   const startId = landscapeStarts[Math.floor(Math.random() * landscapeStarts.length)];
   let currentForm = requestedClassic || FORMS.find((f) => f.id === startId) || FORMS[0];
 
@@ -678,7 +685,7 @@ window.initClassicParticles = function initClassicParticles() {
   }
 
   function morphRandomForm() {
-    const candidates = FORMS.filter((f) => f.id !== currentForm.id);
+    const candidates = ACTIVE_FORMS.filter((f) => f.id !== currentForm.id);
     currentForm = candidates[Math.floor(Math.random() * candidates.length)];
     target = buildFormPoints(currentForm.id);
     formElapsedMs = 0;
@@ -690,9 +697,7 @@ window.initClassicParticles = function initClassicParticles() {
   function shouldRun() {
     if (!isActive || document.hidden) return false;
     if (document.body.classList.contains("modal-open")) return false;
-    if (document.body.classList.contains("ui-hidden")) return true;
-    const heroThreshold = Math.max(480, window.innerHeight * 0.92);
-    return (window.scrollY || window.pageYOffset || 0) <= heroThreshold;
+    return true;
   }
   function scheduleLoop() {
     if (rafId !== null) return;
