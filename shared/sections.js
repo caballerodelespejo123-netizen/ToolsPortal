@@ -58,9 +58,9 @@
     if (attr.startsWith("en")) return "en";
     if (attr.startsWith("zh")) return "zh";
     try {
-      return localStorage.getItem("pocro-labs-lang") === "en" ? "en" : "zh";
+      return localStorage.getItem("pocro-labs-lang") === "zh" ? "zh" : "en";
     } catch {
-      return "zh";
+      return "en";
     }
   }
 
@@ -75,7 +75,7 @@
   function notifyComingSoon(sectionId) {
     const sec = SECTIONS.find((s) => s.id === sectionId);
     if (!sec) return;
-    const msg = (sec[lang()] || sec.zh).comingToast;
+    const msg = (sec[lang()] || sec.en).comingToast;
     if (!msg) return;
     const toast = document.getElementById("toast");
     if (!toast) return;

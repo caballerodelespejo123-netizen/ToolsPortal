@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -54,11 +54,11 @@
       </a>
 
       <div class="nav-actions">
-        <div class="nav-tools" role="toolbar" aria-label="显示控制">
-          <button id="style-toggle" class="nav-chip mono" type="button" title="切换粒子风格（3DGS 高斯泼溅 / 原版经典粒子）">STYLE: 3DGS</button>
-          <button id="ui-toggle" class="nav-chip mono" type="button" title="隐藏界面进入纯净粒子观赏模式（快捷键 H）">HIDE UI</button>
-          <button id="fullscreen-toggle" class="nav-chip mono" type="button" title="切换全屏显示（快捷键 F）">FULLSCREEN</button>
-          <button id="lang-toggle" class="nav-chip mono" type="button" title="切换界面语言（中文 / English）">EN</button>
+        <div class="nav-tools" role="toolbar" aria-label="Display controls">
+          <button id="style-toggle" class="nav-chip mono" type="button" title="Switch particle engine (3DGS Gaussian Splatting / Classic 2D)">STYLE: 3DGS</button>
+          <button id="ui-toggle" class="nav-chip mono" type="button" title="Hide UI for pure particle zen mode (Shortcut: H)">HIDE UI</button>
+          <button id="fullscreen-toggle" class="nav-chip mono" type="button" title="Toggle fullscreen (Shortcut: F)">FULLSCREEN</button>
+          <button id="lang-toggle" class="nav-chip mono" type="button" title="Switch to Simplified Chinese (切换为中文)">中文</button>
           <button id="theme-toggle" class="nav-chip mono" type="button">LIGHT</button>
         </div>
         <a id="github-link" class="nav-cta" href="https://github.com/caballerodelespejo123-netizen" target="_blank" rel="noopener" aria-label="GitHub">
@@ -77,27 +77,27 @@
       <div class="hero-copy">
         <div class="status-pill mono reveal-up" style="--d: 0">
           <span class="pulse"></span>
-          <span id="hero-status-text">自研独立桌面工具集 · 2026</span>
+          <span id="hero-status-text">SELF-CRAFTED DESKTOP SUITE · 2026</span>
           <span class="status-sep" aria-hidden="true"></span>
-          <span class="status-new" id="hero-status-new">NEW · 序库 Folio</span>
+          <span class="status-new" id="hero-status-new">NEW · Folio</span>
         </div>
 
         <h1 id="hero-title" class="hero-title reveal-up" style="--d: 1">
-          小而美的效率工具，<br>
-          <span class="prism-text">为每一天而做。</span>
+          Small, useful tools —<br>
+          <span class="prism-text">made for every day.</span>
         </h1>
 
         <p id="hero-desc" class="hero-desc reveal-up" style="--d: 2">
-          精心打磨的桌面与跨端软件合集 —— 翻译、阅读、知识管理、项目管理、剪贴板与 AI 试衣，全部开源免费下载，并支持多平台原生发行包。
+          A hand-crafted collection of desktop &amp; cross-platform software — translation, reading, knowledge, project management, clipboard and AI try-on. Open source with native multi-platform releases.
         </p>
 
         <div class="hero-cta-row reveal-up" style="--d: 3">
           <a href="#showcase" class="btn btn-primary btn-lg magnetic">
-            <span id="hero-cta-text">探索工具展台</span>
+            <span id="hero-cta-text">Explore Showcase</span>
             <span class="arrow" aria-hidden="true">↓</span>
           </a>
           <button id="morph-btn" class="btn btn-glass btn-lg mono" type="button">
-            随机切换形态 ↻
+            RANDOM MORPH ↻
           </button>
         </div>
 
@@ -105,11 +105,11 @@
         <div class="dock reveal-up" style="--d: 4">
           <label class="search-wrap">
             <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            <input id="search-input" type="search" placeholder="搜索应用、功能或平台…" autocomplete="off">
+            <input id="search-input" type="search" placeholder="Search apps, features or platforms…" autocomplete="off">
             <kbd class="kbd mono" aria-hidden="true">/</kbd>
           </label>
           <div id="filter-pills" class="seg-group mono">
-            <button id="filter-all-btn" class="seg active" data-filter="all" type="button">全部</button>
+            <button id="filter-all-btn" class="seg active" data-filter="all" type="button">ALL</button>
             <button class="seg" data-filter="Windows 11" type="button">WIN11</button>
             <button class="seg" data-filter="Linux" type="button">LINUX</button>
             <button class="seg" data-filter="Android" type="button">ANDROID</button>
@@ -117,46 +117,46 @@
         </div>
 
         <!-- Live Stats Strip -->
-        <div class="hero-stats reveal-up" style="--d: 5" aria-label="站点概览">
+        <div class="hero-stats reveal-up" style="--d: 5" aria-label="Site overview">
           <div class="stat">
             <span class="stat-num mono" id="stat-apps" data-count-to="7">07</span>
-            <span class="stat-label" id="stat-apps-label">款自研应用</span>
+            <span class="stat-label" id="stat-apps-label">Indie apps</span>
           </div>
           <div class="stat">
             <span class="stat-num mono" id="stat-platforms" data-count-to="6">06</span>
-            <span class="stat-label" id="stat-platforms-label">覆盖平台</span>
+            <span class="stat-label" id="stat-platforms-label">Platforms</span>
           </div>
           <div class="stat">
             <span class="stat-num mono" id="stat-scenes" data-count-to="20" data-suffix="+">20+</span>
-            <span class="stat-label" id="stat-scenes-label">实时粒子场景</span>
+            <span class="stat-label" id="stat-scenes-label">Live particle scenes</span>
           </div>
           <div class="stat">
             <span class="stat-num mono" id="stat-open" data-count-to="100" data-suffix="%">100%</span>
-            <span class="stat-label" id="stat-open-label">源码公开 · 免费</span>
+            <span class="stat-label" id="stat-open-label">Open source · Free</span>
           </div>
         </div>
       </div>
 
-      <a class="scroll-cue mono" href="#live-news-marquee" aria-label="向下滚动">
+      <a class="scroll-cue mono" href="#live-news-marquee" aria-label="Scroll down">
         <span class="scroll-mouse" aria-hidden="true"><i></i></span>
-        <span id="scroll-cue-text">向下探索</span>
+        <span id="scroll-cue-text">SCROLL</span>
       </a>
     </section>
 
     <!-- ===================================================================
          LIVE 8-SECTOR GLOBAL WIRE (WORLD · ACADEMIC · SCIENCE · TECH · FINANCE · MILITARY · GAMING · SPACE)
          =================================================================== -->
-    <section class="marquee-wrap reveal" id="live-news-marquee" aria-label="实时全领域速报：要闻、学术、科学、技术、金融、军事、游戏与航天">
-      <button id="news-sector-btn" class="marquee-badge mono" type="button" title="点击切换板块筛选：全部 / 要闻 / 学术 / 科学 / 技术 / 金融 / 军事 / 游戏 / 航天">
+    <section class="marquee-wrap reveal" id="live-news-marquee" aria-label="Live 8-sector global wire: World, Academic, Science, Tech, Finance, Military, Gaming, Space">
+      <button id="news-sector-btn" class="marquee-badge mono" type="button" title="Click to filter sector: ALL / WORLD / ACADEMIC / SCIENCE / TECH / FINANCE / MILITARY / GAMING / SPACE">
         <span class="live-dot is-loading" id="news-live-dot"></span>
-        <span id="news-status-label">全领域速报</span>
+        <span id="news-status-label">GLOBAL WIRE</span>
       </button>
       <div class="marquee-viewport">
         <div class="marquee-track" id="news-marquee-track">
-          <span class="news-loading mono">正在同步要闻 · 学术 · 科学 · 技术 · 金融 · 军事 · 游戏 · 航天…</span>
+          <span class="news-loading mono">SYNCING WORLD · ACADEMIC · SCIENCE · TECH · FINANCE · MILITARY · GAMING · SPACE…</span>
         </div>
       </div>
-      <button id="news-refresh-btn" class="marquee-refresh mono" type="button" title="刷新实时全领域动态（悬停可暂停滚动）" aria-label="刷新实时动态">↻</button>
+      <button id="news-refresh-btn" class="marquee-refresh mono" type="button" title="Refresh live 8-sector briefing (hover to pause)" aria-label="Refresh live headlines">↻</button>
     </section>
 
     <!-- ===================================================================
@@ -166,35 +166,35 @@
       <div class="section-head reveal">
         <div class="section-head-copy">
           <span class="section-eyebrow mono" id="showcase-eyebrow">01 — SHOWCASE</span>
-          <h2 class="section-title" id="showcase-header-title">交互工具展台</h2>
-          <p class="section-desc" id="showcase-desc">每一款都是独立打磨的作品。点击卡片查看核心特性、安装指引与一键下载。</p>
+          <h2 class="section-title" id="showcase-header-title">Interactive Showcase</h2>
+          <p class="section-desc" id="showcase-desc">Every app is independently crafted. Open a card for key features, install guide and one-click downloads.</p>
         </div>
         <div class="section-head-meta">
-          <span id="tool-count-label" class="count-chip mono">共 07 款应用</span>
-          <div id="category-tabs" class="seg-group mono" role="tablist" aria-label="应用分类筛选">
-            <button id="cat-all-btn" class="seg active" data-group="all" type="button" role="tab" aria-selected="true">全部</button>
-            <button id="cat-study-btn" class="seg" data-group="study" type="button" role="tab" aria-selected="false">阅读与学习</button>
-            <button id="cat-productivity-btn" class="seg" data-group="productivity" type="button" role="tab" aria-selected="false">效率工具</button>
-            <button id="cat-creative-btn" class="seg" data-group="creative" type="button" role="tab" aria-selected="false">AI 与创意</button>
+          <span id="tool-count-label" class="count-chip mono">07 RELEASES AVAILABLE</span>
+          <div id="category-tabs" class="seg-group mono" role="tablist" aria-label="App category filter">
+            <button id="cat-all-btn" class="seg active" data-group="all" type="button" role="tab" aria-selected="true">ALL</button>
+            <button id="cat-study-btn" class="seg" data-group="study" type="button" role="tab" aria-selected="false">READING &amp; STUDY</button>
+            <button id="cat-productivity-btn" class="seg" data-group="productivity" type="button" role="tab" aria-selected="false">PRODUCTIVITY</button>
+            <button id="cat-creative-btn" class="seg" data-group="creative" type="button" role="tab" aria-selected="false">AI &amp; CREATIVE</button>
           </div>
         </div>
       </div>
 
       <div id="tools-grid" class="deck-list"></div>
       <div id="empty-state" class="empty-state mono hidden">
-        未找到匹配的应用
+        NO MATCHING TOOL FOUND
       </div>
     </section>
 
     <!-- ===================================================================
-         EXPLORE MORE SECTIONS (游戏 · 知识区 entry portals)
+         EXPLORE MORE SECTIONS (Games · Knowledge entry portals)
          =================================================================== -->
     <section id="explore" class="explore wrap" aria-labelledby="explore-title">
       <div class="section-head reveal">
         <div class="section-head-copy">
-          <span class="section-eyebrow mono" id="explore-eyebrow">02 — 更多板块</span>
-          <h2 class="section-title" id="explore-title">不止于软件</h2>
-          <p class="section-desc" id="explore-desc">游戏与知识区正在筹备，入口已经就位，内容会陆续上线。</p>
+          <span class="section-eyebrow mono" id="explore-eyebrow">02 — EXPLORE</span>
+          <h2 class="section-title" id="explore-title">Beyond Software</h2>
+          <p class="section-desc" id="explore-desc">Games and Knowledge are in the works — the doors are open and content is on the way.</p>
         </div>
       </div>
       <div id="explore-grid" class="explore-grid"></div>
@@ -214,22 +214,22 @@
           </span>
           <span class="footer-logo-text">POCRO LABS</span>
         </div>
-        <p class="footer-tagline" id="footer-tagline">独立开发的轻量桌面与效率软件合集。以 WebGL 3D 高斯泼溅粒子场为舞台，展示每一件亲手打造的数字仪器。</p>
+        <p class="footer-tagline" id="footer-tagline">A collection of lightweight indie desktop &amp; productivity software, staged on a live WebGL 3D Gaussian Splatting particle field.</p>
       </div>
       <div class="footer-col">
-        <h4 class="footer-col-title mono" id="footer-sections-title">板块</h4>
+        <h4 class="footer-col-title mono" id="footer-sections-title">SECTIONS</h4>
         <ul class="footer-links" id="footer-sections"></ul>
       </div>
       <div class="footer-col">
-        <h4 class="footer-col-title mono" id="footer-apps-title">应用</h4>
+        <h4 class="footer-col-title mono" id="footer-apps-title">APPS</h4>
         <ul class="footer-links" id="footer-apps"></ul>
       </div>
       <div class="footer-col">
-        <h4 class="footer-col-title mono" id="footer-res-title">资源</h4>
+        <h4 class="footer-col-title mono" id="footer-res-title">RESOURCES</h4>
         <ul class="footer-links">
           <li><a id="footer-github" href="https://github.com/caballerodelespejo123-netizen" target="_blank" rel="noopener">GitHub ↗</a></li>
-          <li><a href="tools.json" target="_blank" rel="noopener"><span id="footer-config-label">应用清单</span> · tools.json</a></li>
-          <li><a href="#top" id="footer-top-link">返回顶部 ↑</a></li>
+          <li><a href="tools.json" target="_blank" rel="noopener"><span id="footer-config-label">TOOLS CONFIG</span> · tools.json</a></li>
+          <li><a href="#top" id="footer-top-link">Back to top ↑</a></li>
         </ul>
       </div>
     </div>
@@ -248,19 +248,19 @@
   </div>
 
   <!-- Back To Top -->
-  <button id="back-to-top" class="back-to-top" type="button" aria-label="返回顶部" title="返回顶部">
+  <button id="back-to-top" class="back-to-top" type="button" aria-label="Back to top" title="Back to top">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </button>
 
   <!-- Detail Sheet Modal -->
   <div id="detail-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-panel" id="modal-panel">
-      <button id="modal-close" class="esc-btn mono" type="button" aria-label="关闭">ESC</button>
+      <button id="modal-close" class="esc-btn mono" type="button" aria-label="Close">ESC</button>
 
       <aside class="modal-aside">
         <div class="card-visual-frame modal-visual" id="modal-visual"></div>
         <div class="modal-dl-block">
-          <h3 class="modal-label mono" id="modal-downloads-heading">下载与获取</h3>
+          <h3 class="modal-label mono" id="modal-downloads-heading">GET IT</h3>
           <div id="modal-downloads" class="modal-foot"></div>
         </div>
         <dl class="modal-meta" id="modal-meta"></dl>
@@ -281,23 +281,23 @@
 
         <div class="modal-body">
           <div class="modal-section">
-            <h3 class="modal-label mono" id="modal-overview-heading">产品概述</h3>
+            <h3 class="modal-label mono" id="modal-overview-heading">OVERVIEW</h3>
             <p class="modal-desc" id="modal-desc"></p>
           </div>
           <div class="modal-section">
-            <h3 id="modal-spec-heading" class="modal-label mono">核心特性</h3>
+            <h3 id="modal-spec-heading" class="modal-label mono">SPECIFICATIONS</h3>
             <ul id="modal-highlights" class="feature-grid"></ul>
           </div>
           <div class="modal-section">
-            <h3 id="modal-install-heading" class="modal-label mono">安装与使用</h3>
+            <h3 id="modal-install-heading" class="modal-label mono">INSTALLATION</h3>
             <ol id="modal-guide" class="step-list"></ol>
           </div>
           <div id="modal-cmd-section" class="modal-section hidden">
             <div class="terminal">
               <div class="terminal-bar">
                 <span class="traffic-dots"><i></i><i></i><i></i></span>
-                <h3 id="modal-cmd-heading" class="mono">快速启动命令</h3>
-                <button id="copy-cmd-btn" class="copy-btn mono" type="button">复制</button>
+                <h3 id="modal-cmd-heading" class="mono">TERMINAL</h3>
+                <button id="copy-cmd-btn" class="copy-btn mono" type="button">COPY</button>
               </div>
               <code id="modal-cmd" class="cmd-code"></code>
             </div>
@@ -307,18 +307,18 @@
     </div>
   </div>
 
-  <div id="zen-dock" class="zen-dock mono" aria-label="纯净观赏控制条">
-    <button id="zen-show-ui" class="zen-btn" type="button" title="显示界面（快捷键 H / Esc）">SHOW UI</button>
-    <button id="zen-fullscreen" class="zen-btn" type="button" title="切换全屏显示（快捷键 F）">FULLSCREEN</button>
-    <button id="zen-morph" class="zen-btn" type="button" title="随机切换粒子形态">MORPH ↻</button>
+  <div id="zen-dock" class="zen-dock mono" aria-label="Zen mode controls">
+    <button id="zen-show-ui" class="zen-btn" type="button" title="Show interface (Shortcut: H / Esc)">SHOW UI</button>
+    <button id="zen-fullscreen" class="zen-btn" type="button" title="Toggle fullscreen (Shortcut: F)">FULLSCREEN</button>
+    <button id="zen-morph" class="zen-btn" type="button" title="Morph to a random particle scene">MORPH ↻</button>
   </div>
 
   <div id="toast" class="toast mono hidden" role="status"></div>
 
   <script src="splat_scenes.js?v=8.8"></script>
   <script src="classic_particles.js?v=9.0"></script>
-  <script src="app.js?v=9.0"></script>
-  <script src="shared/sections.js?v=1.2"></script>
+  <script src="app.js?v=9.1"></script>
+  <script src="shared/sections.js?v=1.3"></script>
   <script src="ui_premium.js?v=1.2"></script>
 </body>
 </html>

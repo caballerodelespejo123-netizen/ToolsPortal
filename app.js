@@ -442,9 +442,15 @@ const TRANSLATE_DEMOS = [
    ========================================================================== */
 const LANG_STORAGE_KEY = "pocro-labs-lang";
 const urlLangParam = typeof window !== "undefined" ? new URLSearchParams(window.location.search).get("lang") : null;
+let savedLangPref = null;
+try {
+  savedLangPref = localStorage.getItem(LANG_STORAGE_KEY);
+} catch {
+  savedLangPref = null;
+}
 let currentLang = (urlLangParam === "en" || urlLangParam === "zh")
   ? urlLangParam
-  : (localStorage.getItem(LANG_STORAGE_KEY) === "en" ? "en" : "zh");
+  : (savedLangPref === "zh" ? "zh" : "en");
 window.POCRO_LANG = currentLang;
 
 const FORM_LABELS_EN = {
@@ -511,6 +517,7 @@ const I18N = {
     zenMorph: "切换形态 ↻",
     zenMorphTitle: "随机切换粒子形态",
     heroStatus: "自研独立桌面工具集 · 2026",
+    heroStatusNew: "NEW · 序库 Folio",
     heroTitleHtml: "小而美的效率工具，<br><span class=\"prism-text\">为每一天而做。</span>",
     heroCta: "探索工具展台",
     heroMorph: "随机切换形态 ↻",
@@ -601,6 +608,7 @@ const I18N = {
     zenMorph: "MORPH ↻",
     zenMorphTitle: "Morph to a random particle scene",
     heroStatus: "SELF-CRAFTED DESKTOP SUITE · 2026",
+    heroStatusNew: "NEW · Folio",
     heroTitleHtml: "Small, useful tools —<br><span class=\"prism-text\">made for every day.</span>",
     heroCta: "Explore Showcase",
     heroMorph: "RANDOM MORPH ↻",
@@ -669,13 +677,14 @@ const I18N = {
 };
 
 function t(key, ...args) {
-  const dict = I18N[currentLang] || I18N.zh;
+  const dict = I18N[currentLang] || I18N.en;
   const val = dict[key];
   return typeof val === "function" ? val(...args) : (val !== undefined ? val : key);
 }
 
 const TOOLS_EN = {
   "desk-translate": {
+    iconText: "D",
     subtitle: "Desktop Floating Translator · Multi-Language IPA Audio · 47 Ancient Scripts · Custom LLMs",
     category: "TRANSLATOR",
     platforms: ["Windows 11", "Linux", "Chrome / Edge Extension"],
@@ -692,6 +701,11 @@ const TOOLS_EN = {
       "Download Linux Portable (.tar.gz)",
       "GitHub Repository / Source",
     ],
+    downloadNotes: [
+      "Includes DeskTranslate.exe and Chrome / Edge context-menu extension",
+      "Includes PyQt5 desktop app, GNOME shortcut script & browser extension",
+      "Full Python 3.10+ & PyQt5 source code and all releases",
+    ],
     installGuide: [
       "Windows 11: Unzip DeskTranslate-Win11.zip and double-click DeskTranslate.exe to run silently in the system tray.",
       "Browser Extension: Open chrome://extensions or edge://extensions → enable Developer Mode → Load Unpacked browser_extension.",
@@ -699,6 +713,7 @@ const TOOLS_EN = {
     ],
   },
   "vellan": {
+    iconText: "V",
     subtitle: "Cross-Platform Reading & Notes Companion · Windows 11 / Android / iOS / Offline Single-File",
     category: "READING & NOTES",
     platforms: ["Windows 11", "Android", "iOS / Web / Offline"],
@@ -715,6 +730,18 @@ const TOOLS_EN = {
       "Download Offline Single-File (.zip)",
       "GitHub Repo & All 7 Packages",
     ],
+    downloadPlatforms: [
+      "Windows 11 x64",
+      "Android",
+      "Cross-Platform / Browser",
+      "GitHub Repo & Releases",
+    ],
+    downloadNotes: [
+      "Ready-to-run Windows 11 x64 desktop package",
+      "Install directly on Android phones and tablets",
+      "Unzip and open the single HTML file offline (Web bundle also available)",
+      "Complete source plus Android & iOS Xcode native projects",
+    ],
     installGuide: [
       "Windows 11: Download and unzip Vellan-Windows11-x64.zip, then run the main executable.",
       "Android: Download and install Vellan-Android-debug.apk directly on your device.",
@@ -722,6 +749,7 @@ const TOOLS_EN = {
     ],
   },
   "copy-remember": {
+    iconText: "C",
     subtitle: "Cross-Platform Clipboard History · Text & Screenshot Vault · Pin & Dedupe · Win11 / Linux",
     category: "CLIPBOARD",
     platforms: ["Windows 11", "Linux", "GNOME Wayland"],
@@ -738,6 +766,11 @@ const TOOLS_EN = {
       "Download Linux Release (.tar.gz)",
       "GitHub Repository / Source",
     ],
+    downloadNotes: [
+      "Standalone portable CopyRemember-Win11-x64.exe (no Python required)",
+      "Includes binary, GNOME Wayland bridge extension & setup script",
+      "Full Python + PyQt5 source code and build scripts",
+    ],
     installGuide: [
       "Windows 11: Download and run CopyRemember-Win11-x64.exe directly (global summon hotkey: Ctrl+Alt+V).",
       "Linux (Ubuntu / GNOME): Extract CopyRemember-Linux-x64.tar.gz and run ./CopyRemember; for GNOME Wayland live tracking run ./scripts/install_gnome_bridge.sh and re-login once.",
@@ -745,6 +778,7 @@ const TOOLS_EN = {
     ],
   },
   "paper-translation": {
+    iconText: "P",
     subtitle: "Bilingual Paper Reading & Translation Studio · Dual-Column Layout · Local LLM/API · PDF Export",
     category: "ACADEMIC PAPERS",
     platforms: ["Windows 11", "Linux", "Local Browser"],
@@ -762,6 +796,12 @@ const TOOLS_EN = {
       "Download Windows 11 Archive (.zip)",
       "GitHub Repository / Source",
     ],
+    downloadNotes: [
+      "Double-click to launch local server — zero install, zero dependencies",
+      "Extract and run ./PaperReadingStudio-Linux-x64",
+      "Zipped distribution for corporate networks that block raw .exe downloads",
+      "Node.js + Go source code and optional offline OCR setup scripts",
+    ],
     installGuide: [
       "Windows 11: Double-click PaperReadingStudio-Light-Windows11-x64.exe to launch local server and auto-open http://127.0.0.1:4175/.",
       "Linux: Extract PaperReadingStudio-Linux-x64.tar.gz, run ./PaperReadingStudio-Linux-x64, and visit http://127.0.0.1:4175/.",
@@ -769,6 +809,7 @@ const TOOLS_EN = {
     ],
   },
   "knowledge-base": {
+    iconText: "K",
     subtitle: "KnowFrame Knowledge Base · Problem Notes · Bi-Links · Framework Graph · Win11 / Linux",
     category: "KNOWLEDGE BASE",
     platforms: ["Windows 11", "Linux", "Web / SQLite"],
@@ -786,6 +827,12 @@ const TOOLS_EN = {
       "Download Linux AppImage (.AppImage · 102MB)",
       "GitHub Repository / Source",
     ],
+    downloadNotes: [
+      "Standard NSIS installer with desktop & Start Menu shortcuts",
+      "Zero-install single-file portable binary (portable .zip also in Releases)",
+      "Run chmod +x to launch on major Linux distributions",
+      "Full Electron + Vite + React + SQLite WASM project",
+    ],
     installGuide: [
       "Windows 11: Run KnowFrame-1.0.0-win11-x64-setup.exe to install, or launch portable.exe / unzip KnowFrame-1.0.0-win11-x64.zip with zero installation.",
       "Linux: Download KnowFrame-1.0.0-linux-x64.AppImage, run chmod +x KnowFrame-1.0.0-linux-x64.AppImage && ./KnowFrame-1.0.0-linux-x64.AppImage.",
@@ -793,6 +840,7 @@ const TOOLS_EN = {
     ],
   },
   "project-management": {
+    iconText: "F",
     subtitle: "Folio · Cross-Industry Project & File Archiving · 14+ Templates · SHA-256 Sealed Archive",
     category: "PROJECT ARCHIVE",
     platforms: ["Android", "Windows 11", "Linux"],
@@ -810,6 +858,12 @@ const TOOLS_EN = {
       "Download Linux x64 (.tar.gz · 10.5MB)",
       "GitHub Repository / Flutter Source",
     ],
+    downloadNotes: [
+      "Native Flutter Windows 11 portable desktop bundle",
+      "Signed Android release APK for phones & tablets",
+      "Native GTK Linux x64 bundle for Ubuntu / Debian",
+      "Complete cross-platform Flutter source & CI workflows",
+    ],
     installGuide: [
       "Windows 11: Download and unzip Folio-Windows11-x64.zip, then run folio_pm.exe to set up your project workspace.",
       "Android: Install Folio-Android-release.apk directly; pair with Syncthing / OneDrive to keep project folders seamlessly synced with desktop.",
@@ -817,6 +871,7 @@ const TOOLS_EN = {
     ],
   },
   "try-dress": {
+    iconText: "T",
     subtitle: "ATELIER Luxury AI Virtual Try-On · 3D Sculpted Mannequin · 9-Category Layering · Web / PWA",
     category: "AI CREATIVE",
     platforms: ["Windows 11", "Linux", "Web / Mobile PWA"],
@@ -831,6 +886,10 @@ const TOOLS_EN = {
     downloads: [
       "Download Web / Mobile PWA Bundle (.zip · 9.7MB)",
       "GitHub Repository / Full-Stack Source",
+    ],
+    downloadNotes: [
+      "Prebuilt frontend, FastAPI backend & one-click launchers (no Node.js needed)",
+      "Full FastAPI + Vite + React + Three.js source repository",
     ],
     installGuide: [
       "Zero-Node Launch: Unzip TryDress-v1.0.0-Web-PWA.zip, run ./start_linux.sh (Linux) or start_win11.bat (Windows 11), and visit http://localhost:8000.",
@@ -848,6 +907,7 @@ function localizeTool(tool) {
   if (!en) return { ...tool, badge: badgeEn };
   return {
     ...tool,
+    iconText: en.iconText || tool.iconText,
     badge: badgeEn,
     subtitle: en.subtitle || tool.subtitle,
     category: en.category || tool.category,
@@ -858,6 +918,8 @@ function localizeTool(tool) {
     downloads: (tool.downloads || []).map((dl, idx) => ({
       ...dl,
       label: (en.downloads && en.downloads[idx]) || dl.label,
+      platform: (en.downloadPlatforms && en.downloadPlatforms[idx]) || dl.platform,
+      note: (en.downloadNotes && en.downloadNotes[idx]) || "",
     })),
   };
 }
@@ -6071,7 +6133,7 @@ function openModal(rawTool) {
   modalSubtitle.textContent = tool.subtitle || "";
 
   const iconEl = document.getElementById("modal-icon");
-  if (iconEl) iconEl.textContent = rawTool.iconText || (tool.name || "?").charAt(0);
+  if (iconEl) iconEl.textContent = tool.iconText || rawTool.iconText || (tool.name || "?").charAt(0);
   const badgeEl = document.getElementById("modal-badge");
   if (badgeEl) {
     badgeEl.textContent = tool.badge || "";
@@ -6123,9 +6185,8 @@ function openModal(rawTool) {
   }
 
   modalDownloads.innerHTML = (tool.downloads || [])
-    .map((dl, i) => {
-      const rawDl = (rawTool.downloads || [])[i] || dl;
-      const sub = [dl.platform, rawDl.note].filter(Boolean).join(" · ");
+    .map((dl) => {
+      const sub = [dl.platform, dl.note].filter(Boolean).join(" · ");
       return `
       <a class="dl-card ${dl.primary ? "is-primary" : ""}" href="${escapeHtml(sanitizeUrl(dl.url))}" target="_blank" rel="noopener">
         <span class="dl-icon" aria-hidden="true">${dl.primary ? "↓" : "↗"}</span>
@@ -6688,6 +6749,7 @@ function applyLanguageUI() {
   if (heroTitleEl) heroTitleEl.innerHTML = t("heroTitleHtml");
 
   setText("hero-status-text", t("heroStatus"));
+  setText("hero-status-new", t("heroStatusNew"));
   setText("hero-cta-text", t("heroCta"));
   setText("morph-btn", t("heroMorph"));
   setText("filter-all-btn", t("filterAll"));
@@ -6725,6 +6787,7 @@ function applyLanguageUI() {
     backTopEl.title = t("backToTop");
     backTopEl.setAttribute("aria-label", t("backToTop"));
   }
+  if (modalClose) modalClose.setAttribute("aria-label", t("closeLabel"));
 
   if (searchInput) searchInput.placeholder = t("searchPlaceholder");
   const newsRefreshEl = document.getElementById("news-refresh-btn");
