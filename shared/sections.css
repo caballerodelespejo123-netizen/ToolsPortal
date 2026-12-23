@@ -299,7 +299,124 @@ html.js-reveal .portal-card.reveal:not(.in-view) { opacity: 0; translate: 0 30px
   }
 }
 
+/* ==========================================================================
+   Physical Holographic Collector-Card Foil Sheen (Hover-Only, Pure GPU)
+   Zero idle animation, zero preserve-3d, zero backdrop-filter flicker.
+   ========================================================================== */
+.relief-stage {
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.relief-foil {
+  position: absolute;
+  inset: -58%;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: color-dodge;
+  backface-visibility: hidden;
+  background:
+    repeating-linear-gradient(
+      -36deg,
+      rgba(255, 255, 255, 0) 0px,
+      rgba(255, 255, 255, 0) 3.5px,
+      rgba(255, 255, 255, 0.045) 4px,
+      rgba(255, 255, 255, 0) 5px
+    ),
+    linear-gradient(
+      118deg,
+      transparent 20%,
+      rgba(56, 232, 198, 0.14) 34%,
+      rgba(96, 165, 250, 0.24) 43%,
+      rgba(255, 255, 255, 0.34) 49.5%,
+      rgba(167, 139, 250, 0.28) 55%,
+      rgba(240, 171, 252, 0.20) 63%,
+      rgba(253, 224, 71, 0.10) 70%,
+      transparent 80%
+    );
+  transform: translate3d(
+    calc(var(--px, 0) * -22%),
+    calc(var(--py, 0) * -15%),
+    0
+  );
+  transition: opacity 0.34s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .deck-panel:hover .relief-foil,
+  .deck-panel:focus-visible .relief-foil,
+  .deck-panel.is-selected .relief-foil,
+  .portal-card:hover .relief-foil,
+  .portal-card:focus-visible .relief-foil,
+  .modal-visual:hover .relief-foil {
+    opacity: 0.82;
+  }
+}
+
+/* Light theme: refined pearl-iridescent foil sheen tuned for pale frosted cards */
+[data-theme="light"] .relief-foil {
+  mix-blend-mode: overlay;
+  background:
+    repeating-linear-gradient(
+      -36deg,
+      rgba(15, 23, 42, 0) 0px,
+      rgba(15, 23, 42, 0) 3.5px,
+      rgba(255, 255, 255, 0.22) 4px,
+      rgba(15, 23, 42, 0) 5px
+    ),
+    linear-gradient(
+      118deg,
+      transparent 20%,
+      rgba(13, 148, 136, 0.20) 34%,
+      rgba(37, 99, 235, 0.24) 43%,
+      rgba(255, 255, 255, 0.65) 49.5%,
+      rgba(124, 58, 237, 0.26) 56%,
+      rgba(217, 70, 239, 0.20) 64%,
+      rgba(245, 158, 11, 0.14) 71%,
+      transparent 80%
+    );
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-theme="light"] .deck-panel:hover .relief-foil,
+  [data-theme="light"] .deck-panel:focus-visible .relief-foil,
+  [data-theme="light"] .deck-panel.is-selected .relief-foil,
+  [data-theme="light"] .portal-card:hover .relief-foil,
+  [data-theme="light"] .portal-card:focus-visible .relief-foil,
+  [data-theme="light"] .modal-visual:hover .relief-foil {
+    opacity: 0.72;
+  }
+}
+
+/* Minimalist Collector-Card Corner Optical Registration Reticles (zero text) */
+.card-visual-frame::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  z-index: 6;
+  pointer-events: none;
+  opacity: 0.24;
+  transition: opacity 0.28s ease;
+  background:
+    linear-gradient(var(--accent, #7ab8ff), var(--accent, #7ab8ff)) top left / 9px 1px no-repeat,
+    linear-gradient(var(--accent, #7ab8ff), var(--accent, #7ab8ff)) top left / 1px 9px no-repeat,
+    linear-gradient(var(--accent-2, #a78bfa), var(--accent-2, #a78bfa)) top right / 9px 1px no-repeat,
+    linear-gradient(var(--accent-2, #a78bfa), var(--accent-2, #a78bfa)) top right / 1px 9px no-repeat,
+    linear-gradient(var(--accent-2, #a78bfa), var(--accent-2, #a78bfa)) bottom left / 9px 1px no-repeat,
+    linear-gradient(var(--accent-2, #a78bfa), var(--accent-2, #a78bfa)) bottom left / 1px 9px no-repeat,
+    linear-gradient(var(--accent, #7ab8ff), var(--accent, #7ab8ff)) bottom right / 9px 1px no-repeat,
+    linear-gradient(var(--accent, #7ab8ff), var(--accent, #7ab8ff)) bottom right / 1px 9px no-repeat;
+}
+
+.deck-panel:hover .card-visual-frame::before,
+.deck-panel.is-selected .card-visual-frame::before,
+.portal-card:hover .card-visual-frame::before {
+  opacity: 0.74;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .relief-foil { display: none; }
   html.js-reveal .portal-card.reveal:not(.in-view) { opacity: 1; translate: none; }
   .portal-card, .deck-panel { transition: none; }
   .deck-panel:hover::after,

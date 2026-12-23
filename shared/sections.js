@@ -101,6 +101,7 @@
         <div class="relief-layer l-hero">${stampSvg(hero, slotId)}</div>
         <div class="relief-layer l-fg">${fg}</div>
         <div class="relief-glare"></div>
+        <div class="relief-foil"></div>
       </div>`;
   }
 
@@ -115,138 +116,167 @@
   }
 
   function gamesArt() {
+    // Style 8: High-Voltage Electric Plasma Lissajous Knot & Suspended Polyhedral Crystal Shards
     let floor = "";
-    for (let i = -6; i <= 6; i++) {
-      floor += `<line x1="${240 + i * 14}" y1="196" x2="${240 + i * 74}" y2="300"/>`;
+    for (let i = -8; i <= 8; i++) {
+      floor += `<line x1="${240 + i * 16}" y1="192" x2="${240 + i * 86}" y2="300"/>`;
     }
-    [204, 216, 234, 260, 296].forEach((y) => {
+    [198, 208, 222, 242, 268, 298].forEach((y) => {
       floor += `<line x1="0" y1="${y}" x2="480" y2="${y}"/>`;
     });
-    let pixels = "";
-    const px = [[70, 64], [96, 98], [392, 58], [418, 112], [356, 38], [122, 44], [434, 162], [48, 152]];
-    px.forEach(([x, y], i) => {
-      const s = i % 3 === 0 ? 6 : 4;
-      pixels += `<rect x="${x}" y="${y}" width="${s}" height="${s}" rx="1" fill="${i % 2 ? "#e879f9" : "#a78bfa"}" fill-opacity="${i % 2 ? 0.72 : 0.86}"/>`;
-    });
+    // Procedural high-energy trefoil/Lissajous neon plasma ribbon path
+    let knotD = "";
+    for (let i = 0; i <= 180; i++) {
+      const t = (i / 180) * Math.PI * 2;
+      const x = 240 + Math.sin(t) * 116 + Math.sin(3 * t) * 44;
+      const y = 140 + Math.cos(2 * t) * 58 + Math.sin(t) * 18;
+      knotD += `${i ? "L" : "M"}${x.toFixed(1)},${y.toFixed(1)}`;
+    }
+    knotD += "Z";
+    let knotD2 = "";
+    for (let i = 0; i <= 180; i++) {
+      const t = (i / 180) * Math.PI * 2 + 0.35;
+      const x = 240 + Math.cos(t) * 134 - Math.sin(2 * t) * 32;
+      const y = 142 + Math.sin(3 * t) * 46;
+      knotD2 += `${i ? "L" : "M"}${x.toFixed(1)},${y.toFixed(1)}`;
+    }
+    knotD2 += "Z";
     return relief(
       "portal-games",
       `<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <radialGradient id="gx-glow" cx="50%" cy="46%" r="62%">
-            <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.46"/>
-            <stop offset="52%" stop-color="#6366f1" stop-opacity="0.18"/>
+          <radialGradient id="gx-glow" cx="50%" cy="48%" r="64%">
+            <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.44"/>
+            <stop offset="52%" stop-color="#e879f9" stop-opacity="0.18"/>
             <stop offset="100%" stop-color="#060812" stop-opacity="0"/>
           </radialGradient>
+          <linearGradient id="gx-horizon" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#818cf8" stop-opacity="0"/>
+            <stop offset="50%" stop-color="#f0abfc" stop-opacity="0.72"/>
+            <stop offset="100%" stop-color="#818cf8" stop-opacity="0"/>
+          </linearGradient>
         </defs>
         <rect width="480" height="300" fill="url(#gx-glow)"/>
-        <g stroke="#c084fc" stroke-opacity="0.20" stroke-width="0.9">${floor}</g>
+        <g stroke="#c084fc" stroke-opacity="0.22" stroke-width="0.9">${floor}</g>
+        <line x1="0" y1="192" x2="480" y2="192" stroke="url(#gx-horizon)" stroke-width="1.8"/>
       </svg>`,
       `<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <linearGradient id="gx-orbit" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#818cf8"/>
-            <stop offset="55%" stop-color="#c084fc"/>
+          <linearGradient id="gx-plasma" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#60a5fa"/>
+            <stop offset="48%" stop-color="#c084fc"/>
             <stop offset="100%" stop-color="#f0abfc"/>
           </linearGradient>
         </defs>
-        <g transform="translate(240,148)" fill="none">
-          <ellipse rx="154" ry="48" stroke="url(#gx-orbit)" stroke-width="1.6" stroke-opacity="0.62" transform="rotate(-12)"/>
-          <ellipse rx="130" ry="38" stroke="#a5b4fc" stroke-width="1" stroke-opacity="0.42" stroke-dasharray="4 6" transform="rotate(14)"/>
-        </g>
-        ${pixels}
+        <!-- Multi-pass neon plasma halo + hot filament core -->
+        <path d="${knotD2}" fill="none" stroke="#818cf8" stroke-opacity="0.24" stroke-width="8"/>
+        <path d="${knotD2}" fill="none" stroke="#c4b5fd" stroke-opacity="0.58" stroke-width="1.6" stroke-dasharray="6 7"/>
+        <path d="${knotD}" fill="none" stroke="#e879f9" stroke-opacity="0.20" stroke-width="11"/>
+        <path d="${knotD}" fill="none" stroke="url(#gx-plasma)" stroke-opacity="0.90" stroke-width="3.2"/>
+        <path d="${knotD}" fill="none" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.1"/>
       </svg>`,
       `<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <linearGradient id="gx-pad" x1="10%" y1="0%" x2="90%" y2="100%">
-            <stop offset="0%" stop-color="#3b2d6b" stop-opacity="0.62"/>
-            <stop offset="55%" stop-color="#22193f" stop-opacity="0.66"/>
-            <stop offset="100%" stop-color="#120d26" stop-opacity="0.72"/>
+          <linearGradient id="gx-facet-l" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#6366f1" stop-opacity="0.46"/>
+            <stop offset="100%" stop-color="#171136" stop-opacity="0.72"/>
+          </linearGradient>
+          <linearGradient id="gx-facet-r" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#f0abfc" stop-opacity="0.48"/>
+            <stop offset="100%" stop-color="#2e1065" stop-opacity="0.72"/>
           </linearGradient>
           <linearGradient id="gx-edge" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#f5f3ff" stop-opacity="0.95"/>
-            <stop offset="50%" stop-color="#c084fc" stop-opacity="0.88"/>
-            <stop offset="100%" stop-color="#818cf8" stop-opacity="0.82"/>
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.98"/>
+            <stop offset="50%" stop-color="#e879f9" stop-opacity="0.90"/>
+            <stop offset="100%" stop-color="#818cf8" stop-opacity="0.88"/>
           </linearGradient>
-          <radialGradient id="gx-btn" cx="35%" cy="35%" r="65%">
-            <stop offset="0%" stop-color="#ffffff"/>
-            <stop offset="50%" stop-color="#f0abfc"/>
-            <stop offset="100%" stop-color="#7c3aed"/>
-          </radialGradient>
         </defs>
-        <path d="M148,120 C148,96 168,86 190,86 L290,86 C312,86 332,96 332,120 L348,188 C354,212 336,228 315,222 C298,217 290,198 278,190 L202,190 C190,198 182,217 165,222 C144,228 126,212 132,188 Z"
-          fill="url(#gx-pad)" stroke="url(#gx-edge)" stroke-width="2" stroke-linejoin="round"/>
-        <g fill="#c4b5fd" fill-opacity="0.92">
-          <rect x="180" y="124" width="12" height="36" rx="3"/>
-          <rect x="168" y="136" width="36" height="12" rx="3"/>
+        <!-- Suspended central polyhedral octahedron crystal -->
+        <g transform="translate(240, 140)">
+          <polygon points="0,-64 -52,2 0,18" fill="url(#gx-facet-l)" stroke="url(#gx-edge)" stroke-width="2" stroke-linejoin="round"/>
+          <polygon points="0,-64 52,2 0,18" fill="url(#gx-facet-r)" stroke="url(#gx-edge)" stroke-width="2" stroke-linejoin="round"/>
+          <polygon points="0,66 -52,2 0,18" fill="#1e1b4b" fill-opacity="0.68" stroke="url(#gx-edge)" stroke-width="1.6" stroke-linejoin="round"/>
+          <polygon points="0,66 52,2 0,18" fill="#3b0764" fill-opacity="0.62" stroke="url(#gx-edge)" stroke-width="1.6" stroke-linejoin="round"/>
+          <circle cx="0" cy="4" r="9" fill="#ffffff" fill-opacity="0.86"/>
         </g>
-        <circle cx="292" cy="124" r="7" fill="url(#gx-btn)"/>
-        <circle cx="308" cy="140" r="7" fill="url(#gx-btn)"/>
-        <circle cx="276" cy="140" r="7" fill="url(#gx-btn)"/>
-        <circle cx="292" cy="156" r="7" fill="url(#gx-btn)"/>
-        <rect x="222" y="122" width="14" height="6" rx="3" fill="#a5b4fc" fill-opacity="0.8"/>
-        <rect x="244" y="122" width="14" height="6" rx="3" fill="#a5b4fc" fill-opacity="0.8"/>
-        <circle cx="214" cy="170" r="10" fill="#1e1640" stroke="#c084fc" stroke-opacity="0.7" stroke-width="1.4"/>
-        <circle cx="266" cy="170" r="10" fill="#1e1640" stroke="#c084fc" stroke-opacity="0.7" stroke-width="1.4"/>
+        <!-- Flanking zero-gravity polyhedron shards -->
+        <polygon points="104,114 126,136 102,158 84,134" fill="url(#gx-facet-l)" stroke="#c084fc" stroke-width="1.4" stroke-linejoin="round"/>
+        <polygon points="376,108 398,132 374,154 358,128" fill="url(#gx-facet-r)" stroke="#f0abfc" stroke-width="1.4" stroke-linejoin="round"/>
       </svg>`,
       `<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg">
-        <path d="M392,190 l3,8 l8,3 l-8,3 l-3,8 l-3,-8 l-8,-3 l8,-3 z" fill="#f0abfc"/>
-        <path d="M86,196 l2,6 l6,2 l-6,2 l-2,6 l-2,-6 l-6,-2 l6,-2 z" fill="#a78bfa"/>
-        <path d="M240,50 l2.5,7 l7,2.5 l-7,2.5 l-2.5,7 l-2.5,-7 l-7,-2.5 l7,-2.5 z" fill="#e9d5ff" fill-opacity="0.9"/>
+        <path d="M240,118 l3,22 l22,3 l-22,3 l-3,22 l-3,-22 l-22,-3 l22,-3 z" fill="#ffffff" fill-opacity="0.62"/>
+        <path d="M134,76 l2.5,7 l7,2.5 l-7,2.5 l-2.5,7 l-2.5,-7 l-7,-2.5 l7,-2.5 z" fill="#a78bfa"/>
+        <path d="M356,214 l2.5,7 l7,2.5 l-7,2.5 l-2.5,7 l-2.5,-7 l-7,-2.5 l7,-2.5 z" fill="#f0abfc"/>
+        <rect x="74" y="182" width="5" height="5" rx="1" fill="#818cf8" fill-opacity="0.85"/>
+        <rect x="404" y="84" width="6" height="6" rx="1" fill="#f0abfc" fill-opacity="0.85"/>
       </svg>`
     );
   }
 
   function knowledgeArt() {
-    const contours = [
-      "M-10,62 C80,34 160,92 250,58 S410,72 490,40",
-      "M-10,92 C90,66 170,120 262,88 S420,100 490,72",
-      "M-10,124 C70,104 180,146 270,118 S430,128 490,104",
-    ]
-      .map((d) => `<path d="${d}"/>`)
-      .join("");
-    const arcs = [
-      [150, "#14b8a6", 0.22],
-      [118, "#38bdf8", 0.22],
-      [84, "#6366f1", 0.26],
-      [48, "#a78bfa", 0.34],
-    ]
-      .map(([r, c, o]) => `<path d="M${240 - r},300 A${r},${r} 0 0 1 ${240 + r},300 Z" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-opacity="0.6" stroke-width="1.1"/>`)
-      .join("");
-    const acx = 158;
-    const acy = 144;
-    const a = 3.5;
-    const b = 0.2;
-    const shell = spiralPath(acx, acy, a, b, 0, 13.2, 160);
+    // Style 9: Museum Topographic Engraving, Stippled Golden-Ratio Ammonite & Ancient Observatory
+    let contours = "";
+    for (let k = 0; k < 8; k++) {
+      const y0 = 32 + k * 28;
+      const amp = 14 + (k % 3) * 8;
+      const op = (0.14 + (k % 2) * 0.09).toFixed(2);
+      const col = k < 3 ? "#5eead4" : (k < 6 ? "#38bdf8" : "#818cf8");
+      contours += `<path d="M-10,${y0} C90,${y0 - amp} 170,${y0 + amp} 260,${y0 - amp * 0.6} S400,${y0 + amp * 0.8} 490,${y0 - amp * 0.5}" stroke="${col}" stroke-opacity="${op}" stroke-width="1"/>`;
+    }
+    const acx = 152;
+    const acy = 152;
+    const a = 3.2;
+    const b = 0.205;
+    const shell = spiralPath(acx, acy, a, b, 0, 14.0, 170);
     let ribs = "";
-    for (let th = 6.6; th <= 13.2; th += 0.42) {
+    let dots = "";
+    for (let th = 5.4; th <= 14.0; th += 0.36) {
       const rOut = a * Math.exp(b * th);
       const rIn = a * Math.exp(b * (th - Math.PI * 2));
-      ribs += `<line x1="${(acx + rIn * Math.cos(th)).toFixed(1)}" y1="${(acy + rIn * Math.sin(th)).toFixed(1)}" x2="${(acx + rOut * Math.cos(th)).toFixed(1)}" y2="${(acy + rOut * Math.sin(th)).toFixed(1)}"/>`;
+      const x1 = acx + rIn * Math.cos(th);
+      const y1 = acy + rIn * Math.sin(th);
+      const x2 = acx + rOut * Math.cos(th);
+      const y2 = acy + rOut * Math.sin(th);
+      ribs += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`;
+      const xm = (x1 + x2) * 0.5;
+      const ym = (y1 + y2) * 0.5;
+      dots += `<circle cx="${xm.toFixed(1)}" cy="${ym.toFixed(1)}" r="${(1.1 + (th / 14) * 1.4).toFixed(2)}" fill="${th > 10.5 ? "#ecfeff" : "#5eead4"}" fill-opacity="0.82"/>`;
     }
-    const zcx = 322;
+    const zcx = 334;
     let tiers = "";
-    [[132, 200], [104, 182], [76, 164], [48, 146]].forEach(([w, yb], i) => {
-      const h = 18;
-      tiers += `<polygon points="${zcx - w / 2},${yb} ${zcx + w / 2},${yb} ${zcx + w / 2 - 6},${yb - h} ${zcx - w / 2 + 6},${yb - h}" fill="url(#kx-stone)" fill-opacity="${0.62 + i * 0.08}" stroke="url(#kx-edge)" stroke-width="1.4" stroke-linejoin="round"/>`;
+    [[140, 212], [110, 192], [80, 172], [52, 152], [28, 134]].forEach(([w, yb], i) => {
+      const h = 19;
+      tiers += `<polygon points="${zcx - w / 2},${yb} ${zcx + w / 2},${yb} ${zcx + w / 2 - 6},${yb - h} ${zcx - w / 2 + 6},${yb - h}" fill="url(#kx-stone)" fill-opacity="${0.58 + i * 0.08}" stroke="url(#kx-edge)" stroke-width="1.4" stroke-linejoin="round"/>`;
     });
     return relief(
       "portal-knowledge",
       `<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <radialGradient id="kx-glow" cx="50%" cy="44%" r="62%">
-            <stop offset="0%" stop-color="#34d399" stop-opacity="0.40"/>
-            <stop offset="50%" stop-color="#0ea5e9" stop-opacity="0.18"/>
+          <radialGradient id="kx-glow" cx="50%" cy="44%" r="64%">
+            <stop offset="0%" stop-color="#34d399" stop-opacity="0.38"/>
+            <stop offset="52%" stop-color="#0ea5e9" stop-opacity="0.18"/>
             <stop offset="100%" stop-color="#060812" stop-opacity="0"/>
           </radialGradient>
         </defs>
         <rect width="480" height="300" fill="url(#kx-glow)"/>
-        <g fill="none" stroke="#5eead4" stroke-opacity="0.20" stroke-width="1">${contours}</g>
+        <g fill="none">${contours}</g>
       </svg>`,
-      `<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg">${arcs}</svg>`,
+      `<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg">
+        <!-- Long-exposure celestial star-trail arcs over ancient horizon -->
+        <g fill="none" stroke-linecap="round">
+          <path d="M210,18 A176,176 0 0 1 456,144" stroke="#7dd3fc" stroke-opacity="0.30" stroke-width="1.2"/>
+          <path d="M244,10 A142,142 0 0 1 438,128" stroke="#5eead4" stroke-opacity="0.36" stroke-width="1.1" stroke-dasharray="14 8"/>
+          <path d="M276,8 A108,108 0 0 1 416,112" stroke="#c4b5fd" stroke-opacity="0.38" stroke-width="1.1"/>
+        </g>
+        <!-- Deep-earth cross-section concentric strata arcs at bottom -->
+        <path d="M84,300 A156,156 0 0 1 396,300 Z" fill="#14b8a6" fill-opacity="0.16" stroke="#2dd4bf" stroke-opacity="0.45" stroke-width="1.1"/>
+        <path d="M126,300 A114,114 0 0 1 354,300 Z" fill="#38bdf8" fill-opacity="0.16" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.1"/>
+        <path d="M174,300 A66,66 0 0 1 306,300 Z" fill="#6366f1" fill-opacity="0.22" stroke="#a5b4fc" stroke-opacity="0.50" stroke-width="1.1"/>
+      </svg>`,
       `<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <linearGradient id="kx-shell" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#ecfeff"/>
+            <stop offset="0%" stop-color="#ffffff"/>
             <stop offset="50%" stop-color="#5eead4"/>
             <stop offset="100%" stop-color="#38bdf8"/>
           </linearGradient>
@@ -255,25 +285,34 @@
             <stop offset="100%" stop-color="#0f172a"/>
           </linearGradient>
           <linearGradient id="kx-edge" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#e0e7ff" stop-opacity="0.92"/>
-            <stop offset="55%" stop-color="#a5b4fc" stop-opacity="0.86"/>
-            <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.8"/>
+            <stop offset="0%" stop-color="#ecfeff" stop-opacity="0.94"/>
+            <stop offset="55%" stop-color="#7dd3fc" stop-opacity="0.86"/>
+            <stop offset="100%" stop-color="#a78bfa" stop-opacity="0.82"/>
+          </linearGradient>
+          <linearGradient id="kx-ray" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#ecfeff" stop-opacity="0.72"/>
+            <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
           </linearGradient>
         </defs>
-        <circle cx="${acx}" cy="${acy}" r="52" fill="#0c2a33" fill-opacity="0.48" stroke="#5eead4" stroke-opacity="0.34" stroke-width="1"/>
-        <g stroke="#99f6e4" stroke-opacity="0.56" stroke-width="1">${ribs}</g>
-        <path d="${shell}" fill="none" stroke="url(#kx-shell)" stroke-width="2.4" stroke-linecap="round"/>
+        <!-- Left: Stippled golden-ratio ammonite plate -->
+        <circle cx="${acx}" cy="${acy}" r="58" fill="#06222c" fill-opacity="0.48" stroke="#5eead4" stroke-opacity="0.42" stroke-width="1.1"/>
+        <g stroke="#99f6e4" stroke-opacity="0.50" stroke-width="0.95">${ribs}</g>
+        ${dots}
+        <path d="${shell}" fill="none" stroke="url(#kx-shell)" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- Right: Stepped ancient observatory catching zenith star beam -->
+        <polygon points="${zcx - 8},115 ${zcx + 8},115 ${zcx + 30},24 ${zcx - 30},24" fill="url(#kx-ray)" opacity="0.34"/>
         ${tiers}
-        <rect x="${zcx - 5}" y="128" width="10" height="72" fill="#c7d2fe" fill-opacity="0.32"/>
+        <rect x="${zcx - 5}" y="115" width="10" height="97" fill="#bae6fd" fill-opacity="0.28"/>
       </svg>`,
       `<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg">
-        <path d="M60,236 C130,200 160,250 230,214 S350,116 418,82" fill="none" stroke="#7dd3fc" stroke-opacity="0.8" stroke-width="1.5" stroke-dasharray="5 6"/>
-        <circle cx="60" cy="236" r="4.2" fill="#34d399"/>
-        <circle cx="418" cy="82" r="4.6" fill="#38bdf8"/>
-        <g transform="translate(410,232)">
-          <circle r="14" fill="#06202a" fill-opacity="0.6" stroke="#5eead4" stroke-opacity="0.7" stroke-width="1.2"/>
-          <path d="M0,-10 L3,0 L0,10 L-3,0 Z" fill="#e0f2fe"/>
-          <path d="M0,-10 L3,0 L-3,0 Z" fill="#34d399"/>
+        <!-- Geodesic expedition arc linking paleontology & ancient ruins -->
+        <path d="M62,238 C142,196 176,244 242,202 S352,102 424,70" fill="none" stroke="#7dd3fc" stroke-opacity="0.86" stroke-width="1.6" stroke-dasharray="5 6"/>
+        <circle cx="62" cy="238" r="4.5" fill="#34d399" stroke="#ffffff" stroke-opacity="0.75" stroke-width="1"/>
+        <circle cx="424" cy="70" r="4.8" fill="#38bdf8" stroke="#ffffff" stroke-opacity="0.75" stroke-width="1"/>
+        <g transform="translate(414, 232)">
+          <circle r="15" fill="#06202a" fill-opacity="0.64" stroke="#5eead4" stroke-opacity="0.78" stroke-width="1.2"/>
+          <path d="M0,-11 L3.2,0 L0,11 L-3.2,0 Z" fill="#e0f2fe"/>
+          <path d="M0,-11 L3.2,0 L-3.2,0 Z" fill="#34d399"/>
         </g>
       </svg>`
     );

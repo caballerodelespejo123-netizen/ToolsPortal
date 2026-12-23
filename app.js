@@ -5232,674 +5232,709 @@ function buildToolArtwork(tool) {
       <div class="relief-layer l-hero">${stampSvg(heroSvg, tool.id)}</div>
       <div class="relief-layer l-fg">${fgSvg}</div>
       <div class="relief-glare" aria-hidden="true"></div>
+      <div class="relief-foil" aria-hidden="true"></div>
     </div>
   `;
 
   if (tool.id === "desk-translate") {
+    // Style 1: Dual-Source Acoustic Moiré Interference & Crystal Magnifying Lens
+    let moire = "";
+    for (let r = 18; r <= 230; r += 16) {
+      const op = (0.34 - (r / 230) * 0.24).toFixed(3);
+      moire += `<circle cx="156" cy="166" r="${r}" stroke="#38e8c6" stroke-opacity="${op}" stroke-width="1"/>`;
+      moire += `<circle cx="328" cy="134" r="${r}" stroke="#a78bfa" stroke-opacity="${op}" stroke-width="1"/>`;
+    }
+    let waveBars = "";
+    for (let i = 0; i < 34; i++) {
+      const x = 42 + i * 11.8;
+      const env = Math.sin((i / 33) * Math.PI);
+      const h = (8 + Math.abs(Math.sin(i * 0.72) * Math.cos(i * 0.31)) * 68) * (0.28 + 0.72 * env);
+      const op = (0.24 + 0.56 * env).toFixed(2);
+      waveBars += `<rect x="${x.toFixed(1)}" y="${(150 - h / 2).toFixed(1)}" width="2.6" height="${h.toFixed(1)}" rx="1.3" fill="url(#dt-wave)" fill-opacity="${op}"/>`;
+    }
     return wrapRelief(
-      // Layer 0 (Deep Recessed Grid & Nebula Glow)
+      // Layer 0: Acoustic Dual-Focus Moiré Interference Field
       `<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <radialGradient id="dt-glow" cx="50%" cy="46%" r="58%">
-            <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.44"/>
-            <stop offset="46%" stop-color="#38bdf8" stop-opacity="0.18"/>
+          <radialGradient id="dt-glow-l" cx="32%" cy="56%" r="52%">
+            <stop offset="0%" stop-color="#38e8c6" stop-opacity="0.34"/>
+            <stop offset="60%" stop-color="#3b82f6" stop-opacity="0.14"/>
             <stop offset="100%" stop-color="#060812" stop-opacity="0"/>
           </radialGradient>
-          <linearGradient id="dt-grid" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#38e8c6"/>
-            <stop offset="52%" stop-color="#60a5fa"/>
-            <stop offset="100%" stop-color="#a78bfa"/>
-          </linearGradient>
+          <radialGradient id="dt-glow-r" cx="70%" cy="44%" r="52%">
+            <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.36"/>
+            <stop offset="60%" stop-color="#6366f1" stop-opacity="0.14"/>
+            <stop offset="100%" stop-color="#060812" stop-opacity="0"/>
+          </radialGradient>
         </defs>
-        <rect width="480" height="300" fill="url(#dt-glow)"/>
-        <g opacity="0.22" stroke="url(#dt-grid)" stroke-width="0.9">
-          <line x1="36" y1="60" x2="444" y2="60"/>
-          <line x1="36" y1="150" x2="444" y2="150"/>
-          <line x1="36" y1="240" x2="444" y2="240"/>
-          <line x1="130" y1="20" x2="130" y2="280"/>
-          <line x1="240" y1="20" x2="240" y2="280"/>
-          <line x1="350" y1="20" x2="350" y2="280"/>
-        </g>
-        <circle cx="240" cy="146" r="118" fill="none" stroke="#6366f1" stroke-opacity="0.22" stroke-width="1"/>
+        <rect width="480" height="300" fill="url(#dt-glow-l)"/>
+        <rect width="480" height="300" fill="url(#dt-glow-r)"/>
+        <g fill="none">${moire}</g>
       </svg>`,
-      // Layer 1 (Mid-Back Carved Rings & Floating Constellation Nodes)
+      // Layer 1: Sweeping Acoustic Voiceprint Spectrum Ribbon
       `<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <linearGradient id="dt-mid-ring" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#38e8c6" stop-opacity="0.72"/>
-            <stop offset="55%" stop-color="#60a5fa" stop-opacity="0.58"/>
-            <stop offset="100%" stop-color="#a78bfa" stop-opacity="0.72"/>
-          </linearGradient>
-        </defs>
-        <circle cx="240" cy="148" r="98" fill="rgba(15, 23, 46, 0.18)" stroke="url(#dt-mid-ring)" stroke-width="1.6"/>
-        <circle cx="240" cy="148" r="86" fill="none" stroke="#93c5fd" stroke-opacity="0.28" stroke-width="0.9" stroke-dasharray="2 7"/>
-        <ellipse cx="240" cy="148" rx="146" ry="42" fill="none" stroke="url(#dt-mid-ring)" stroke-opacity="0.34" stroke-width="1.2" transform="rotate(-14 240 148)"/>
-        <ellipse cx="240" cy="148" rx="146" ry="42" fill="none" stroke="#a78bfa" stroke-opacity="0.28" stroke-width="1.1" transform="rotate(14 240 148)"/>
-      </svg>`,
-      // Layer 2 (Embossed Translucent Glass Medallion, Dual Speech Prisms & Audio Waveform)
-      `<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="dt-medal" x1="15%" y1="10%" x2="85%" y2="90%">
-            <stop offset="0%" stop-color="#31416b" stop-opacity="0.46"/>
-            <stop offset="48%" stop-color="#192240" stop-opacity="0.52"/>
-            <stop offset="100%" stop-color="#0c1226" stop-opacity="0.58"/>
-          </linearGradient>
-          <linearGradient id="dt-bevel" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.88"/>
-            <stop offset="42%" stop-color="#60a5fa" stop-opacity="0.65"/>
-            <stop offset="100%" stop-color="#7c3aed" stop-opacity="0.52"/>
-          </linearGradient>
-          <linearGradient id="dt-bar" x1="0%" y1="0%" x2="100%" y2="100%">
+          <linearGradient id="dt-wave" x1="0%" y1="0%" x2="100%" y2="0%">
             <stop offset="0%" stop-color="#38e8c6"/>
-            <stop offset="52%" stop-color="#60a5fa"/>
+            <stop offset="50%" stop-color="#60a5fa"/>
             <stop offset="100%" stop-color="#c084fc"/>
           </linearGradient>
         </defs>
-        <circle cx="240" cy="148" r="70" fill="url(#dt-medal)" stroke="url(#dt-bevel)" stroke-width="2.2"/>
-        <circle cx="240" cy="148" r="60" fill="none" stroke="url(#dt-bar)" stroke-opacity="0.52" stroke-width="1.2" stroke-dasharray="5 6"/>
-        <!-- Interlocking dual-language translucent prisms -->
-        <rect x="196" y="108" width="52" height="36" rx="10" fill="#38bdf8" fill-opacity="0.22" stroke="#93c5fd" stroke-width="1.6"/>
-        <line x1="208" y1="121" x2="236" y2="121" stroke="#e0f2fe" stroke-width="2.6" stroke-linecap="round"/>
-        <line x1="208" y1="132" x2="226" y2="132" stroke="#7dd3fc" stroke-width="2.2" stroke-linecap="round"/>
-        <rect x="232" y="122" width="52" height="36" rx="10" fill="#8b5cf6" fill-opacity="0.28" stroke="#c4b5fd" stroke-width="1.6"/>
-        <line x1="244" y1="135" x2="272" y2="135" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>
-        <line x1="244" y1="146" x2="264" y2="146" stroke="#38e8c6" stroke-width="2.2" stroke-linecap="round"/>
-        <g transform="translate(198, 174)" fill="url(#dt-bar)" opacity="0.92">
-          <rect x="0" y="6" width="3.5" height="10" rx="1.75"/>
-          <rect x="9" y="2" width="3.5" height="18" rx="1.75"/>
-          <rect x="18" y="7" width="3.5" height="8" rx="1.75"/>
-          <rect x="27" y="0" width="3.5" height="22" rx="1.75"/>
-          <rect x="36" y="5" width="3.5" height="12" rx="1.75"/>
-          <rect x="45" y="1" width="3.5" height="20" rx="1.75"/>
-          <rect x="54" y="6" width="3.5" height="10" rx="1.75"/>
-          <rect x="63" y="3" width="3.5" height="16" rx="1.75"/>
-          <rect x="72" y="7" width="3.5" height="8" rx="1.75"/>
-          <rect x="81" y="5" width="3.5" height="12" rx="1.75"/>
+        <path d="M24,150 Q130,96 240,150 T456,150" fill="none" stroke="url(#dt-wave)" stroke-opacity="0.36" stroke-width="1.3"/>
+        <path d="M24,150 Q130,204 240,150 T456,150" fill="none" stroke="#93c5fd" stroke-opacity="0.24" stroke-width="1"/>
+        ${waveBars}
+      </svg>`,
+      // Layer 2: Sculpted Crystal Magnifying Optical Lens Refracting Pure Geometric Script Totems
+      `<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="dt-lens" cx="34%" cy="30%" r="72%">
+            <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.26"/>
+            <stop offset="46%" stop-color="#1e294d" stop-opacity="0.46"/>
+            <stop offset="100%" stop-color="#090d1f" stop-opacity="0.70"/>
+          </radialGradient>
+          <linearGradient id="dt-rim" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/>
+            <stop offset="35%" stop-color="#38e8c6" stop-opacity="0.90"/>
+            <stop offset="72%" stop-color="#60a5fa" stop-opacity="0.88"/>
+            <stop offset="100%" stop-color="#c084fc" stop-opacity="0.92"/>
+          </linearGradient>
+          <linearGradient id="dt-handle" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.86"/>
+            <stop offset="100%" stop-color="#1e1b4b" stop-opacity="0.82"/>
+          </linearGradient>
+        </defs>
+        <!-- Angled optical handle -->
+        <line x1="292" y1="196" x2="346" y2="250" stroke="url(#dt-handle)" stroke-width="14" stroke-linecap="round"/>
+        <line x1="292" y1="196" x2="346" y2="250" stroke="#e0f2fe" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/>
+        <!-- Chromatic aberration offset rings -->
+        <circle cx="238" cy="145" r="76" fill="none" stroke="#38e8c6" stroke-opacity="0.34" stroke-width="1.4"/>
+        <circle cx="243" cy="149" r="76" fill="none" stroke="#c084fc" stroke-opacity="0.34" stroke-width="1.4"/>
+        <!-- Main crystal lens body -->
+        <circle cx="240" cy="147" r="74" fill="url(#dt-lens)" stroke="url(#dt-rim)" stroke-width="2.6"/>
+        <circle cx="240" cy="147" r="63" fill="none" stroke="#bae6fd" stroke-opacity="0.36" stroke-width="0.9" stroke-dasharray="3 6"/>
+        <!-- Pure geometric ancient-script inspired totems magnified inside the lens (zero text) -->
+        <g stroke-linecap="round" stroke-linejoin="round">
+          <!-- Cuneiform-inspired wedge triad -->
+          <polygon points="198,128 214,134 198,140 202,134" fill="#38e8c6" fill-opacity="0.92"/>
+          <line x1="204" y1="134" x2="232" y2="134" stroke="#38e8c6" stroke-width="2.4"/>
+          <polygon points="212,113 218,125 224,113 218,116" fill="#7dd3fc" fill-opacity="0.88"/>
+          <line x1="218" y1="118" x2="218" y2="152" stroke="#93c5fd" stroke-width="2.2"/>
+          <!-- Celestial solar crescent & stepped pyramid glyph -->
+          <path d="M254,116 A16,16 0 1 1 254,148 A11.5,11.5 0 1 0 254,116 Z" fill="#e0f2fe" fill-opacity="0.92"/>
+          <circle cx="262" cy="132" r="4.2" fill="#c084fc"/>
+          <path d="M200,174 L280,174 M212,165 L268,165 M226,156 L254,156" stroke="url(#dt-rim)" stroke-width="2.4"/>
         </g>
       </svg>`,
-      // Layer 3 (Floating Foreground Orbital Jewels)
+      // Layer 3: Lens Specular Caustic Arc & Harmonic Focal Jewels
       `<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg">
-        <g>
-          <circle cx="144" cy="148" r="5" fill="#38e8c6"/>
-          <circle cx="336" cy="148" r="5" fill="#a78bfa"/>
-          <circle cx="240" cy="52" r="4" fill="#60a5fa"/>
-          <circle cx="240" cy="244" r="3.5" fill="#60a5fa"/>
-          <circle cx="116" cy="96" r="3" fill="#93c5fd" fill-opacity="0.8"/>
-          <circle cx="364" cy="200" r="3.4" fill="#c4b5fd" fill-opacity="0.8"/>
-        </g>
+        <path d="M196,104 A58,58 0 0 1 268,96" fill="none" stroke="#ffffff" stroke-opacity="0.72" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="156" cy="166" r="5" fill="#38e8c6" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1"/>
+        <circle cx="328" cy="134" r="5" fill="#c084fc" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1"/>
+        <path d="M118,86 l2.5,6.5 l6.5,2.5 l-6.5,2.5 l-2.5,6.5 l-2.5,-6.5 l-6.5,-2.5 l6.5,-2.5 z" fill="#7dd3fc"/>
+        <path d="M368,214 l2,5.5 l5.5,2 l-5.5,2 l-2,5.5 l-2,-5.5 l-5.5,-2 l5.5,-2 z" fill="#e9d5ff"/>
       </svg>`
     );
   }
 
   if (tool.id === "copy-remember") {
+    // Style 2: Fanned Perspective Translucent Contact-Sheet Memory Slides & Magnetic Needle
+    let sprockets = "";
+    for (let x = 22; x <= 458; x += 26) {
+      sprockets += `<rect x="${x}" y="12" width="10" height="5" rx="1.5"/>`;
+      sprockets += `<rect x="${x}" y="283" width="10" height="5" rx="1.5"/>`;
+    }
     return wrapRelief(
-      // Layer 0 (Deep Recessed Vault Grid)
+      // Layer 0: Darkroom Film-Strip Contact Sheet Sprocket Rails & Ambient Sapphire Glow
       `<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <radialGradient id="cr-glow" cx="50%" cy="48%" r="58%">
-            <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.42"/>
-            <stop offset="52%" stop-color="#6366f1" stop-opacity="0.18"/>
+          <radialGradient id="cr-glow" cx="50%" cy="54%" r="62%">
+            <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.40"/>
+            <stop offset="52%" stop-color="#6366f1" stop-opacity="0.20"/>
             <stop offset="100%" stop-color="#060812" stop-opacity="0"/>
           </radialGradient>
-          <linearGradient id="cr-grid" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#38e8c6"/>
-            <stop offset="50%" stop-color="#60a5fa"/>
-            <stop offset="100%" stop-color="#a78bfa"/>
-          </linearGradient>
         </defs>
         <rect width="480" height="300" fill="url(#cr-glow)"/>
-        <g opacity="0.20" stroke="url(#cr-grid)" stroke-width="0.9">
-          <line x1="40" y1="68" x2="440" y2="68"/>
-          <line x1="40" y1="150" x2="440" y2="150"/>
-          <line x1="40" y1="232" x2="440" y2="232"/>
-          <line x1="136" y1="22" x2="136" y2="278"/>
-          <line x1="344" y1="22" x2="344" y2="278"/>
-        </g>
+        <g fill="#7dd3fc" fill-opacity="0.20">${sprockets}</g>
+        <line x1="0" y1="24" x2="480" y2="24" stroke="#38bdf8" stroke-opacity="0.16" stroke-width="0.9"/>
+        <line x1="0" y1="276" x2="480" y2="276" stroke="#818cf8" stroke-opacity="0.16" stroke-width="0.9"/>
       </svg>`,
-      // Layer 1 (Mid-Back Stacked Memory Sheets & Image Card)
+      // Layer 1: Fanned Translucent Memory Slides (Alternating Text & Horizon Snapshot Cards)
       `<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <linearGradient id="cr-back-card" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#1e2b4d" stop-opacity="0.34"/>
-            <stop offset="100%" stop-color="#0c1224" stop-opacity="0.44"/>
+          <linearGradient id="cr-slide" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#22355c" stop-opacity="0.42"/>
+            <stop offset="100%" stop-color="#0c1226" stop-opacity="0.60"/>
           </linearGradient>
         </defs>
-        <g transform="translate(240, 152)">
-          <rect x="-118" y="-80" width="174" height="118" rx="15" fill="url(#cr-back-card)" stroke="#60a5fa" stroke-opacity="0.46" stroke-width="1.3" transform="translate(-26, -16)"/>
-          <rect x="-112" y="-76" width="174" height="118" rx="15" fill="url(#cr-back-card)" stroke="#a78bfa" stroke-opacity="0.58" stroke-width="1.4" transform="translate(30, 22)"/>
-          <g transform="translate(52, 42)" opacity="0.86">
-            <rect x="-28" y="-20" width="56" height="38" rx="7" fill="#0f172a" fill-opacity="0.40" stroke="#a78bfa" stroke-width="1.2"/>
-            <polyline points="-21,11 -7,-5 4,4 13,-3 21,11" fill="none" stroke="#60a5fa" stroke-width="1.4"/>
-            <circle cx="-12" cy="-9" r="3.2" fill="#38e8c6"/>
+        <g transform="translate(240, 268)">
+          <!-- Far-left slide (-24 deg): alpine horizon screenshot -->
+          <g transform="rotate(-24) translate(-64, -198)">
+            <rect width="128" height="156" rx="14" fill="url(#cr-slide)" stroke="#38bdf8" stroke-opacity="0.46" stroke-width="1.3"/>
+            <rect x="14" y="16" width="100" height="62" rx="8" fill="#0c1730" fill-opacity="0.55" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1"/>
+            <polyline points="22,68 48,38 68,54 88,32 106,68" fill="none" stroke="#38e8c6" stroke-width="1.6" stroke-linejoin="round"/>
+            <circle cx="38" cy="30" r="5" fill="#7dd3fc" fill-opacity="0.8"/>
+            <line x1="16" y1="96" x2="94" y2="96" stroke="#93c5fd" stroke-opacity="0.55" stroke-width="2.4" stroke-linecap="round"/>
+            <line x1="16" y1="110" x2="72" y2="110" stroke="#60a5fa" stroke-opacity="0.40" stroke-width="2.2" stroke-linecap="round"/>
+          </g>
+          <!-- Mid-left slide (-12 deg): structured text snippet -->
+          <g transform="rotate(-12) translate(-64, -206)">
+            <rect width="128" height="160" rx="14" fill="url(#cr-slide)" stroke="#60a5fa" stroke-opacity="0.58" stroke-width="1.4"/>
+            <line x1="18" y1="28" x2="86" y2="28" stroke="#e0f2fe" stroke-opacity="0.65" stroke-width="3" stroke-linecap="round"/>
+            <line x1="18" y1="46" x2="108" y2="46" stroke="#7dd3fc" stroke-opacity="0.55" stroke-width="2.2" stroke-linecap="round"/>
+            <line x1="18" y1="60" x2="96" y2="60" stroke="#7dd3fc" stroke-opacity="0.45" stroke-width="2.2" stroke-linecap="round"/>
+            <line x1="18" y1="74" x2="102" y2="74" stroke="#818cf8" stroke-opacity="0.45" stroke-width="2.2" stroke-linecap="round"/>
+          </g>
+          <!-- Far-right slide (+24 deg): geometric graphic capture -->
+          <g transform="rotate(24) translate(-64, -198)">
+            <rect width="128" height="156" rx="14" fill="url(#cr-slide)" stroke="#a78bfa" stroke-opacity="0.48" stroke-width="1.3"/>
+            <circle cx="64" cy="54" r="24" fill="#8b5cf6" fill-opacity="0.22" stroke="#c4b5fd" stroke-width="1.3"/>
+            <polygon points="64,34 82,66 46,66" fill="none" stroke="#38e8c6" stroke-width="1.4"/>
+            <line x1="20" y1="98" x2="104" y2="98" stroke="#c4b5fd" stroke-opacity="0.55" stroke-width="2.4" stroke-linecap="round"/>
+          </g>
+          <!-- Mid-right slide (+12 deg): dual-pane capture -->
+          <g transform="rotate(12) translate(-64, -206)">
+            <rect width="128" height="160" rx="14" fill="url(#cr-slide)" stroke="#818cf8" stroke-opacity="0.60" stroke-width="1.4"/>
+            <rect x="16" y="20" width="96" height="50" rx="8" fill="#1e1b4b" fill-opacity="0.5" stroke="#a78bfa" stroke-opacity="0.55" stroke-width="1.1"/>
+            <path d="M24,56 Q44,30 64,46 T104,34" fill="none" stroke="#e879f9" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="18" y1="88" x2="96" y2="88" stroke="#c4b5fd" stroke-opacity="0.62" stroke-width="2.6" stroke-linecap="round"/>
+            <line x1="18" y1="102" x2="76" y2="102" stroke="#93c5fd" stroke-opacity="0.48" stroke-width="2.2" stroke-linecap="round"/>
           </g>
         </g>
       </svg>`,
-      // Layer 2 (Embossed Translucent Frosted Clipboard Relief)
+      // Layer 2: Hero Center Glass Memory Slide Rising Forward
       `<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <linearGradient id="cr-hero-card" x1="10%" y1="0%" x2="90%" y2="100%">
-            <stop offset="0%" stop-color="#2c4472" stop-opacity="0.46"/>
-            <stop offset="50%" stop-color="#192544" stop-opacity="0.52"/>
-            <stop offset="100%" stop-color="#0f172e" stop-opacity="0.58"/>
+          <linearGradient id="cr-hero-card" x1="8%" y1="0%" x2="92%" y2="100%">
+            <stop offset="0%" stop-color="#2c4a7e" stop-opacity="0.58"/>
+            <stop offset="48%" stop-color="#172445" stop-opacity="0.64"/>
+            <stop offset="100%" stop-color="#0d152a" stop-opacity="0.72"/>
           </linearGradient>
           <linearGradient id="cr-stroke" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.90"/>
-            <stop offset="48%" stop-color="#60a5fa" stop-opacity="0.82"/>
-            <stop offset="100%" stop-color="#a78bfa" stop-opacity="0.78"/>
+            <stop offset="0%" stop-color="#f8fafc" stop-opacity="0.96"/>
+            <stop offset="46%" stop-color="#38bdf8" stop-opacity="0.88"/>
+            <stop offset="100%" stop-color="#a78bfa" stop-opacity="0.86"/>
           </linearGradient>
-          <linearGradient id="cr-clasp" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#3b5280" stop-opacity="0.62"/>
-            <stop offset="100%" stop-color="#111a30" stop-opacity="0.68"/>
+          <linearGradient id="cr-photo" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#0c263e" stop-opacity="0.85"/>
+            <stop offset="100%" stop-color="#1e1b4b" stop-opacity="0.85"/>
           </linearGradient>
         </defs>
-        <g transform="translate(240, 152)">
-          <rect x="-88" y="-58" width="176" height="120" rx="16" fill="url(#cr-hero-card)" stroke="url(#cr-stroke)" stroke-width="2"/>
-          <rect x="-34" y="-69" width="68" height="20" rx="8" fill="url(#cr-clasp)" stroke="url(#cr-stroke)" stroke-width="1.5"/>
-          <circle cx="0" cy="-59" r="3.5" fill="#38e8c6"/>
-          <line x1="-64" y1="2" x2="64" y2="2" stroke="#f1f5f9" stroke-opacity="0.94" stroke-width="3.6" stroke-linecap="round"/>
-          <line x1="-64" y1="21" x2="44" y2="21" stroke="#93c5fd" stroke-opacity="0.84" stroke-width="3" stroke-linecap="round"/>
-          <line x1="-64" y1="38" x2="20" y2="38" stroke="#c4b5fd" stroke-opacity="0.76" stroke-width="2.8" stroke-linecap="round"/>
+        <g transform="translate(168, 56)">
+          <rect width="144" height="184" rx="18" fill="url(#cr-hero-card)" stroke="url(#cr-stroke)" stroke-width="2.2"/>
+          <!-- Mini crisp photo-capture viewport -->
+          <rect x="16" y="18" width="112" height="76" rx="10" fill="url(#cr-photo)" stroke="#7dd3fc" stroke-opacity="0.62" stroke-width="1.2"/>
+          <path d="M16,74 L46,48 L70,64 L96,36 L128,74 L128,94 L16,94 Z" fill="#38bdf8" fill-opacity="0.22"/>
+          <polyline points="22,76 46,48 70,64 96,36 122,76" fill="none" stroke="#38e8c6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="42" cy="36" r="6.5" fill="#e0f2fe" fill-opacity="0.92"/>
+          <!-- Structured crisp text memory bars -->
+          <line x1="18" y1="116" x2="122" y2="116" stroke="#f8fafc" stroke-opacity="0.94" stroke-width="3.4" stroke-linecap="round"/>
+          <line x1="18" y1="133" x2="98" y2="133" stroke="#93c5fd" stroke-opacity="0.86" stroke-width="2.8" stroke-linecap="round"/>
+          <line x1="18" y1="149" x2="72" y2="149" stroke="#c4b5fd" stroke-opacity="0.78" stroke-width="2.6" stroke-linecap="round"/>
+          <!-- Quick-recall index dots -->
+          <circle cx="24" cy="167" r="3" fill="#38e8c6"/>
+          <circle cx="38" cy="167" r="3" fill="#60a5fa"/>
+          <circle cx="52" cy="167" r="3" fill="#a78bfa"/>
         </g>
       </svg>`,
-      // Layer 3 (Floating Foreground Pin Gem & Accent Dots)
+      // Layer 3: Sculpted Magnetic Pin Needle & Lock-On Caustic Rings
       `<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <linearGradient id="cr-pin" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#38e8c6"/>
-            <stop offset="100%" stop-color="#a78bfa"/>
-          </linearGradient>
+          <radialGradient id="cr-pin" cx="35%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="45%" stop-color="#38e8c6"/>
+            <stop offset="100%" stop-color="#6366f1"/>
+          </radialGradient>
         </defs>
-        <g transform="translate(240, 152)">
-          <rect x="-64" y="-32" width="38" height="12" rx="6" fill="#38bdf8" fill-opacity="0.28" stroke="#38bdf8" stroke-width="1.2"/>
-          <circle cx="58" cy="-25" r="6.5" fill="url(#cr-pin)" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1"/>
-          <circle cx="-110" cy="-64" r="3.5" fill="#38bdf8"/>
-          <circle cx="116" cy="64" r="4" fill="#a78bfa"/>
+        <g transform="translate(306, 62)">
+          <circle r="24" fill="none" stroke="#38e8c6" stroke-opacity="0.40" stroke-width="1.1" stroke-dasharray="3 4"/>
+          <circle r="14" fill="none" stroke="#7dd3fc" stroke-opacity="0.64" stroke-width="1.3"/>
+          <line x1="0" y1="0" x2="-16" y2="20" stroke="#e0f2fe" stroke-width="2.2" stroke-linecap="round"/>
+          <circle r="7.5" fill="url(#cr-pin)" stroke="#ffffff" stroke-opacity="0.88" stroke-width="1.2"/>
         </g>
+        <path d="M116,74 l2.2,6 l6,2.2 l-6,2.2 l-2.2,6 l-2.2,-6 l-6,-2.2 l6,-2.2 z" fill="#7dd3fc"/>
       </svg>`
     );
   }
 
   if (tool.id === "paper-translation") {
+    // Style 3: Diagonal Optical Laser Scan-Beam Split-Field Academic Diptych
+    let leftLines = "";
+    let rightLines = "";
+    const rows = [48, 60, 72, 84, 152, 164, 176, 188, 224, 236, 248];
+    rows.forEach((y, idx) => {
+      const w1 = idx % 3 === 2 ? 56 : 74;
+      const w2 = idx % 2 === 0 ? 70 : 54;
+      leftLines += `<line x1="42" y1="${y}" x2="${42 + w1}" y2="${y}"/>`;
+      leftLines += `<line x1="130" y1="${y}" x2="${130 + w2}" y2="${y}"/>`;
+      rightLines += `<line x1="274" y1="${y}" x2="${274 + w1}" y2="${y}"/>`;
+      rightLines += `<line x1="362" y1="${y}" x2="${362 + w2}" y2="${y}"/>`;
+    });
     return wrapRelief(
-      // Layer 0 (Deep Orbital Academic Grid)
+      // Layer 0: Split Atmospheric Field Across the 14-deg Optical Seam
       `<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <radialGradient id="pt-glow" cx="50%" cy="48%" r="60%">
-            <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.42"/>
-            <stop offset="50%" stop-color="#3b82f6" stop-opacity="0.20"/>
+          <linearGradient id="pt-left-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#1e3a8a" stop-opacity="0.34"/>
+            <stop offset="100%" stop-color="#060812" stop-opacity="0.06"/>
+          </linearGradient>
+          <linearGradient id="pt-right-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.36"/>
+            <stop offset="58%" stop-color="#06b6d4" stop-opacity="0.22"/>
             <stop offset="100%" stop-color="#060812" stop-opacity="0"/>
-          </radialGradient>
-          <linearGradient id="pt-grid" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#60a5fa"/>
-            <stop offset="50%" stop-color="#a78bfa"/>
-            <stop offset="100%" stop-color="#38e8c6"/>
           </linearGradient>
         </defs>
-        <rect width="480" height="300" fill="url(#pt-glow)"/>
-        <g opacity="0.22" stroke="url(#pt-grid)" stroke-width="0.9">
-          <circle cx="240" cy="150" r="122" fill="none" stroke-dasharray="3 6"/>
-          <circle cx="240" cy="150" r="88" fill="none" stroke-opacity="0.5"/>
-          <line x1="36" y1="150" x2="444" y2="150"/>
-        </g>
+        <polygon points="0,0 264,0 216,300 0,300" fill="url(#pt-left-bg)"/>
+        <polygon points="264,0 480,0 480,300 216,300" fill="url(#pt-right-bg)"/>
       </svg>`,
-      // Layer 1 (Mid-Back Translucent Dual-Column PDF Sheet)
+      // Layer 1: Left Half Raw Dual-Column Blueprint Wireframe Manuscript
+      `<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg">
+        <g stroke="#93c5fd" stroke-opacity="0.42" stroke-width="2.2" stroke-linecap="round">
+          ${leftLines}
+        </g>
+        <!-- Left figure wireframe box + Fourier waveform -->
+        <rect x="42" y="100" width="160" height="38" rx="6" fill="#1e293b" fill-opacity="0.36" stroke="#60a5fa" stroke-opacity="0.46" stroke-width="1.1"/>
+        <path d="M52,126 Q72,106 92,120 T132,114 T172,122 T192,112" fill="none" stroke="#93c5fd" stroke-opacity="0.65" stroke-width="1.6" stroke-linecap="round"/>
+        <!-- Left chart block -->
+        <rect x="42" y="200" width="74" height="14" rx="4" fill="#3b82f6" fill-opacity="0.20" stroke="#60a5fa" stroke-opacity="0.42" stroke-width="1"/>
+      </svg>`,
+      // Layer 2: Right Half Illuminated Translated Columns + Alignment Vectors + OCR Frame
       `<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <linearGradient id="pt-orig" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#1f2d4d" stop-opacity="0.38"/>
-            <stop offset="100%" stop-color="#0e162b" stop-opacity="0.48"/>
+          <linearGradient id="pt-tr-line" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#38e8c6"/>
+            <stop offset="55%" stop-color="#93c5fd"/>
+            <stop offset="100%" stop-color="#c4b5fd"/>
           </linearGradient>
         </defs>
-        <g transform="translate(80, 58)">
-          <rect width="132" height="182" rx="13" fill="url(#pt-orig)" stroke="#60a5fa" stroke-opacity="0.68" stroke-width="1.6"/>
-          <line x1="16" y1="24" x2="72" y2="24" stroke="#93c5fd" stroke-opacity="0.88" stroke-width="3.2" stroke-linecap="round"/>
-          <line x1="16" y1="36" x2="116" y2="36" stroke="#60a5fa" stroke-opacity="0.36" stroke-width="1"/>
-          <g stroke="#cbd5e1" stroke-opacity="0.72" stroke-width="2.2" stroke-linecap="round">
-            <line x1="16" y1="53" x2="60" y2="53"/>
-            <line x1="16" y1="63" x2="55" y2="63"/>
-            <line x1="16" y1="73" x2="60" y2="73"/>
-            <line x1="70" y1="53" x2="116" y2="53"/>
-            <line x1="70" y1="63" x2="110" y2="63"/>
-            <line x1="70" y1="73" x2="114" y2="73"/>
-          </g>
-          <rect x="16" y="88" width="100" height="35" rx="7" fill="#3b82f6" fill-opacity="0.18" stroke="#60a5fa" stroke-opacity="0.54" stroke-width="1.1"/>
-          <path d="M28,111 Q44,95 60,106 T92,101 T106,108" fill="none" stroke="#bae6fd" stroke-width="1.7" stroke-linecap="round"/>
-          <rect x="16" y="136" width="46" height="30" rx="6" fill="none" stroke="#a78bfa" stroke-opacity="0.62" stroke-width="1.1"/>
-          <polyline points="22,159 33,146 43,152 56,142" fill="none" stroke="#38e8c6" stroke-width="1.4"/>
-          <g stroke="#94a3b8" stroke-opacity="0.62" stroke-width="2.2" stroke-linecap="round">
-            <line x1="70" y1="142" x2="116" y2="142"/>
-            <line x1="70" y1="152" x2="108" y2="152"/>
-            <line x1="70" y1="162" x2="98" y2="162"/>
-          </g>
+        <!-- Illuminated translated dual columns -->
+        <g stroke="url(#pt-tr-line)" stroke-opacity="0.90" stroke-width="2.6" stroke-linecap="round">
+          ${rightLines}
+        </g>
+        <!-- Highlighted equation / figure card with crisp OCR crop corners -->
+        <rect x="274" y="100" width="160" height="38" rx="7" fill="#6366f1" fill-opacity="0.22" stroke="#38e8c6" stroke-opacity="0.80" stroke-width="1.4"/>
+        <path d="M284,126 Q304,106 324,120 T364,114 T404,122 T424,112" fill="none" stroke="#5eead4" stroke-width="2.1" stroke-linecap="round"/>
+        <path d="M270,108 L270,96 L282,96 M426,96 L438,96 L438,108 M270,130 L270,142 L282,142 M426,142 L438,142 L438,130" fill="none" stroke="#f8fafc" stroke-width="1.6" stroke-linecap="round"/>
+        <!-- Highlighted semantic translation callout bar -->
+        <rect x="274" y="200" width="158" height="14" rx="5" fill="#38e8c6" fill-opacity="0.22" stroke="#5eead4" stroke-opacity="0.72" stroke-width="1.1"/>
+        <!-- Cross-seam synchronization arcs -->
+        <g fill="none" stroke="url(#pt-tr-line)" stroke-width="1.5" stroke-dasharray="4 5" stroke-opacity="0.75">
+          <path d="M206,72 C226,64 246,80 270,72"/>
+          <path d="M206,119 C226,112 246,126 270,119"/>
+          <path d="M206,207 C226,200 246,214 270,207"/>
         </g>
       </svg>`,
-      // Layer 2 (Embossed Translucent Bilingual Translated Sheet)
+      // Layer 3: Blazing Diagonal Optical Scan Laser Blade & Alignment Prism
       `<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <linearGradient id="pt-zh-card" x1="10%" y1="0%" x2="90%" y2="100%">
-            <stop offset="0%" stop-color="#2c3a69" stop-opacity="0.46"/>
-            <stop offset="52%" stop-color="#192344" stop-opacity="0.52"/>
-            <stop offset="100%" stop-color="#0f172e" stop-opacity="0.58"/>
+          <linearGradient id="pt-laser-aura" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#60a5fa" stop-opacity="0"/>
+            <stop offset="42%" stop-color="#60a5fa" stop-opacity="0.28"/>
+            <stop offset="50%" stop-color="#ffffff" stop-opacity="0.72"/>
+            <stop offset="58%" stop-color="#38e8c6" stop-opacity="0.28"/>
+            <stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/>
           </linearGradient>
-          <linearGradient id="pt-stroke" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.90"/>
-            <stop offset="48%" stop-color="#a78bfa" stop-opacity="0.86"/>
-            <stop offset="100%" stop-color="#38e8c6" stop-opacity="0.86"/>
-          </linearGradient>
-        </defs>
-        <g transform="translate(268, 58)">
-          <rect width="132" height="182" rx="13" fill="url(#pt-zh-card)" stroke="url(#pt-stroke)" stroke-width="2"/>
-          <line x1="16" y1="24" x2="78" y2="24" stroke="#ddd6fe" stroke-opacity="0.92" stroke-width="3.2" stroke-linecap="round"/>
-          <line x1="16" y1="36" x2="116" y2="36" stroke="#a78bfa" stroke-opacity="0.42" stroke-width="1"/>
-          <g stroke="#38e8c6" stroke-opacity="0.90" stroke-width="2.4" stroke-linecap="round">
-            <line x1="16" y1="53" x2="60" y2="53"/>
-            <line x1="16" y1="63" x2="54" y2="63"/>
-            <line x1="16" y1="73" x2="58" y2="73"/>
-          </g>
-          <g stroke="#c4b5fd" stroke-opacity="0.88" stroke-width="2.4" stroke-linecap="round">
-            <line x1="70" y1="53" x2="116" y2="53"/>
-            <line x1="70" y1="63" x2="112" y2="63"/>
-            <line x1="70" y1="73" x2="106" y2="73"/>
-          </g>
-          <rect x="16" y="88" width="100" height="35" rx="7" fill="#8b5cf6" fill-opacity="0.22" stroke="#c4b5fd" stroke-opacity="0.72" stroke-width="1.2"/>
-          <path d="M28,111 Q44,95 60,106 T92,101 T106,108" fill="none" stroke="#5eead4" stroke-width="1.9" stroke-linecap="round"/>
-          <rect x="16" y="136" width="46" height="30" rx="6" fill="#38e8c6" fill-opacity="0.14" stroke="#38e8c6" stroke-opacity="0.74" stroke-width="1.2"/>
-          <path d="M26,144 L22,144 L22,148 M52,144 L56,144 L56,148 M22,154 L22,158 L26,158 M56,154 L56,158 L52,158" fill="none" stroke="#5eead4" stroke-width="1.5" stroke-linecap="round"/>
-          <circle cx="39" cy="151" r="4" fill="#38e8c6" fill-opacity="0.8"/>
-          <g stroke="#93c5fd" stroke-opacity="0.78" stroke-width="2.2" stroke-linecap="round">
-            <line x1="70" y1="142" x2="116" y2="142"/>
-            <line x1="70" y1="152" x2="110" y2="152"/>
-            <line x1="70" y1="162" x2="96" y2="162"/>
-          </g>
-        </g>
-      </svg>`,
-      // Layer 3 (Floating Alignment Hub & Glowing Bilingual Arcs)
-      `<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="pt-arc" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#60a5fa"/>
-            <stop offset="50%" stop-color="#c084fc"/>
-            <stop offset="100%" stop-color="#38e8c6"/>
+          <linearGradient id="pt-laser-core" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#93c5fd"/>
+            <stop offset="35%" stop-color="#ffffff"/>
+            <stop offset="70%" stop-color="#5eead4"/>
+            <stop offset="100%" stop-color="#c084fc"/>
           </linearGradient>
         </defs>
-        <g fill="none" stroke="url(#pt-arc)" stroke-width="1.9" stroke-linecap="round">
-          <path d="M212,116 C230,116 250,116 268,116" stroke-opacity="0.86"/>
-          <path d="M212,150 C230,141 250,159 268,150" stroke-opacity="0.96"/>
-          <path d="M212,184 C230,184 250,184 268,184" stroke-opacity="0.74"/>
-        </g>
-        <circle cx="240" cy="150" r="17" fill="#0f172a" fill-opacity="0.56" stroke="url(#pt-arc)" stroke-width="2"/>
-        <path d="M232,146 L248,146 M244,142 L248,146 L244,150 M248,154 L232,154 M236,150 L232,154 L236,158" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        <polygon points="242,0 286,0 238,300 194,300" fill="url(#pt-laser-aura)"/>
+        <line x1="264" y1="0" x2="216" y2="300" stroke="url(#pt-laser-core)" stroke-width="2.6"/>
+        <circle cx="240" cy="150" r="14" fill="#0b132b" fill-opacity="0.62" stroke="url(#pt-laser-core)" stroke-width="2"/>
+        <polygon points="240,141 249,150 240,159 231,150" fill="#ffffff" fill-opacity="0.92"/>
       </svg>`
     );
   }
 
   if (tool.id === "knowledge-base") {
+    // Style 4: Procedural Dither/Stipple Pointillist Neural Canopy & Hyperbolic Geodesic Graph
+    let stipple = "";
+    const N = 220;
+    const golden = Math.PI * (3 - Math.sqrt(5));
+    for (let i = 0; i < N; i++) {
+      const t = (i + 0.5) / N;
+      const rr = Math.sqrt(t);
+      const ang = i * golden;
+      // Sculpted organic double-lobe canopy silhouette
+      const lobe = 1 + 0.22 * Math.cos(ang * 2) - 0.10 * Math.sin(ang * 3);
+      const x = 240 + Math.cos(ang) * rr * 146 * lobe;
+      const y = 148 + Math.sin(ang) * rr * 102 * lobe;
+      // Pseudo-3D directional lighting shading for true Dither Veil relief
+      const nx = (x - 240) / 146;
+      const ny = (y - 148) / 102;
+      const nz = Math.sqrt(Math.max(0.04, 1 - Math.min(0.96, nx * nx + ny * ny)));
+      const lum = Math.max(0.18, Math.min(1, -0.45 * nx - 0.55 * ny + 0.72 * nz));
+      const rad = (0.95 + lum * 2.35).toFixed(2);
+      const color = i % 5 === 0 ? "#a78bfa" : (i % 3 === 0 ? "#38bdf8" : (lum > 0.72 ? "#ecfeff" : "#34d399"));
+      const op = (0.24 + lum * 0.68).toFixed(2);
+      stipple += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rad}" fill="${color}" fill-opacity="${op}"/>`;
+    }
+    const hubs = [
+      [240, 146, 10, "#34d399"],
+      [148, 108, 6.5, "#5eead4"],
+      [332, 102, 7, "#60a5fa"],
+      [134, 188, 6, "#818cf8"],
+      [348, 192, 6.5, "#34d399"],
+      [238, 72, 5.5, "#a7f3d0"],
+      [246, 224, 5.5, "#c4b5fd"],
+    ];
+    let hubSvg = "";
+    hubs.forEach(([x, y, s, c]) => {
+      hubSvg += `<polygon points="${x},${y - s} ${x + s},${y} ${x},${y + s} ${x - s},${y}" fill="#0a1628" fill-opacity="0.72" stroke="${c}" stroke-width="1.8"/>`;
+      hubSvg += `<circle cx="${x}" cy="${y}" r="${(s * 0.32).toFixed(1)}" fill="#ffffff"/>`;
+    });
     return wrapRelief(
-      // Layer 0 (Deep Luminous Emerald-Indigo Lattice Backdrop)
+      // Layer 0: Hyperbolic Poincaré Disk & Deep Emerald-Indigo Atmosphere
       `<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <radialGradient id="kb-glow" cx="50%" cy="46%" r="60%">
-            <stop offset="0%" stop-color="#10b981" stop-opacity="0.40"/>
-            <stop offset="50%" stop-color="#6366f1" stop-opacity="0.20"/>
+          <radialGradient id="kb-glow" cx="48%" cy="46%" r="60%">
+            <stop offset="0%" stop-color="#10b981" stop-opacity="0.38"/>
+            <stop offset="52%" stop-color="#6366f1" stop-opacity="0.18"/>
             <stop offset="100%" stop-color="#060812" stop-opacity="0"/>
           </radialGradient>
-          <linearGradient id="kb-grid" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#34d399"/>
-            <stop offset="52%" stop-color="#38bdf8"/>
+        </defs>
+        <rect width="480" height="300" fill="url(#kb-glow)"/>
+        <g fill="none" stroke="#34d399" stroke-opacity="0.20" stroke-width="0.9">
+          <circle cx="240" cy="148" r="134" stroke-dasharray="2 5"/>
+          <circle cx="240" cy="148" r="96" stroke-opacity="0.14"/>
+          <path d="M108,128 Q240,174 372,128"/>
+          <path d="M126,210 Q240,120 354,210"/>
+        </g>
+      </svg>`,
+      // Layer 1: Procedural Dithered Pointillist 3D Canopy Sculpture
+      `<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg">${stipple}</svg>`,
+      // Layer 2: Luminous Bi-Directional Geodesic Arcs & Faceted Diamond Knowledge Hubs
+      `<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="kb-arc" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#a7f3d0"/>
+            <stop offset="50%" stop-color="#38bdf8"/>
             <stop offset="100%" stop-color="#a78bfa"/>
           </linearGradient>
         </defs>
-        <rect width="480" height="300" fill="url(#kb-glow)"/>
-        <g opacity="0.20" stroke="url(#kb-grid)" stroke-width="0.9">
-          <circle cx="240" cy="148" r="118" fill="none" stroke-dasharray="3 6"/>
-          <line x1="48" y1="88" x2="432" y2="88"/>
-          <line x1="48" y1="150" x2="432" y2="150"/>
-          <line x1="48" y1="212" x2="432" y2="212"/>
+        <g fill="none" stroke="url(#kb-arc)" stroke-linecap="round">
+          <path d="M148,108 Q198,116 240,146" stroke-width="1.9" stroke-opacity="0.92"/>
+          <path d="M332,102 Q284,114 240,146" stroke-width="1.9" stroke-opacity="0.92"/>
+          <path d="M134,188 Q190,174 240,146" stroke-width="1.7" stroke-opacity="0.84"/>
+          <path d="M348,192 Q290,176 240,146" stroke-width="1.7" stroke-opacity="0.84"/>
+          <path d="M238,72 Q242,108 240,146 Q244,186 246,224" stroke-width="1.5" stroke-opacity="0.78"/>
+          <path d="M148,108 Q240,56 332,102" stroke-width="1.2" stroke-dasharray="4 5" stroke-opacity="0.58"/>
+          <path d="M134,188 Q240,242 348,192" stroke-width="1.2" stroke-dasharray="4 5" stroke-opacity="0.58"/>
         </g>
+        <circle cx="240" cy="146" r="24" fill="none" stroke="#6ee7b7" stroke-opacity="0.46" stroke-width="1.1"/>
+        ${hubSvg}
       </svg>`,
-      // Layer 1 (Mid-Back Translucent Bi-Directional Knowledge Graph Constellation)
+      // Layer 3: Radiant Bi-Link Core Flare & Orbiting Sparks
       `<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="kb-edge" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#34d399" stop-opacity="0.78"/>
-            <stop offset="52%" stop-color="#60a5fa" stop-opacity="0.70"/>
-            <stop offset="100%" stop-color="#a78bfa" stop-opacity="0.78"/>
-          </linearGradient>
-        </defs>
-        <g fill="none" stroke="url(#kb-edge)" stroke-width="1.5" stroke-linecap="round">
-          <path d="M112,92 Q178,104 240,144"/>
-          <path d="M368,94 Q306,110 240,144"/>
-          <path d="M108,208 Q174,186 240,144"/>
-          <path d="M372,204 Q308,184 240,144"/>
-          <path d="M112,92 Q96,150 108,208" stroke-dasharray="3 5" stroke-opacity="0.55"/>
-          <path d="M368,94 Q384,148 372,204" stroke-dasharray="3 5" stroke-opacity="0.55"/>
-        </g>
-        <g fill="#0f172a" fill-opacity="0.46" stroke="url(#kb-edge)" stroke-width="1.4">
-          <circle cx="112" cy="92" r="13"/>
-          <circle cx="368" cy="94" r="13"/>
-          <circle cx="108" cy="208" r="12"/>
-          <circle cx="372" cy="204" r="12"/>
-        </g>
-        <circle cx="112" cy="92" r="4.5" fill="#6ee7b7"/>
-        <circle cx="368" cy="94" r="4.5" fill="#93c5fd"/>
-        <circle cx="108" cy="208" r="4.2" fill="#c4b5fd"/>
-        <circle cx="372" cy="204" r="4.2" fill="#5eead4"/>
-      </svg>`,
-      // Layer 2 (Embossed Translucent Knowledge Framework Card & Branch Tree)
-      `<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="kb-card" x1="10%" y1="0%" x2="90%" y2="100%">
-            <stop offset="0%" stop-color="#193b3f" stop-opacity="0.48"/>
-            <stop offset="50%" stop-color="#172444" stop-opacity="0.54"/>
-            <stop offset="100%" stop-color="#0f172e" stop-opacity="0.58"/>
-          </linearGradient>
-          <linearGradient id="kb-stroke" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#a7f3d0" stop-opacity="0.90"/>
-            <stop offset="48%" stop-color="#60a5fa" stop-opacity="0.82"/>
-            <stop offset="100%" stop-color="#c4b5fd" stop-opacity="0.80"/>
-          </linearGradient>
-        </defs>
-        <g transform="translate(240, 148)">
-          <rect x="-92" y="-64" width="184" height="128" rx="16" fill="url(#kb-card)" stroke="url(#kb-stroke)" stroke-width="2"/>
-          <line x1="-72" y1="-41" x2="18" y2="-41" stroke="#a7f3d0" stroke-opacity="0.9" stroke-width="3.4" stroke-linecap="round"/>
-          <line x1="-72" y1="-27" x2="72" y2="-27" stroke="#34d399" stroke-opacity="0.38" stroke-width="1"/>
-          <!-- Hierarchical tree outline inside translucent glass frame -->
-          <g stroke="#6ee7b7" stroke-opacity="0.86" stroke-width="1.6" fill="none">
-            <line x1="-58" y1="-12" x2="-58" y2="32"/>
-            <line x1="-58" y1="-2" x2="-42" y2="-2"/>
-            <line x1="-58" y1="15" x2="-42" y2="15"/>
-            <line x1="-58" y1="32" x2="-42" y2="32"/>
-          </g>
-          <circle cx="-58" cy="-12" r="4" fill="#34d399"/>
-          <line x1="-34" y1="-2" x2="64" y2="-2" stroke="#f1f5f9" stroke-opacity="0.92" stroke-width="3.2" stroke-linecap="round"/>
-          <line x1="-34" y1="15" x2="48" y2="15" stroke="#93c5fd" stroke-opacity="0.86" stroke-width="2.8" stroke-linecap="round"/>
-          <line x1="-34" y1="32" x2="34" y2="32" stroke="#c4b5fd" stroke-opacity="0.80" stroke-width="2.6" stroke-linecap="round"/>
-          <!-- Mastery progress bar -->
-          <rect x="-72" y="46" width="144" height="6" rx="3" fill="#0f172a" fill-opacity="0.52"/>
-          <rect x="-72" y="46" width="104" height="6" rx="3" fill="url(#kb-stroke)"/>
-        </g>
-      </svg>`,
-      // Layer 3 (Floating Luminous Bi-Link Gem & Satellites)
-      `<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <radialGradient id="kb-node-gem" cx="35%" cy="35%" r="65%">
-            <stop offset="0%" stop-color="#ffffff"/>
-            <stop offset="45%" stop-color="#6ee7b7"/>
-            <stop offset="100%" stop-color="#3b82f6"/>
-          </radialGradient>
-        </defs>
-        <g transform="translate(240, 148)">
-          <circle cx="72" cy="-42" r="7.5" fill="url(#kb-node-gem)" stroke="#ffffff" stroke-opacity="0.78" stroke-width="1"/>
-          <circle cx="-72" cy="-76" r="3.5" fill="#6ee7b7"/>
-          <circle cx="74" cy="76" r="4" fill="#a78bfa"/>
-        </g>
+        <path d="M240,126 l3,17 l17,3 l-17,3 l-3,17 l-3,-17 l-17,-3 l17,-3 z" fill="#ffffff" fill-opacity="0.46"/>
+        <circle cx="192" cy="124" r="3" fill="#6ee7b7"/>
+        <circle cx="290" cy="122" r="3" fill="#7dd3fc"/>
+        <circle cx="188" cy="172" r="2.8" fill="#c4b5fd"/>
+        <circle cx="294" cy="174" r="2.8" fill="#5eead4"/>
       </svg>`
     );
   }
 
   if (tool.id === "project-management") {
+    // Style 5: True 30-deg Isometric Exploded Glass Strata & Octagonal SHA-256 Wax-Seal Monolith
+    let isoGrid = "";
+    for (let k = -6; k <= 6; k++) {
+      isoGrid += `<line x1="${240 + k * 42 - 220}" y1="${150 + 127}" x2="${240 + k * 42 + 220}" y2="${150 - 127}"/>`;
+      isoGrid += `<line x1="${240 + k * 42 - 220}" y1="${150 - 127}" x2="${240 + k * 42 + 220}" y2="${150 + 127}"/>`;
+    }
+    const isoDeck = (cy, rx, ry, h, fillId, strokeCol, barSpec) => {
+      const top = `240,${cy - ry} ${240 + rx},${cy} 240,${cy + ry} ${240 - rx},${cy}`;
+      const leftEdge = `${240 - rx},${cy} 240,${cy + ry} 240,${cy + ry + h} ${240 - rx},${cy + h}`;
+      const rightEdge = `${240 + rx},${cy} 240,${cy + ry} 240,${cy + ry + h} ${240 + rx},${cy + h}`;
+      let bars = "";
+      if (barSpec) {
+        barSpec.forEach(([x1, y1, x2, y2, c]) => {
+          bars += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="3.6" stroke-linecap="round"/>`;
+        });
+      }
+      return `
+        <polygon points="${leftEdge}" fill="#0a2538" fill-opacity="0.62" stroke="${strokeCol}" stroke-opacity="0.45" stroke-width="1"/>
+        <polygon points="${rightEdge}" fill="#141e42" fill-opacity="0.62" stroke="${strokeCol}" stroke-opacity="0.45" stroke-width="1"/>
+        <polygon points="${top}" fill="url(#${fillId})" stroke="${strokeCol}" stroke-width="1.7" stroke-linejoin="round"/>
+        ${bars}
+      `;
+    };
     return wrapRelief(
-      // Layer 0 (Deep Architectural Teal-Sapphire Blueprint Grid)
+      // Layer 0: Crisp 30-deg Axonometric Blueprint Plane
       `<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <radialGradient id="pm-glow" cx="50%" cy="46%" r="60%">
+          <radialGradient id="pm-glow" cx="50%" cy="48%" r="62%">
             <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.42"/>
-            <stop offset="50%" stop-color="#3b82f6" stop-opacity="0.22"/>
+            <stop offset="54%" stop-color="#3b82f6" stop-opacity="0.20"/>
             <stop offset="100%" stop-color="#060812" stop-opacity="0"/>
           </radialGradient>
-          <linearGradient id="pm-grid" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#2dd4bf"/>
-            <stop offset="52%" stop-color="#38bdf8"/>
-            <stop offset="100%" stop-color="#818cf8"/>
-          </linearGradient>
         </defs>
         <rect width="480" height="300" fill="url(#pm-glow)"/>
-        <g opacity="0.20" stroke="url(#pm-grid)" stroke-width="0.9">
-          <line x1="48" y1="68" x2="432" y2="68"/>
-          <line x1="48" y1="124" x2="432" y2="124"/>
-          <line x1="48" y1="180" x2="432" y2="180"/>
-          <line x1="48" y1="236" x2="432" y2="236"/>
-          <line x1="120" y1="30" x2="120" y2="270" stroke-dasharray="3 5"/>
-          <line x1="240" y1="30" x2="240" y2="270" stroke-dasharray="3 5"/>
-          <line x1="360" y1="30" x2="360" y2="270" stroke-dasharray="3 5"/>
-        </g>
+        <g stroke="#2dd4bf" stroke-opacity="0.14" stroke-width="0.8">${isoGrid}</g>
       </svg>`,
-      // Layer 1 (Mid-Back Stacked Industry Archive Strata & Milestone Tracks)
+      // Layer 1: Lower Floating Isometric Glass Archive Strata (3 Stepped Decks)
       `<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <linearGradient id="pm-tab" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#0f3d47" stop-opacity="0.44"/>
-            <stop offset="100%" stop-color="#101b36" stop-opacity="0.54"/>
+          <linearGradient id="pm-slab-a" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#0f3d47" stop-opacity="0.48"/>
+            <stop offset="100%" stop-color="#0f172a" stop-opacity="0.68"/>
+          </linearGradient>
+          <linearGradient id="pm-slab-b" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#154759" stop-opacity="0.52"/>
+            <stop offset="100%" stop-color="#172554" stop-opacity="0.66"/>
           </linearGradient>
         </defs>
-        <g transform="translate(240, 150)">
-          <path d="M-126,-62 L-72,-62 L-58,-74 L126,-74 L126,56 L-126,56 Z" fill="url(#pm-tab)" stroke="#2dd4bf" stroke-opacity="0.44" stroke-width="1.3" transform="translate(-14, -14)"/>
-          <path d="M-126,-56 L-64,-56 L-50,-68 L126,-68 L126,58 L-126,58 Z" fill="url(#pm-tab)" stroke="#60a5fa" stroke-opacity="0.54" stroke-width="1.4" transform="translate(14, 14)"/>
-        </g>
+        ${isoDeck(220, 122, 50, 9, "pm-slab-a", "#2dd4bf", [[196, 224, 246, 204, "#2dd4bf"], [224, 236, 286, 212, "#60a5fa"]])}
+        ${isoDeck(174, 114, 46, 9, "pm-slab-b", "#38bdf8", [[186, 174, 244, 152, "#5eead4"], [216, 188, 284, 162, "#818cf8"]])}
       </svg>`,
-      // Layer 2 (Embossed Translucent Folio Archive Console & Gantt Milestone Bars)
+      // Layer 2: Crown Translucent Strata Deck + Vertical Laser Milestone Alignment Pillars
       `<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <linearGradient id="pm-card" x1="10%" y1="0%" x2="90%" y2="100%">
-            <stop offset="0%" stop-color="#133d46" stop-opacity="0.52"/>
-            <stop offset="50%" stop-color="#14274a" stop-opacity="0.56"/>
-            <stop offset="100%" stop-color="#0d162c" stop-opacity="0.62"/>
+          <linearGradient id="pm-slab-top" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.34"/>
+            <stop offset="52%" stop-color="#1d4ed8" stop-opacity="0.42"/>
+            <stop offset="100%" stop-color="#0f172a" stop-opacity="0.68"/>
           </linearGradient>
-          <linearGradient id="pm-stroke" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#99f6e4" stop-opacity="0.92"/>
-            <stop offset="48%" stop-color="#38bdf8" stop-opacity="0.86"/>
-            <stop offset="100%" stop-color="#818cf8" stop-opacity="0.82"/>
-          </linearGradient>
-          <linearGradient id="pm-bar1" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#2dd4bf"/>
-            <stop offset="100%" stop-color="#38bdf8"/>
-          </linearGradient>
-          <linearGradient id="pm-bar2" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#38bdf8"/>
-            <stop offset="100%" stop-color="#818cf8"/>
+          <linearGradient id="pm-beam" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+            <stop offset="45%" stop-color="#5eead4" stop-opacity="0.72"/>
+            <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.10"/>
           </linearGradient>
         </defs>
-        <g transform="translate(240, 152)">
-          <path d="M-98,-48 L-40,-48 L-26,-62 L98,-62 L98,64 L-98,64 Z" fill="url(#pm-card)" stroke="url(#pm-stroke)" stroke-width="2" stroke-linejoin="round"/>
-          <line x1="-80" y1="-29" x2="12" y2="-29" stroke="#99f6e4" stroke-opacity="0.9" stroke-width="3.4" stroke-linecap="round"/>
-          <line x1="-80" y1="-15" x2="80" y2="-15" stroke="#2dd4bf" stroke-opacity="0.38" stroke-width="1"/>
-          <!-- Gantt milestone bars -->
-          <rect x="-80" y="-2" width="160" height="11" rx="5.5" fill="#0f172a" fill-opacity="0.52"/>
-          <rect x="-80" y="-2" width="96" height="11" rx="5.5" fill="url(#pm-bar1)"/>
-          <rect x="-80" y="18" width="160" height="11" rx="5.5" fill="#0f172a" fill-opacity="0.52"/>
-          <rect x="-44" y="18" width="102" height="11" rx="5.5" fill="url(#pm-bar2)"/>
-          <rect x="-80" y="38" width="160" height="11" rx="5.5" fill="#0f172a" fill-opacity="0.52"/>
-          <rect x="-14" y="38" width="84" height="11" rx="5.5" fill="url(#pm-stroke)" fill-opacity="0.88"/>
-          <!-- Milestone nodes -->
-          <circle cx="16" cy="3.5" r="3.4" fill="#ffffff"/>
-          <circle cx="58" cy="23.5" r="3.4" fill="#ffffff"/>
-          <circle cx="70" cy="43.5" r="3.4" fill="#ffffff"/>
-        </g>
+        <!-- Vertical laser milestone alignment shafts piercing through strata -->
+        <line x1="184" y1="126" x2="184" y2="232" stroke="url(#pm-beam)" stroke-width="1.6" stroke-dasharray="3 4"/>
+        <line x1="296" y1="126" x2="296" y2="232" stroke="url(#pm-beam)" stroke-width="1.6" stroke-dasharray="3 4"/>
+        <line x1="240" y1="64" x2="240" y2="254" stroke="url(#pm-beam)" stroke-width="2.2"/>
+        ${isoDeck(126, 108, 44, 10, "pm-slab-top", "#99f6e4", [
+          [188, 128, 242, 106, "#99f6e4"],
+          [214, 140, 276, 115, "#38bdf8"],
+          [242, 148, 294, 127, "#a78bfa"],
+        ])}
+        <!-- Milestone node pins on upper deck -->
+        <circle cx="188" cy="128" r="4" fill="#ffffff"/>
+        <circle cx="276" cy="115" r="4" fill="#ffffff"/>
+        <circle cx="294" cy="127" r="3.6" fill="#5eead4"/>
       </svg>`,
-      // Layer 3 (Floating Seal Gem & Accent Satellites)
+      // Layer 3: Floating Octagonal Cryptographic SHA-256 Faceted Seal Jewel
       `<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <radialGradient id="pm-gem" cx="35%" cy="35%" r="65%">
-            <stop offset="0%" stop-color="#ffffff"/>
-            <stop offset="45%" stop-color="#5eead4"/>
+          <linearGradient id="pm-seal" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ecfeff"/>
+            <stop offset="48%" stop-color="#2dd4bf"/>
             <stop offset="100%" stop-color="#3b82f6"/>
-          </radialGradient>
+          </linearGradient>
         </defs>
-        <g transform="translate(240, 152)">
-          <circle cx="76" cy="-42" r="7.5" fill="url(#pm-gem)" stroke="#ffffff" stroke-opacity="0.78" stroke-width="1.1"/>
-          <circle cx="-116" cy="-64" r="3.6" fill="#2dd4bf"/>
-          <circle cx="116" cy="64" r="3.8" fill="#818cf8"/>
+        <g transform="translate(240, 62)">
+          <polygon points="0,-24 17,-17 24,0 17,17 0,24 -17,17 -24,0 -17,-17" fill="#091d2d" fill-opacity="0.72" stroke="url(#pm-seal)" stroke-width="2"/>
+          <polygon points="0,-13 11,0 0,13 -11,0" fill="url(#pm-seal)" fill-opacity="0.92"/>
+          <circle r="3.2" fill="#ffffff"/>
         </g>
+        <path d="M126,92 l2,6 l6,2 l-6,2 l-2,6 l-2,-6 l-6,-2 l6,-2 z" fill="#5eead4"/>
+        <path d="M358,202 l2,5.5 l5.5,2 l-5.5,2 l-2,5.5 l-2,-5.5 l-5.5,-2 l5.5,-2 z" fill="#93c5fd"/>
       </svg>`
     );
   }
 
   if (tool.id === "try-dress") {
+    // Style 6: Editorial Chiaroscuro Spotlight & Parametric 18-Strand Kinetic Couture Ribbon Gown
+    let ribbons = "";
+    for (let i = -8; i <= 8; i++) {
+      const k = i / 8; // -1..1 across dress width
+      const colX = 240 + k * 14;
+      const shX = 240 + k * 36;
+      const waistX = 240 + k * 19;
+      const hipX = 240 + k * 56;
+      const hemX = 240 + k * 102 + Math.sin(k * 2.2) * 8;
+      const hemY = 252 - Math.abs(k) * 14 + Math.cos(k * 3.1) * 7;
+      const sw = (1.05 + (1 - Math.abs(k)) * 1.15).toFixed(2);
+      const op = (0.38 + (1 - Math.abs(k)) * 0.54).toFixed(2);
+      const stroke = k < -0.15 ? "url(#td-rib-l)" : (k > 0.15 ? "url(#td-rib-r)" : "#ffffff");
+      ribbons += `<path d="M${colX.toFixed(1)},52 C${shX.toFixed(1)},78 ${waistX.toFixed(1)},114 ${waistX.toFixed(1)},136 C${hipX.toFixed(1)},168 ${hemX.toFixed(1)},216 ${hemX.toFixed(1)},${hemY.toFixed(1)}" fill="none" stroke="${stroke}" stroke-width="${sw}" stroke-opacity="${op}" stroke-linecap="round"/>`;
+    }
+    // Horizontal sculptural couture hoop contours
+    const hoops = [
+      [84, 30, 7, 0.56, "#f0abfc"],
+      [136, 20, 5.5, 0.85, "#ffffff"],
+      [182, 54, 12, 0.52, "#c084fc"],
+      [230, 88, 17, 0.44, "#60a5fa"],
+    ]
+      .map(([y, rx, ry, op, c]) => `<ellipse cx="240" cy="${y}" rx="${rx}" ry="${ry}" fill="none" stroke="${c}" stroke-opacity="${op}" stroke-width="1.25"/>`)
+      .join("");
     return wrapRelief(
-      // Layer 0 (Deep Luminous Atelier Orchid-Sapphire Glow & Tailor Scale Grid)
+      // Layer 0: Dramatic Editorial Runway Chiaroscuro Spotlight Beam
       `<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <radialGradient id="td-glow" cx="50%" cy="46%" r="58%">
-            <stop offset="0%" stop-color="#e879f9" stop-opacity="0.42"/>
-            <stop offset="48%" stop-color="#6366f1" stop-opacity="0.22"/>
+          <linearGradient id="td-spot" x1="18%" y1="0%" x2="78%" y2="100%">
+            <stop offset="0%" stop-color="#f0abfc" stop-opacity="0.34"/>
+            <stop offset="48%" stop-color="#818cf8" stop-opacity="0.16"/>
+            <stop offset="100%" stop-color="#060812" stop-opacity="0"/>
+          </linearGradient>
+          <radialGradient id="td-floor" cx="50%" cy="88%" r="44%">
+            <stop offset="0%" stop-color="#e879f9" stop-opacity="0.32"/>
+            <stop offset="60%" stop-color="#60a5fa" stop-opacity="0.14"/>
             <stop offset="100%" stop-color="#060812" stop-opacity="0"/>
           </radialGradient>
         </defs>
-        <rect width="480" height="300" fill="url(#td-glow)"/>
-        <g stroke="#c084fc" stroke-opacity="0.18" stroke-width="0.8">
-          <line x1="70" y1="60" x2="410" y2="60"/>
-          <line x1="70" y1="150" x2="410" y2="150"/>
-          <line x1="70" y1="240" x2="410" y2="240"/>
-          <line x1="150" y1="32" x2="150" y2="268"/>
-          <line x1="330" y1="32" x2="330" y2="268"/>
-        </g>
-        <g stroke="#93c5fd" stroke-opacity="0.34" stroke-width="1">
-          <line x1="112" y1="68" x2="112" y2="226" stroke-dasharray="3 5"/>
-          <line x1="106" y1="92" x2="118" y2="92"/>
-          <line x1="106" y1="138" x2="118" y2="138"/>
-          <line x1="106" y1="184" x2="118" y2="184"/>
-        </g>
+        <polygon points="88,0 248,0 416,300 132,300" fill="url(#td-spot)"/>
+        <rect width="480" height="300" fill="url(#td-floor)"/>
+        <!-- Minimalist editorial framing ratio lines -->
+        <line x1="76" y1="30" x2="76" y2="270" stroke="#e9d5ff" stroke-opacity="0.18" stroke-width="0.9"/>
+        <line x1="404" y1="30" x2="404" y2="270" stroke="#93c5fd" stroke-opacity="0.18" stroke-width="0.9"/>
       </svg>`,
-      // Layer 1 (Mid-Back 360° 3D Turntable Rings & Precision Measurement Calipers)
+      // Layer 1: 360-deg Runway Turntable Ellipses & Golden-Ratio Drape Arcs
       `<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <linearGradient id="td-ring" x1="0%" y1="0%" x2="100%" y2="100%">
+          <linearGradient id="td-ring" x1="0%" y1="0%" x2="100%" y2="0%">
             <stop offset="0%" stop-color="#38bdf8"/>
-            <stop offset="50%" stop-color="#a78bfa"/>
-            <stop offset="100%" stop-color="#f0abfc"/>
+            <stop offset="50%" stop-color="#f0abfc"/>
+            <stop offset="100%" stop-color="#818cf8"/>
           </linearGradient>
         </defs>
-        <g transform="translate(240, 152)" fill="none">
-          <ellipse cx="0" cy="64" rx="116" ry="26" stroke="url(#td-ring)" stroke-width="1.6" stroke-opacity="0.62"/>
-          <ellipse cx="0" cy="64" rx="84" ry="18" stroke="#93c5fd" stroke-width="1" stroke-opacity="0.46" stroke-dasharray="4 5"/>
-          <ellipse cx="0" cy="-28" rx="64" ry="14" stroke="#f0abfc" stroke-width="1.2" stroke-opacity="0.52" stroke-dasharray="3 4"/>
-          <ellipse cx="0" cy="8" rx="48" ry="11" stroke="#38bdf8" stroke-width="1.2" stroke-opacity="0.56"/>
-        </g>
+        <ellipse cx="240" cy="252" rx="142" ry="26" fill="none" stroke="url(#td-ring)" stroke-opacity="0.54" stroke-width="1.5"/>
+        <ellipse cx="240" cy="252" rx="108" ry="18" fill="none" stroke="#e9d5ff" stroke-opacity="0.36" stroke-width="1" stroke-dasharray="4 6"/>
+        <path d="M110,168 C154,96 326,96 370,168" fill="none" stroke="#c084fc" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="2 6"/>
       </svg>`,
-      // Layer 2 (Embossed Translucent Frosted-Glass Haute-Couture 3D Dress Silhouette)
+      // Layer 2: Parametric 18-Strand Kinetic Haute-Couture Silk Ribbon Gown
       `<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <linearGradient id="td-dress-l" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.34"/>
-            <stop offset="55%" stop-color="#818cf8" stop-opacity="0.44"/>
-            <stop offset="100%" stop-color="#1e1b4b" stop-opacity="0.58"/>
+          <linearGradient id="td-rib-l" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#f8fafc"/>
+            <stop offset="48%" stop-color="#60a5fa"/>
+            <stop offset="100%" stop-color="#a78bfa"/>
           </linearGradient>
-          <linearGradient id="td-dress-r" x1="100%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#f0abfc" stop-opacity="0.42"/>
-            <stop offset="55%" stop-color="#a78bfa" stop-opacity="0.46"/>
-            <stop offset="100%" stop-color="#172554" stop-opacity="0.60"/>
+          <linearGradient id="td-rib-r" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="48%" stop-color="#f0abfc"/>
+            <stop offset="100%" stop-color="#6366f1"/>
           </linearGradient>
-          <linearGradient id="td-seam" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#f8fafc" stop-opacity="0.96"/>
-            <stop offset="52%" stop-color="#c4b5fd" stop-opacity="0.86"/>
-            <stop offset="100%" stop-color="#60a5fa" stop-opacity="0.82"/>
+          <linearGradient id="td-silhouette" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.20"/>
+            <stop offset="52%" stop-color="#a78bfa" stop-opacity="0.24"/>
+            <stop offset="100%" stop-color="#e879f9" stop-opacity="0.16"/>
           </linearGradient>
         </defs>
-        <g transform="translate(240, 148)">
-          <!-- Sculpted neckline / collar stand -->
-          <path d="M-12,-68 L12,-68 L18,-56 L-18,-56 Z" fill="#0f172a" fill-opacity="0.52" stroke="url(#td-seam)" stroke-width="1.4" stroke-linejoin="round"/>
-          <!-- Left faceted couture bodice + flowing pleated skirt -->
-          <path d="M0,-56 L-34,-44 L-20,-4 L-58,72 L0,82 Z" fill="url(#td-dress-l)" stroke="url(#td-seam)" stroke-width="1.8" stroke-linejoin="round"/>
-          <!-- Right faceted couture bodice + flowing pleated skirt -->
-          <path d="M0,-56 L34,-44 L20,-4 L58,72 L0,82 Z" fill="url(#td-dress-r)" stroke="url(#td-seam)" stroke-width="1.8" stroke-linejoin="round"/>
-          <!-- Luminous couture center & pleat seams -->
-          <line x1="0" y1="-56" x2="0" y2="82" stroke="#ffffff" stroke-opacity="0.72" stroke-width="1.3"/>
-          <line x1="-20" y1="-4" x2="20" y2="-4" stroke="#f0abfc" stroke-opacity="0.82" stroke-width="1.4"/>
-          <line x1="-11" y1="-4" x2="-30" y2="76" stroke="#93c5fd" stroke-opacity="0.48" stroke-width="1"/>
-          <line x1="11" y1="-4" x2="30" y2="76" stroke="#f0abfc" stroke-opacity="0.48" stroke-width="1"/>
-        </g>
+        <!-- Translucent inner silk volume veil -->
+        <path d="M226,52 C204,78 221,114 221,136 C184,168 138,216 138,242 Q240,266 342,242 C342,216 296,168 259,136 C259,114 276,78 254,52 Z" fill="url(#td-silhouette)"/>
+        ${hoops}
+        ${ribbons}
+        <!-- Sculpted couture neckline collar -->
+        <ellipse cx="240" cy="52" rx="15" ry="5" fill="#1e1b4b" fill-opacity="0.58" stroke="#f8fafc" stroke-width="1.6"/>
       </svg>`,
-      // Layer 3 (Floating Luminous Atelier Gem, Studio Badge & Bottom Telemetry Pill)
+      // Layer 3: Atelier Pearl-Orchid Waist Clasp & Floating Editorial Stardust
       `<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <radialGradient id="td-gem" cx="35%" cy="35%" r="65%">
             <stop offset="0%" stop-color="#ffffff"/>
-            <stop offset="45%" stop-color="#f0abfc"/>
+            <stop offset="48%" stop-color="#f0abfc"/>
             <stop offset="100%" stop-color="#6366f1"/>
           </radialGradient>
         </defs>
-        <g transform="translate(240, 148)">
-          <circle cx="0" cy="-4" r="6.5" fill="url(#td-gem)" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.1"/>
-          <circle cx="-86" cy="-34" r="3.6" fill="#38bdf8"/>
-          <circle cx="84" cy="36" r="4" fill="#f0abfc"/>
-          <circle cx="76" cy="-54" r="3" fill="#c084fc"/>
-        </g>
+        <circle cx="240" cy="136" r="6.5" fill="url(#td-gem)" stroke="#ffffff" stroke-width="1.2"/>
+        <path d="M240,118 l2,16 l16,2 l-16,2 l-2,16 l-2,-16 l-16,-2 l16,-2 z" fill="#ffffff" fill-opacity="0.55"/>
+        <path d="M138,88 l2,6 l6,2 l-6,2 l-2,6 l-2,-6 l-6,-2 l6,-2 z" fill="#7dd3fc"/>
+        <path d="M352,174 l2.4,6.5 l6.5,2.4 l-6.5,2.4 l-2.4,6.5 l-2.4,-6.5 l-6.5,-2.4 l6.5,-2.4 z" fill="#f0abfc"/>
       </svg>`
     );
   }
 
-  // Vellan (and default fallback): Multi-Layer Embossed Astrolabe Prism + Open Reader Folio
+  // Style 7 — Vellan (Hero Wide Card): Architectural Micro-Louvers + Fanned Open Origami Folio + Spectral Crystal Prism
+  let louvers = "";
+  for (let i = 0; i < 32; i++) {
+    const x = 10 + i * 14.8;
+    const wave = 0.5 + 0.5 * Math.sin(i * 0.34 - 0.8);
+    const op = (0.04 + wave * 0.17).toFixed(3);
+    const col = i < 12 ? "#38e8c6" : (i < 22 ? "#60a5fa" : "#a78bfa");
+    louvers += `<rect x="${x.toFixed(1)}" y="0" width="5.5" height="300" fill="${col}" fill-opacity="${op}"/>`;
+  }
+  // 6-band chromatic dispersion fan exiting the floating prism across the fanned book pages
+  const specBands = [
+    ["252,126 480,68 480,92 256,133", "#ecfeff", 0.30],
+    ["256,133 480,92 480,120 259,140", "#38e8c6", 0.30],
+    ["259,140 480,120 480,152 262,147", "#38bdf8", 0.28],
+    ["262,147 480,152 480,186 265,154", "#818cf8", 0.26],
+    ["265,154 480,186 480,220 268,160", "#a78bfa", 0.24],
+    ["268,160 480,220 480,254 271,166", "#f0abfc", 0.20],
+  ]
+    .map(([pts, col, op]) => `<polygon points="${pts}" fill="${col}" fill-opacity="${op}"/>`)
+    .join("");
   return wrapRelief(
-    // Layer 0 (Deep Luminous Radial Backdrop & Constellation Mesh)
+    // Layer 0: Editorial Vertical Micro-Louvers (Fluted Glass Architectural Blinds)
     `<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <radialGradient id="vl-glow" cx="50%" cy="48%" r="58%">
-          <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.46"/>
-          <stop offset="48%" stop-color="#6366f1" stop-opacity="0.20"/>
+        <radialGradient id="vl-glow" cx="46%" cy="48%" r="64%">
+          <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.34"/>
+          <stop offset="52%" stop-color="#8b5cf6" stop-opacity="0.22"/>
           <stop offset="100%" stop-color="#060812" stop-opacity="0"/>
         </radialGradient>
       </defs>
       <rect width="480" height="300" fill="url(#vl-glow)"/>
-      <g transform="translate(240, 150)" stroke="#818cf8" stroke-opacity="0.22" fill="none">
-        <circle r="118" stroke-width="0.9" stroke-dasharray="3 6"/>
-        <line x1="-160" y1="0" x2="160" y2="0" stroke-width="0.8"/>
-        <line x1="0" y1="-112" x2="0" y2="112" stroke-width="0.8"/>
-      </g>
+      ${louvers}
     </svg>`,
-    // Layer 1 (Mid-Back Tilted Orbital Halos)
+    // Layer 1: Sweeping Asymmetric Open-Folio Sculptural Pages Fanning from Central Spine
     `<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <linearGradient id="vl-ring-mid" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#60a5fa"/>
-          <stop offset="50%" stop-color="#a78bfa"/>
-          <stop offset="100%" stop-color="#e879f9"/>
+        <linearGradient id="vl-page-l" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#1e3a5f" stop-opacity="0.32"/>
+          <stop offset="100%" stop-color="#0c1328" stop-opacity="0.58"/>
+        </linearGradient>
+        <linearGradient id="vl-page-r" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#312e81" stop-opacity="0.36"/>
+          <stop offset="100%" stop-color="#0f172a" stop-opacity="0.62"/>
         </linearGradient>
       </defs>
-      <g transform="translate(240, 150)">
-        <ellipse rx="116" ry="44" fill="none" stroke="url(#vl-ring-mid)" stroke-width="2" stroke-opacity="0.72" transform="rotate(-24)"/>
-        <ellipse rx="116" ry="44" fill="none" stroke="url(#vl-ring-mid)" stroke-width="2" stroke-opacity="0.68" transform="rotate(36)"/>
-        <ellipse rx="112" ry="42" fill="none" stroke="url(#vl-ring-mid)" stroke-width="1.5" stroke-opacity="0.48" transform="rotate(96)"/>
-      </g>
+      <!-- Left fanned sculptural leaves -->
+      <path d="M236,248 C178,224 114,228 54,238 L78,132 C136,122 192,136 236,166 Z" fill="url(#vl-page-l)" stroke="#38e8c6" stroke-opacity="0.40" stroke-width="1.3"/>
+      <path d="M236,248 C184,214 128,206 72,210 L102,110 C154,108 198,130 236,166 Z" fill="url(#vl-page-l)" stroke="#60a5fa" stroke-opacity="0.58" stroke-width="1.5"/>
+      <path d="M236,248 C192,206 144,190 96,188 L128,94 C172,98 206,126 236,166 Z" fill="url(#vl-page-l)" stroke="#bae6fd" stroke-opacity="0.72" stroke-width="1.6"/>
+      <!-- Right fanned sculptural leaves -->
+      <path d="M236,248 C296,224 362,228 426,238 L402,132 C342,122 284,136 236,166 Z" fill="url(#vl-page-r)" stroke="#a78bfa" stroke-opacity="0.46" stroke-width="1.3"/>
+      <path d="M236,248 C290,214 348,206 406,210 L376,110 C322,108 276,130 236,166 Z" fill="url(#vl-page-r)" stroke="#c084fc" stroke-opacity="0.62" stroke-width="1.5"/>
+      <path d="M236,248 C282,206 332,190 382,188 L350,94 C304,98 268,126 236,166 Z" fill="url(#vl-page-r)" stroke="#e9d5ff" stroke-opacity="0.78" stroke-width="1.6"/>
+      <!-- Glowing book spine anchor -->
+      <line x1="236" y1="166" x2="236" y2="252" stroke="#ffffff" stroke-opacity="0.75" stroke-width="2" stroke-linecap="round"/>
     </svg>`,
-    // Layer 2 (Embossed Translucent Crystal Prism & Raised Folio Plates)
+    // Layer 2: Floating Crystal Prism Splitting White Light into a 6-Band Chromatic Spectrum
     `<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg">
       <defs>
+        <linearGradient id="vl-beam-in" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.08"/>
+          <stop offset="100%" stop-color="#ffffff" stop-opacity="0.96"/>
+        </linearGradient>
         <linearGradient id="vl-prism-l" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28"/>
-          <stop offset="100%" stop-color="#1e1b4b" stop-opacity="0.52"/>
+          <stop offset="0%" stop-color="#38e8c6" stop-opacity="0.34"/>
+          <stop offset="100%" stop-color="#1e1b4b" stop-opacity="0.58"/>
         </linearGradient>
         <linearGradient id="vl-prism-r" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.34"/>
-          <stop offset="100%" stop-color="#172554" stop-opacity="0.56"/>
+          <stop offset="0%" stop-color="#c084fc" stop-opacity="0.40"/>
+          <stop offset="100%" stop-color="#172554" stop-opacity="0.62"/>
         </linearGradient>
         <linearGradient id="vl-edge" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#f8fafc" stop-opacity="0.95"/>
-          <stop offset="52%" stop-color="#93c5fd" stop-opacity="0.82"/>
-          <stop offset="100%" stop-color="#e879f9" stop-opacity="0.78"/>
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.98"/>
+          <stop offset="50%" stop-color="#7dd3fc" stop-opacity="0.88"/>
+          <stop offset="100%" stop-color="#f0abfc" stop-opacity="0.86"/>
         </linearGradient>
       </defs>
-      <g transform="translate(240, 150)">
-        <!-- Faceted 3D translucent crystal delta prism -->
-        <polygon points="0,-58 -52,32 0,16" fill="url(#vl-prism-l)" stroke="url(#vl-edge)" stroke-width="1.8" stroke-linejoin="round"/>
-        <polygon points="0,-58 52,32 0,16" fill="url(#vl-prism-r)" stroke="url(#vl-edge)" stroke-width="1.8" stroke-linejoin="round"/>
-        <polygon points="-52,32 52,32 0,16" fill="#0f172a" fill-opacity="0.44" stroke="url(#vl-edge)" stroke-width="1.4" stroke-linejoin="round"/>
-      </g>
+      <!-- Chromatic rainbow dispersion fan -->
+      ${specBands}
+      <!-- Incoming razor-sharp white light ray -->
+      <polygon points="0,78 214,132 211,142 0,94" fill="url(#vl-beam-in)" opacity="0.34"/>
+      <line x1="0" y1="86" x2="213" y2="137" stroke="url(#vl-beam-in)" stroke-width="2.6"/>
+      <!-- Faceted 3D triangular crystal optical prism -->
+      <polygon points="236,64 184,166 236,148" fill="url(#vl-prism-l)" stroke="url(#vl-edge)" stroke-width="2" stroke-linejoin="round"/>
+      <polygon points="236,64 288,166 236,148" fill="url(#vl-prism-r)" stroke="url(#vl-edge)" stroke-width="2" stroke-linejoin="round"/>
+      <polygon points="184,166 288,166 236,148" fill="#0b1228" fill-opacity="0.54" stroke="url(#vl-edge)" stroke-width="1.5" stroke-linejoin="round"/>
+      <!-- Internal refraction caustic bridge -->
+      <line x1="213" y1="137" x2="262" y2="146" stroke="#ffffff" stroke-opacity="0.86" stroke-width="2.2"/>
     </svg>`,
-    // Layer 3 (Floating Luminous Core Jewel & Micro-Satellites)
+    // Layer 3: Sharp Caustic Refraction Sparkles Riding the Light Path
     `<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <radialGradient id="vl-core-gem" cx="35%" cy="35%" r="65%">
-          <stop offset="0%" stop-color="#ffffff"/>
-          <stop offset="42%" stop-color="#93c5fd"/>
-          <stop offset="100%" stop-color="#a855f7"/>
-        </radialGradient>
-      </defs>
-      <g transform="translate(240, 150)">
-        <circle cx="0" cy="-2" r="13" fill="url(#vl-core-gem)" stroke="#ffffff" stroke-opacity="0.8" stroke-width="1.2"/>
-        <circle cx="-98" cy="-42" r="4.2" fill="#38e8c6"/>
-        <circle cx="102" cy="40" r="4.6" fill="#c084fc"/>
-        <circle cx="84" cy="-54" r="3.2" fill="#60a5fa"/>
-      </g>
+      <path d="M213,122 l2.5,12.5 l12.5,2.5 l-12.5,2.5 l-2.5,12.5 l-2.5,-12.5 l-12.5,-2.5 l12.5,-2.5 z" fill="#ffffff" fill-opacity="0.90"/>
+      <path d="M236,48 l2,14 l14,2 l-14,2 l-2,14 l-2,-14 l-14,-2 l14,-2 z" fill="#ecfeff" fill-opacity="0.72"/>
+      <circle cx="348" cy="116" r="3.6" fill="#38e8c6"/>
+      <circle cx="394" cy="154" r="3.2" fill="#7dd3fc"/>
+      <circle cx="372" cy="198" r="3.8" fill="#f0abfc"/>
     </svg>`
   );
 }
