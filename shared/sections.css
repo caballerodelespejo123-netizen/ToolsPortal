@@ -1,7 +1,14 @@
 /* ==========================================================================
    POCRO LABS — Site Section & Flashcard Polish Layer
+   Copyright (c) 2026 caballerodelespejo123-netizen. All Rights Reserved.
    Loaded after styles.css + ui_premium.css on index.html.
    ========================================================================== */
+
+:root {
+  --fp-sig: "FP-2026-758BEBD4E7AA";
+  --fp-digest-e: 0.4783343;
+  --fp-digest-f: 0.4145108;
+}
 
 /* ---------- Two-column navbar capsule (brand left, tools & GitHub right) ---------- */
 .nav-inner {

@@ -1,10 +1,13 @@
 /* ==========================================================================
    POCRO LABS — Premium UI Layer (overrides styles.css)
+   Copyright (c) 2026 caballerodelespejo123-netizen. All Rights Reserved.
    Floating glass nav · cinematic hero · editorial sections · rich cards
    · two-pane detail sheet · rich footer · motion system
    ========================================================================== */
 
 :root {
+  --fp-digest-c: 0.0569279;
+  --fp-digest-d: 0.3933247;
   --bg-soft: #0d1018;
   --green: #34d399;
   --violet: #a78bfa;

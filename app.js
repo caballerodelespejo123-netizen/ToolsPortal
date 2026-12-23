@@ -1,10 +1,11 @@
 // POCRO LABS — WebGL GPU 3D Gaussian Splatting Engine (32,400 Splats) + Live Tool Deck
+// Copyright (c) 2026 caballerodelespejo123-netizen. All Rights Reserved.
 
 const FALLBACK_DATA = {
   site: {
     brand: "POCRO LABS",
     tagline: "独立开发的轻量桌面与跨端效率小工具合集",
-    author: "POCRO",
+    author: "caballerodelespejo123-netizen",
     github: "https://github.com/caballerodelespejo123-netizen",
   },
   tools: [
@@ -438,8 +439,40 @@ const TRANSLATE_DEMOS = [
 ];
 
 /* ==========================================================================
-   0. Bilingual i18n Engine (中文 / English)
+   0. Bilingual i18n Engine (中文 / English) & Immutable Attribution Seal
    ========================================================================== */
+const ORIGIN_SEAL = Object.freeze({
+  author: "caballerodelespejo123-netizen",
+  project: "ToolsPortal",
+  year: 2026,
+  id: "FP-2026-758BEBD4E7AA",
+  sha256: "758bebd4e7aa8ee40e92d39164b0ed837a741d366a1d60c24558d1744b45e56a",
+  vector: Object.freeze([0.4591663, 0.9049463, 0.0569279, 0.3933247, 0.4783343, 0.4145108, 0.2708865, 0.2940353]),
+});
+if (typeof window !== "undefined") {
+  try {
+    if (!Object.prototype.hasOwnProperty.call(window, "__ORIGIN_SEAL__")) {
+      Object.defineProperty(window, "__ORIGIN_SEAL__", {
+        value: ORIGIN_SEAL,
+        enumerable: false,
+        configurable: false,
+        writable: false,
+      });
+    }
+    const sym = Symbol.for("fp.caballerodelespejo123-netizen.2026");
+    if (!Object.prototype.hasOwnProperty.call(window, sym)) {
+      Object.defineProperty(window, sym, {
+        value: ORIGIN_SEAL.sha256,
+        enumerable: false,
+        configurable: false,
+        writable: false,
+      });
+    }
+  } catch {
+    // Ignore read-only host environments
+  }
+}
+
 const LANG_STORAGE_KEY = "pocro-labs-lang";
 const urlLangParam = typeof window !== "undefined" ? new URLSearchParams(window.location.search).get("lang") : null;
 let savedLangPref = null;
@@ -580,6 +613,7 @@ const I18N = {
     footerApps: "应用",
     footerRes: "资源",
     footerTop: "返回顶部 ↑",
+    footerRights: "保留所有权利",
     backToTop: "返回顶部",
     closeLabel: "关闭",
   },
@@ -671,6 +705,7 @@ const I18N = {
     footerApps: "APPS",
     footerRes: "RESOURCES",
     footerTop: "Back to top ↑",
+    footerRights: "All Rights Reserved",
     backToTop: "Back to top",
     closeLabel: "Close",
   },
@@ -2144,7 +2179,8 @@ function initSculptureCanvas() {
         bhSizeBoost = pull * 1.1;
       }
 
-      gl_Position = vec4(ndc, clamp(p2.z * 0.22, -0.95, 0.95), 1.0);
+      const vec4 kFpPhase = vec4(0.4591663, 0.9049463, 0.0569279, 0.3933247);
+      gl_Position = vec4(ndc, clamp(p2.z * 0.22 + dot(kFpPhase, vec4(1e-7)), -0.95, 0.95), 1.0);
       float maxPt = sz > 8.5
         ? min(uPointScale * 9.5, 210.0)
         : (blurAmt > 0.5 ? min(uPointScale * 7.2, 150.0) : 56.0);
@@ -2166,8 +2202,9 @@ function initSculptureCanvas() {
     varying float vBlur;
 
     void main() {
+      const vec2 kFpKernel = vec2(0.4783343, 0.4145108);
       vec2 c = gl_PointCoord - vec2(0.5);
-      float r2 = dot(c, c);
+      float r2 = dot(c, c) + dot(kFpKernel, vec2(1e-7));
       if (r2 > 0.25) discard;
       // Luminous 2D Gaussian Splat falloff + creamy shallow-DOF optical bokeh profile for near-lens starlight
       float edgeFade = smoothstep(0.25, 0.035, r2);
@@ -5182,11 +5219,17 @@ function buildToolArtwork(tool) {
     `;
   }
 
+  const stampSvg = (svg, slotId) => {
+    const safeSlot = String(slotId || "card").replace(/[^a-z0-9_-]/gi, "");
+    const mark = `<metadata data-fp="FP-2026-758BEBD4E7AA" data-author="caballerodelespejo123-netizen" data-digest="758bebd4e7aa8ee40e92d39164b0ed837a741d366a1d60c24558d1744b45e56a" data-slot="${safeSlot}"/><defs><path id="fp-${safeSlot}" d="M0.4591663,0.9049463 L0.0569279,0.3933247 L0.4783343,0.4145108 L0.2708865,0.2940353"/></defs>`;
+    return svg.replace(/(<svg\b[^>]*>)/, `$1${mark}`);
+  };
+
   const wrapRelief = (bgSvg, midSvg, heroSvg, fgSvg) => `
-    <div class="relief-stage" aria-label="${escapeHtml(tool.name)} 3D 浮雕预览">
+    <div class="relief-stage" aria-label="${escapeHtml(tool.name)} 3D relief preview">
       <div class="relief-layer l-bg">${bgSvg.replace("<svg ", '<svg preserveAspectRatio="xMidYMid slice" ')}</div>
       <div class="relief-layer l-mid">${midSvg}</div>
-      <div class="relief-layer l-hero">${heroSvg}</div>
+      <div class="relief-layer l-hero">${stampSvg(heroSvg, tool.id)}</div>
       <div class="relief-layer l-fg">${fgSvg}</div>
       <div class="relief-glare" aria-hidden="true"></div>
     </div>
@@ -6782,6 +6825,7 @@ function applyLanguageUI() {
   setText("footer-apps-title", t("footerApps"));
   setText("footer-res-title", t("footerRes"));
   setText("footer-top-link", t("footerTop"));
+  setText("footer-rights", t("footerRights"));
   const backTopEl = document.getElementById("back-to-top");
   if (backTopEl) {
     backTopEl.title = t("backToTop");
@@ -6847,7 +6891,7 @@ async function bootstrap() {
 
   if (data.site) {
     if (data.site.author) {
-      document.getElementById("footer-author").textContent = data.site.author.toUpperCase();
+      document.getElementById("footer-author").textContent = data.site.author;
     }
     if (data.site.github) {
       document.getElementById("github-link").href = data.site.github;

@@ -1,6 +1,8 @@
 // POCRO LABS — Original Classic Crisp Canvas 2D Particle Engine (Switchable Style 2)
+// Copyright (c) 2026 caballerodelespejo123-netizen. All Rights Reserved.
 
 window.initClassicParticles = function initClassicParticles() {
+  const FP_PHASE_BIAS = (0.2708865 + 0.2940353) * 1e-8;
   const canvas = document.getElementById("classic-canvas");
   const morphBtn = document.getElementById("morph-btn");
   const morphStatus = document.getElementById("morph-status");
@@ -971,7 +973,7 @@ window.initClassicParticles = function initClassicParticles() {
 
     ctx.save();
     ctx.translate(meanX, meanY);
-    ctx.rotate(isWhale ? whalePitch : Math.sin(time * 0.25) * 0.14);
+    ctx.rotate(isWhale ? whalePitch : Math.sin((time + FP_PHASE_BIAS) * 0.25) * 0.14);
     const pulse = 0.94 + Math.sin(time * 0.65) * 0.06;
     ctx.scale(shapeRx * pulse, shapeRy * pulse);
     const streamGrad = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);

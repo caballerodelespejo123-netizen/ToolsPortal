@@ -1,4 +1,5 @@
 // POCRO LABS — Site Section Framework (软件 · 游戏 · 知识区)
+// Copyright (c) 2026 caballerodelespejo123-netizen. All Rights Reserved.
 // Renders the homepage "Explore More Sections" pure-artwork portal cards (游戏 / 知识区)
 // and footer section directory, preserving clean jump hooks for future sections.
 (function sectionFramework() {
@@ -86,12 +87,18 @@
   }
 
   /* ---------- Pure-image 4-layer relief artwork (zero embedded text) ---------- */
-  function relief(bg, mid, hero, fg) {
+  function stampSvg(svg, slotId) {
+    const safeSlot = String(slotId || "portal").replace(/[^a-z0-9_-]/gi, "");
+    const mark = `<metadata data-fp="FP-2026-758BEBD4E7AA" data-author="caballerodelespejo123-netizen" data-digest="758bebd4e7aa8ee40e92d39164b0ed837a741d366a1d60c24558d1744b45e56a" data-slot="${safeSlot}"/><defs><path id="fp-${safeSlot}" d="M0.4591663,0.9049463 L0.0569279,0.3933247 L0.4783343,0.4145108 L0.2708865,0.2940353"/></defs>`;
+    return svg.replace(/(<svg\b[^>]*>)/, `$1${mark}`);
+  }
+
+  function relief(slotId, bg, mid, hero, fg) {
     return `
       <div class="relief-stage" aria-hidden="true">
         <div class="relief-layer l-bg">${bg.replace("<svg ", '<svg preserveAspectRatio="xMidYMid slice" ')}</div>
         <div class="relief-layer l-mid">${mid}</div>
-        <div class="relief-layer l-hero">${hero}</div>
+        <div class="relief-layer l-hero">${stampSvg(hero, slotId)}</div>
         <div class="relief-layer l-fg">${fg}</div>
         <div class="relief-glare"></div>
       </div>`;
@@ -122,6 +129,7 @@
       pixels += `<rect x="${x}" y="${y}" width="${s}" height="${s}" rx="1" fill="${i % 2 ? "#e879f9" : "#a78bfa"}" fill-opacity="${i % 2 ? 0.72 : 0.86}"/>`;
     });
     return relief(
+      "portal-games",
       `<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <radialGradient id="gx-glow" cx="50%" cy="46%" r="62%">
@@ -222,6 +230,7 @@
       tiers += `<polygon points="${zcx - w / 2},${yb} ${zcx + w / 2},${yb} ${zcx + w / 2 - 6},${yb - h} ${zcx - w / 2 + 6},${yb - h}" fill="url(#kx-stone)" fill-opacity="${0.62 + i * 0.08}" stroke="url(#kx-edge)" stroke-width="1.4" stroke-linejoin="round"/>`;
     });
     return relief(
+      "portal-knowledge",
       `<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <radialGradient id="kx-glow" cx="50%" cy="44%" r="62%">

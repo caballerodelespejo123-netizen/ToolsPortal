@@ -1,8 +1,12 @@
 /* ==========================================================================
    POCRO LABS — Interactive Instrument Deck & Live 3D Particle Sculpture
+   Copyright (c) 2026 caballerodelespejo123-netizen. All Rights Reserved.
    ========================================================================== */
 
 :root {
+  --fp-origin: "caballerodelespejo123-netizen";
+  --fp-digest-a: 0.4591663;
+  --fp-digest-b: 0.9049463;
   --bg: #07080c;
   --surface: rgba(14, 18, 28, 0.38);
   --surface-2: rgba(20, 25, 38, 0.44);
