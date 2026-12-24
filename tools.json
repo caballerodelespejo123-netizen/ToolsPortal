@@ -336,9 +336,9 @@
     {
       "id": "try-dress",
       "name": "TryDress",
-      "subtitle": "ATELIER 轻奢 AI 虚拟试衣 · 3D 雕塑人台 · 9 大叠穿品类 · 网页 / 移动 PWA",
-      "version": "v1.0.0",
-      "updatedAt": "2026-12-22",
+      "subtitle": "ATELIER 轻奢 AI 虚拟试衣 · 3D 高斯泼溅视图 · 9 大叠穿品类 · 网页 / 移动 PWA",
+      "version": "v1.1.0",
+      "updatedAt": "2026-12-23",
       "category": "AI 创意",
       "group": "creative",
       "accent": "#E879F9",
@@ -346,31 +346,31 @@
       "iconText": "衣",
       "badge": "NEW",
       "platforms": ["Windows 11", "Linux", "Web / Mobile PWA"],
-      "description": "ATELIER · TryDress 是一款轻奢杂志编辑感全栈 AI 虚拟试衣软件（FastAPI + React + Three.js），融合通透磨砂玻璃拟态交互，支持桌面端宽屏工作台与手机端 PWA 安装。支持个人正脸/全身人像与三维身型档案、9 大造型品类智能叠穿、THE ROW / LEMAIRE / CELINE 等精选品牌库与自定义单品导入，以及精修棚拍、Three.js 360° 3D 雕塑人台与真实环境多模式渲染。",
+      "description": "ATELIER · TryDress 是一款轻奢杂志编辑感全栈 AI 虚拟试衣软件（FastAPI + React + 3DGS），融合通透磨砂玻璃拟态交互，支持桌面端宽屏工作台与手机端 PWA 安装。v1.1.0 升级全新 3D 高斯泼溅（Gaussian Splatting）重建查看器、正/侧面个人人像档案、9 大造型品类智能叠穿与 10 组真实生活及轻奢实景渲染。",
       "highlights": [
-        "个人人像与三维身型档案：导入正脸/全身照并精调身高、三围、肩宽与肤色，实时驱动 3D 人台比例",
+        "正/侧面人像与三维身型档案：导入正脸、全身与侧面参考照并精调身高、三围、肩宽与肤色",
         "9 大造型维度全品类智能叠穿（上装/下装/连体/裙装/鞋履/帽饰/发型/眼镜/配饰），内置轻奢目录并支持自定义品牌与单品导入（本地 SQLite 持久化）",
-        "三模视觉预览：4 组布光精修棚拍（含原图对比滑块）+ Three.js 360° 3D 立体人台/GLB 直载 + 4 组实景环境光匹配",
-        "混合 AI 引擎架构：零密钥内置 Atelier 引擎开箱即用，可随时接入 Gemini Image / OpenAI gpt-image-1 / ComfyUI / 云端 3D 服务并自动平滑回退"
+        "三模视觉预览：4 组布光精修棚拍（含原图对比滑块）+ 全新 3D 高斯泼溅（3DGS）实时立体查看器 + 10 组实景环境（含精品商场、办公、日夜街景与居家场景）",
+        "混合 AI 引擎架构：零密钥内置 Atelier 引擎开箱即用，可随时接入 Gemini Image / OpenAI gpt-image-1 / ComfyUI 并自动平滑回退"
       ],
       "downloads": [
         {
-          "label": "下载 Web / Mobile PWA 完整运行包 (.zip · 9.7MB)",
+          "label": "下载 Web / Mobile PWA 完整运行包 (.zip · 14.7MB)",
           "platform": "Win11 / Linux / PWA",
           "primary": true,
-          "url": "https://github.com/caballerodelespejo123-netizen/TryDress/releases/download/v1.0.0/TryDress-v1.0.0-Web-PWA.zip",
-          "note": "含预构建前端、FastAPI 后端与双端一键启动脚本（免 Node.js）"
+          "url": "https://github.com/caballerodelespejo123-netizen/TryDress/releases/download/v1.1.0/TryDress-v1.1.0-Web-PWA.zip",
+          "note": "含 v1.1.0 预构建前端、3DGS FastAPI 后端与双端一键启动脚本（免 Node.js）"
         },
         {
           "label": "GitHub 仓库 / 全栈源码",
           "platform": "GitHub Repo",
           "primary": false,
           "url": "https://github.com/caballerodelespejo123-netizen/TryDress",
-          "note": "FastAPI + Vite + React + Three.js 完整全栈源码"
+          "note": "FastAPI + Vite + React + 3DGS 完整全栈源码"
         }
       ],
       "installGuide": [
-        "免 Node.js 一键运行：下载并解压 TryDress-v1.0.0-Web-PWA.zip，Linux 执行 ./start_linux.sh，Windows 11 双击 start_win11.bat，访问 http://localhost:8000。",
+        "免 Node.js 一键运行：下载并解压 TryDress-v1.1.0-Web-PWA.zip，Linux 执行 ./start_linux.sh，Windows 11 双击 start_win11.bat，访问 http://localhost:8000。",
         "从源码构建：克隆仓库后执行 npm run install:frontend && npm run build && npm start 启动生产单端口服务。",
         "移动端 PWA 与云端 AI 引擎：手机在同一局域网访问本机 8000 端口可添加到主屏幕作为 App；点击右上角「AI 引擎」可按需填入 Gemini / OpenAI / ComfyUI API Key。"
       ],

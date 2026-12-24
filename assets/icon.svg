@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="256" height="256">
+  <metadata data-fp="FP-2026-758BEBD4E7AA" data-author="caballerodelespejo123-netizen"/>
+  <defs>
+    <!-- Deep cosmic squircle backdrop -->
+    <radialGradient id="pl-bg" cx="32%" cy="24%" r="86%">
+      <stop offset="0%" stop-color="#1c2752"/>
+      <stop offset="48%" stop-color="#0d1328"/>
+      <stop offset="100%" stop-color="#060810"/>
+    </radialGradient>
+    <!-- Ambient nebula aura behind planet -->
+    <radialGradient id="pl-aura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.46"/>
+      <stop offset="55%" stop-color="#a78bfa" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#060810" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Glass squircle bevel rim -->
+    <linearGradient id="pl-rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5eead4" stop-opacity="0.74"/>
+      <stop offset="48%" stop-color="#7ab8ff" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#c084fc" stop-opacity="0.74"/>
+    </linearGradient>
+    <!-- 3D shaded cool-jewel planet sphere -->
+    <radialGradient id="pl-sphere" cx="33%" cy="28%" r="74%">
+      <stop offset="0%" stop-color="#f0fdfa"/>
+      <stop offset="18%" stop-color="#38e8c6"/>
+      <stop offset="50%" stop-color="#60a5fa"/>
+      <stop offset="80%" stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#1b1442"/>
+    </radialGradient>
+    <!-- Atmospheric subtle band sheen -->
+    <linearGradient id="pl-band" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.42"/>
+      <stop offset="55%" stop-color="#7dd3fc" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#c084fc" stop-opacity="0.06"/>
+    </linearGradient>
+    <!-- Seamless tilted luminous planetary ring -->
+    <linearGradient id="pl-ring" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#38e8c6"/>
+      <stop offset="30%" stop-color="#7dd3fc"/>
+      <stop offset="52%" stop-color="#ffffff"/>
+      <stop offset="76%" stop-color="#c084fc"/>
+      <stop offset="100%" stop-color="#f0abfc"/>
+    </linearGradient>
+    <!-- Orbiting tiny moon -->
+    <radialGradient id="pl-moon" cx="32%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="48%" stop-color="#5eead4"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </radialGradient>
+    <!-- Reusable sculpted planet group -->
+    <clipPath id="pl-sphere-clip">
+      <circle cx="64" cy="64" r="30"/>
+    </clipPath>
+    <!-- Upper half-plane rotated -24 deg around center so upper dome cleanly occludes ONLY the back half of the seamless ring -->
+    <clipPath id="pl-upper-dome">
+      <rect x="-80" y="-80" width="160" height="80" transform="translate(64, 64) rotate(-24)"/>
+    </clipPath>
+    <g id="pl-planet-body">
+      <circle cx="64" cy="64" r="30" fill="url(#pl-sphere)"/>
+      <g clip-path="url(#pl-sphere-clip)">
+        <path d="M28,50 Q64,39 100,53 L100,61 Q64,48 28,58 Z" fill="url(#pl-band)"/>
+        <path d="M28,67 Q64,58 100,71 L100,76 Q64,65 28,73 Z" fill="#a78bfa" fill-opacity="0.20"/>
+        <path d="M40,46 A28,28 0 0 1 78,38" fill="none" stroke="#ffffff" stroke-opacity="0.62" stroke-width="2.2" stroke-linecap="round"/>
+      </g>
+      <circle cx="64" cy="64" r="30" fill="none" stroke="#e0f2fe" stroke-opacity="0.22" stroke-width="1"/>
+    </g>
+  </defs>
+
+  <!-- Rounded squircle cosmic container -->
+  <rect x="4" y="4" width="120" height="120" rx="30" fill="url(#pl-bg)" stroke="url(#pl-rim)" stroke-width="2.2"/>
+  <!-- Soft aurora bloom behind planet -->
+  <circle cx="64" cy="64" r="48" fill="url(#pl-aura)"/>
+
+  <!-- Background micro stars (cleanly clear of ring) -->
+  <circle cx="24" cy="102" r="1.8" fill="#7dd3fc" opacity="0.72"/>
+  <circle cx="42" cy="22" r="1.6" fill="#e0f2fe" opacity="0.68"/>
+  <circle cx="106" cy="74" r="1.5" fill="#c4b5fd" opacity="0.64"/>
+
+  <!-- 1) Full planet body -->
+  <use href="#pl-planet-body"/>
+
+  <!-- 2) Seamless continuous 360-deg luminous planetary ring (zero seams!) -->
+  <g transform="translate(64, 64) rotate(-24)">
+    <ellipse cx="0" cy="0" rx="49" ry="14.5" fill="none" stroke="url(#pl-ring)" stroke-width="9.5" stroke-opacity="0.26"/>
+    <ellipse cx="0" cy="0" rx="49" ry="14.5" fill="none" stroke="url(#pl-ring)" stroke-width="4.8" stroke-opacity="0.95"/>
+    <ellipse cx="0" cy="0" rx="49" ry="14.5" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0.86"/>
+  </g>
+
+  <!-- 3) Upper hemisphere of planet cleanly covers ONLY the back arc of the ring -->
+  <g clip-path="url(#pl-upper-dome)">
+    <use href="#pl-planet-body"/>
+  </g>
+
+  <!-- Orbiting miniature moon (cleanly breathing above right ring arc) -->
+  <circle cx="96" cy="26" r="6" fill="url(#pl-moon)" stroke="#ffffff" stroke-opacity="0.72" stroke-width="0.9"/>
+
+  <!-- Crisp 4-point star sparkles -->
+  <path d="M25,28 l2,5.6 l5.6,2 l-5.6,2 l-2,5.6 l-2,-5.6 l-5.6,-2 l5.6,-2 z" fill="#5eead4"/>
+  <path d="M98,96 l1.8,4.8 l4.8,1.8 l-4.8,1.8 l-1.8,4.8 l-1.8,-4.8 l-4.8,-1.8 l4.8,-1.8 z" fill="#e9d5ff"/>
+</svg>
