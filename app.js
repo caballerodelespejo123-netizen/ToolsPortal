@@ -13,8 +13,8 @@ const FALLBACK_DATA = {
       id: "desk-translate",
       name: "DeskTranslate",
       subtitle: "全平台极简翻译工作台 · 划词右键浮窗「译」 · 汉字权威读音 · 47 种古文字 · 自选大模型",
-      version: "v1.4.2",
-      updatedAt: "2026-12-30",
+      version: "v1.4.3",
+      updatedAt: "2026-12-31",
       category: "桌面翻译",
       group: "productivity",
       accent: "#3B82F6",
@@ -35,21 +35,21 @@ const FALLBACK_DATA = {
           label: "下载 Windows 11 完整包 (.zip · 41MB)",
           platform: "Windows 11 x64",
           primary: true,
-          url: "https://github.com/caballerodelespejo123-netizen/DeskTranslate/releases/download/v1.4.2/DeskTranslate-Win11.zip",
+          url: "https://github.com/caballerodelespejo123-netizen/DeskTranslate/releases/download/v1.4.3/DeskTranslate-Win11.zip",
           note: "含 DeskTranslate.exe 与 Chrome / Edge 右键插件",
         },
         {
           label: "下载 Linux 便携包 (.tar.gz) / Ubuntu .deb",
           platform: "Linux x64",
           primary: false,
-          url: "https://github.com/caballerodelespejo123-netizen/DeskTranslate/releases/download/v1.4.2/DeskTranslate-Linux-1.4.2.tar.gz",
+          url: "https://github.com/caballerodelespejo123-netizen/DeskTranslate/releases/download/v1.4.3/DeskTranslate-Linux-1.4.3.tar.gz",
           note: "另于 Releases 提供 .deb 与免依赖 standalone 独立包",
         },
         {
           label: "下载 Android 安装包 (.apk · 3.7MB)",
           platform: "Android",
           primary: false,
-          url: "https://github.com/caballerodelespejo123-netizen/DeskTranslate/releases/download/v1.4.2/DeskTranslate-Android.apk",
+          url: "https://github.com/caballerodelespejo123-netizen/DeskTranslate/releases/download/v1.4.3/DeskTranslate-Android.apk",
           note: "移动端霜白工作台与本地 IndexedDB 查词库（Releases 另含 iOS IPA / Xcode 工程）",
         },
         {
@@ -62,7 +62,7 @@ const FALLBACK_DATA = {
       ],
       installGuide: [
         "Windows 11：下载并解压 DeskTranslate-Win11.zip 后直接双击 DeskTranslate.exe 即可在右下角托盘运行。",
-        "Linux：下载 DeskTranslate-Linux-1.4.2.tar.gz 或在 Releases 安装 desktranslate_1.4.2_all.deb / standalone 免依赖包。",
+        "Linux：下载 DeskTranslate-Linux-1.4.3.tar.gz 或在 Releases 安装 desktranslate_1.4.3_all.deb / standalone 免依赖包。",
         "Android / iOS：直接安装 DeskTranslate-Android.apk，或从 Releases 获取 iOS IPA / Xcode 工程。",
       ],
       quickCommand:
@@ -752,7 +752,7 @@ const TOOLS_EN = {
     ],
     installGuide: [
       "Windows 11: Unzip DeskTranslate-Win11.zip and double-click DeskTranslate.exe to run silently in the system tray.",
-      "Linux: Use DeskTranslate-Linux-1.4.2.tar.gz, desktranslate_1.4.2_all.deb, or the standalone archive from Releases.",
+      "Linux: Use DeskTranslate-Linux-1.4.3.tar.gz, desktranslate_1.4.3_all.deb, or the standalone archive from Releases.",
       "Android / iOS: Install DeskTranslate-Android.apk directly or grab the iOS IPA / Xcode project in Releases.",
     ],
   },
